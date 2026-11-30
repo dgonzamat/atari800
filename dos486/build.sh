@@ -62,6 +62,26 @@ done <<< "$SOURCES"
 
 # Duke Nukem 3D viene configurado con IRQ 7; la tarjeta emulada usa IRQ 5
 sed -i 's/^BlasterInterrupt = 7/BlasterInterrupt = 5/' "$STAGE/GAMES/DUKE3D/DUKE3D.CFG"
+# DOOM shareware viene sin DEFAULT.CFG: sin ese archivo arranca con sonido y
+# musica en "ninguno". Se crea con Sound Blaster (220h, IRQ 5, DMA 1) para
+# efectos (snd_sfxdevice 3) y musica OPL (snd_musicdevice 3).
+{
+  for kv in "mouse_sensitivity 5" "sfx_volume 12" "music_volume 10" "show_messages 1" \
+            "key_right 77" "key_left 75" "key_up 72" "key_down 80" "key_strafeleft 51" \
+            "key_straferight 52" "key_fire 29" "key_use 57" "key_strafe 56" "key_speed 54" \
+            "use_mouse 1" "mouseb_fire 0" "mouseb_strafe 1" "mouseb_forward 2" \
+            "use_joystick 0" "joyb_fire 0" "joyb_strafe 1" "joyb_use 3" "joyb_speed 2" \
+            "screenblocks 10" "detaillevel 0" "snd_channels 8" "snd_musicdevice 3" \
+            "snd_sfxdevice 3" "snd_sbport 544" "snd_sbirq 5" "snd_sbdma 1" "snd_mport -1" \
+            "usegamma 0"; do
+    printf '%s\t\t%s\r\n' "${kv% *}" "${kv##* }"
+  done
+} > "$STAGE/GAMES/DOOM/DEFAULT.CFG"
+# Epic Pinball shareware trae CONFIG.PIN con el byte 0 en 0 = sin tarjeta
+# (medido: silencio). Byte 0 = 3 -> Sound Blaster Pro; byte 3 es el indice de
+# IRQ (2,3,5,7...): 3 = IRQ 7 -> 2 = IRQ 5. Verificado en la pantalla de SETUP.EXE.
+printf '\x03' | dd of="$STAGE/GAMES/EPICPIN/CONFIG.PIN" bs=1 seek=0 count=1 conv=notrunc status=none
+printf '\x02' | dd of="$STAGE/GAMES/EPICPIN/CONFIG.PIN" bs=1 seek=3 count=1 conv=notrunc status=none
 # Heretic igual: IRQ 7 -> 5
 sed -i 's/^snd_sbirq\([[:space:]]*\)7/snd_sbirq\15/' "$STAGE/GAMES/HERETIC/HERETIC.CFG"
 

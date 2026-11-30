@@ -88,6 +88,11 @@ real desde el disco C: (sin menús); el disco duro suena al cargar cada programa
 en DOS (`DOOM`, `WOLF3D`, `KEEN1`, `TP`...). Los botones se activan cuando
 `FDAUTO.BAT` dibuja una barra sólida que la página detecta en la imagen.
 
+Audio: el ruido del PC (ventilador, zumbido, disco, teclas) y el audio de los
+juegos (Sound Blaster 16 / OPL / PC speaker emulados) van por canales separados.
+El del juego se amplifica (×3 con limitador) y, mientras suena, el ruido del PC
+baja al 8 % y vuelve 2,5 s después del silencio. El botón «Ruido PC» lo apaga del todo.
+
 ```bash
 web/build-web.sh
 ```
@@ -227,3 +232,13 @@ partidas completas):
   26 800 ciclos, valor aproximado de un 486DX2‑66 (estimación).
 - Duke Nukem 3D y Heretic traían configurada la IRQ 7 de la tarjeta de sonido;
   `build.sh` la cambia a IRQ 5 para coincidir con la tarjeta emulada.
+- DOOM shareware no trae `DEFAULT.CFG`; sin él arranca con efectos y música en
+  «ninguno» (medido: señal 0 durante 30 s). `build.sh` lo crea con Sound Blaster
+  (220h, IRQ 5, DMA 1) para efectos y música.
+- Epic Pinball shareware trae `CONFIG.PIN` sin tarjeta de sonido; `build.sh` lo
+  deja en Sound Blaster Pro, 220h, IRQ 5, DMA 1 (verificado en la pantalla de su `SETUP.EXE`).
+- Sonido medido en el navegador (Chromium sin pantalla, 35 s por juego): con
+  señal DOOM, Wolf3D, Duke3D, Duke II, Heretic, Keen 1 y 4, SkyRoads, Prince,
+  Stunts, Carmageddon, Another World y Epic Pinball. Sin señal en esa prueba:
+  Dave, Scorched Earth y ZZT (se midió solo su pantalla de título/menú, donde
+  normalmente no suenan) y Lemmings (la prueba no logró iniciar un nivel; sin verificar).
