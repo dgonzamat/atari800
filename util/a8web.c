@@ -150,6 +150,19 @@ int a8_tape_pos(void)  { return CASSETTE_GetPosition(); }
 EMSCRIPTEN_KEEPALIVE
 int a8_tape_size(void) { return CASSETTE_GetSize(); }
 
+/* Norma de video: 0 = PAL (50 Hz, la de siempre), 1 = NTSC (60 Hz). Casi todo
+   da lo mismo, pero algunas cintas protegidas cuentan el tiempo en
+   fotogramas: el cargador de Turbo Tenis espera 8 y 12 "jiffies" entre los
+   bits de su ultimo bloque, que a 60 Hz caen justo en la mitad de cada bit
+   grabado y a 50 Hz se corren un 28 %, asi que en PAL se queda para siempre
+   esperando un flanco que ya paso. Hay que llamarla ANTES de a8_load_tape():
+   cambiar la norma sin reiniciar deja la maquina a medias. */
+EMSCRIPTEN_KEEPALIVE
+void a8_norma(int ntsc)
+{
+    Atari800_SetTVMode(ntsc ? Atari800_TV_NTSC : Atari800_TV_PAL);
+}
+
 /* --- que maquina se enciende --------------------------------------------
    Un 600XL, un 800XL, un 65XE y un 130XE son la MISMA maquina: misma placa,
    misma ROM, mismo procesador. Lo unico que las separa es cuanta RAM traen

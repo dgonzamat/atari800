@@ -239,6 +239,64 @@ rep("""construirTeclado(); construirMandos(); elegirMando(0);""",
       return 0;
     })());""")
 
+# ---------------------------------------------------------- Turbo Tenis
+# Su cargador esta protegido: el ultimo bloque lo lee contando "jiffies"
+# (fotogramas) entre bit y bit - 8 y 12 -, y esa cuenta solo cae donde la
+# cinta la grabo a 60 Hz. En PAL el cargador se queda para siempre esperando
+# un flanco que ya paso (pantalla del Pong con BLOQUE:000, sin juego). Con la
+# norma NTSC la carga termina y el cargador espera START, sin decirlo.
+# Hace falta el emulador con a8_norma() (util/a8web.c + inserta_wasm.py).
+rep('''    var loadTape = m.cwrap("a8_load_tape", "number", ["string", "number", "number"]);''',
+    '''    var loadTape = m.cwrap("a8_load_tape", "number", ["string", "number", "number"]);
+    /* PAL (50 Hz) o NTSC (60 Hz). Se elige antes de montar cada cosa: una
+       cinta protegida como Turbo Tenis cuenta fotogramas y solo carga a 60 Hz.
+       El ritmo de pared de la pagina (sin audio) sigue a la norma. */
+    var norma = m.cwrap("a8_norma", null, ["number"]);
+    function ponNorma(ntsc) {
+      norma(ntsc ? 1 : 0);
+      PAL_FPS = ntsc ? 59.9227 : 49.8607;
+    }''')
+rep('''      loadTape = function (a, b, c) { basicEncendido = false; return t0(a, b, c); };
+    })();''',
+    '''      loadTape = function (a, b, c) { basicEncendido = false; return t0(a, b, c); };
+      /* Encender vacio o en BASIC es siempre PAL: la norma del ultimo juego
+         no se hereda. */
+      var e1 = encender, b1 = basic;
+      encender = function (a, b) { ponNorma(false); return e1(a, b); };
+      basic = function (a) { ponNorma(false); return b1(a); };
+    })();''')
+rep('''      var cargador = esCinta ? loadTape : load;''',
+    '''      var cargador = esCinta ? loadTape : load;
+      ponNorma(!!g.ntsc);
+      clearTimeout(avisoFinT);
+      document.getElementById("avisoTv").classList.remove("ver");''')
+rep('''    function finCinta() {
+      enCinta = false; acelerar = false;''',
+    '''    /* Algunos cargadores, ya leida la cinta, esperan una tecla sin decir
+       nada (Turbo Tenis: START). La pagina lo dice cuando la cinta acaba -
+       unos segundos despues, porque el contador llega al final cuando entra
+       el ultimo bloque, que todavia tarda en leerse. */
+    var avisoFinT = 0;
+    function avisaFinCinta() {
+      var g = current >= 0 ? GAMES[current] : null;
+      if (!g || !g.alFinal) return;
+      clearTimeout(avisoFinT);
+      avisoFinT = setTimeout(function () {
+        var a = document.getElementById("avisoTv");
+        if (!a || current < 0 || GAMES[current] !== g) return;
+        a.textContent = g.alFinal;
+        a.classList.add("ver");
+        avisoFinT = setTimeout(function () { a.classList.remove("ver"); }, 20000);
+      }, 7000);
+    }
+
+    function finCinta() {
+      avisaFinCinta();
+      enCinta = false; acelerar = false;''')
+rep('''"sys": "protegida",''',
+    '''"sys": "protegida", "ntsc": 1,
+      "alFinal": "La cinta termin\\u00f3. Aprieta START (Enter) para jugar.",''')
+
 UX_JS = r"""
     /* ==== UX 2026 (web/ux/PLAN_UX.md) =================================== */
     (function () {
