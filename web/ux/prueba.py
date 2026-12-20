@@ -302,6 +302,63 @@ with sync_playwright() as p:
     prueba("Turbo Tenis: otra cinta carga y no hereda el aviso", pct != "0%"
            and not pg.evaluate("document.getElementById('avisoTv').classList.contains('ver')"), pct)
     ctx.close()
+
+    # ------------------------------------------------- banco de reparacion
+    # Las fotos viven en el almacen del artifact (/_blob/...): aqui se
+    # contestan con un cuadro gris y se anota que id se pidio, para ver que
+    # todos son de los que se copiaron al emulador.
+    nuevos = set(l.split()[1] for l in open(__file__.rsplit("/", 1)[0] + "/../banco/mapa_fotos.txt") if l.strip())
+    for nombre, vp in (("PC", {"width": 1280, "height": 800}), ("Movil", {"width": 390, "height": 844})):
+        ctx = nav.new_context(viewport=vp, has_touch=nombre == "Movil")
+        pedidas = []
+
+        def anota(pedidas):
+            def foto(route):
+                pedidas.append(route.request.url.rsplit("/", 1)[1])
+                route.fulfill(status=200, content_type="image/svg+xml",
+                              body='<svg xmlns="http://www.w3.org/2000/svg" width="4" height="3"/>')
+            return foto
+        ctx.route("**/_blob/**", anota(pedidas))
+        pg, errs = abre(ctx)
+        prueba(nombre + " banco: el boton Reparar esta a la vista", pg.is_visible("#pasoTaller"))
+        pg.click("#pasoTaller")
+        prueba(nombre + " banco: se abre a pantalla completa",
+               pg.evaluate("(function(d){var r=d.getBoundingClientRect();return d.open&&r.width>=innerWidth-1&&r.height>=innerHeight-1})(document.getElementById('taller'))"))
+        fr = pg.frame_locator("#tallerMarco")
+        fr.locator("h1").first.wait_for(timeout=20000)
+        prueba(nombre + " banco: carga su pagina", "Banco de reparaci" in fr.locator("h1").first.inner_text())
+        fr.locator("img").first.scroll_into_view_if_needed(); pg.wait_for_timeout(1500)
+        prueba(nombre + " banco: pide fotos y todas son del emulador", pedidas and not set(pedidas) - nuevos,
+               "%d pedidas, %d ajenas" % (len(set(pedidas)), len(set(pedidas) - nuevos)))
+        prueba(nombre + " banco: la pagina del emulador no se desborda",
+               pg.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+        pg.screenshot(path=OUT + "banco_" + nombre.lower() + ".png")
+        pg.click("#tallerCerrar"); pg.wait_for_timeout(300)
+        prueba(nombre + " banco: Volver lo cierra y deja el paso donde estaba",
+               not pg.evaluate("document.getElementById('taller').open")
+               and pg.evaluate("document.body.dataset.paso") == "1")
+        prueba(nombre + " banco: sin errores de JS", not errs, errs[:3])
+        ctx.close()
+
+    # en BASIC: con un programa corriendo, la maquina se queda quieta con el
+    # banco abierto y sigue corriendo al cerrarlo
+    ctx = nav.new_context(viewport={"width": 1280, "height": 800})
+    pg, errs = abre(ctx)
+    pg.click('.paso[data-ir="basic"]'); pg.wait_for_timeout(4000)
+    pg.locator("#scr").click()
+    basic_teclea(pg, "10 PRINT RND(0)\n20 GOTO 10\nRUN")
+    pg.wait_for_timeout(800)
+    mueve = """() => new Promise(r => {
+        var c = document.getElementById('scr'), a = c.toDataURL();
+        setTimeout(() => r(a !== c.toDataURL()), 1500);
+    })"""
+    prueba("BASIC banco: el programa corre (la pantalla se mueve)", pg.evaluate(mueve))
+    pg.click("#pasoTaller"); pg.wait_for_timeout(300)
+    prueba("BASIC banco: con el banco abierto la maquina se queda quieta", not pg.evaluate(mueve))
+    pg.click("#tallerCerrar"); pg.wait_for_timeout(300)
+    prueba("BASIC banco: al cerrarlo sigue corriendo", pg.evaluate(mueve))
+    prueba("BASIC banco: sin errores de JS", not errs, errs[:3])
+    ctx.close()
     nav.close()
 
 print("\n%d fallas" % len(fallas) + (": " + ", ".join(fallas) if fallas else ""))
