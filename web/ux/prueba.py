@@ -364,6 +364,24 @@ with sync_playwright() as p:
         prueba(nombre + " banco: 'Ver en la placa' senala el chip de la falla",
                sola == ["U7 ANTIC"] and "ANTIC" in dice and todas > 20, (sola, dice[:40], todas))
         prueba(nombre + " banco: la foto se acerca", 2.5 < veces < 3.1, round(veces, 2))
+        # las demas placas: cada marca tiene su ficha, cae dentro de la foto y
+        # apunta a una foto que se muestra; el boton lleva a la foto correcta
+        malas = b.evaluate("""() => Object.entries(MARCAS).flatMap(([a, ms]) => ms.filter(s => !pieza(s.id)
+            || !(s.x >= 0 && s.y >= 0 && s.w > 0 && s.h > 0 && s.x + s.w <= 100.01 && s.y + s.h <= 100.01)
+            || !Object.values(DES).flat().some(g => g.a === a)).map(s => a.slice(0, 4) + ' ' + s.label))""")
+        prueba(nombre + " banco: las piezas marcadas tienen ficha y caen en su foto", malas == [], malas[:4])
+        b.evaluate("irEquipo('a400', true)")
+        fr.locator("tr", has_text="Fallan todas las teclas").locator(".enplaca").click()
+        sola = fr.locator("#lbx .marca").all_inner_texts()
+        fr.locator("#lbx .marca", has_text="A101").click()
+        dice = fr.locator("#lbx .cap").inner_text()
+        pg.keyboard.press("Escape")
+        prueba(nombre + " banco: en la 400 senala las tres piezas y dice donde las nombra el manual",
+               len(sola) == 3 and "A101 POKEY" in sola and "pantalla azul fija" in dice, (sola, dice[-60:]))
+        faltan = b.evaluate("""() => ['a400', 'a2600', 'a5200', 'a7800', 'xf551'].filter(k => {
+            irEquipo(k, true); return !document.querySelector('ol.steps li') || /undefined/.test(document.querySelector('main').innerText)
+                || [...document.querySelectorAll('#fallas button')].some(x => /^\\d/.test(x.textContent)); })""")
+        prueba(nombre + " banco: consolas, 400 y XF551 traen los pasos del desarme", faltan == [], faltan)
         guias = b.evaluate("""() => [...document.querySelectorAll('#devs button')].map(x => x.dataset.k).map(k => {
             irEquipo(k, true); return [k, document.querySelectorAll('#guias details').length,
                 [...document.querySelectorAll('#guias details>div')].some(d => !d.textContent.trim())]; })""")

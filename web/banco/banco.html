@@ -1640,12 +1640,14 @@ MAN.d810={kind:"orig",doc:"810 Disk Drive Field Service Manual",meta:"FS015854 �
 MAN.xf551={kind:"none",doc:"Sin manual de servicio publicado",meta:"1987",
   links:[["Ficha técnica (Atarimania FAQ)","https://www.atarimania.com/faq-atari-400-800-xl-xe-what-is-the-atari-xf551-disk-drive_29.html"]],
   intro:"Atari no publicó manual de servicio de la XF551. Los datos son de fichas técnicas.",
+  dis:{"de": "Orden que muestran las fotos. No hay manual y la cantidad de tornillos no está confirmada.", "steps": ["Desenchufar todo y sacar la tapa: quedan a la vista el mecanismo y la fuente blindada.", "Desenchufar del mecanismo el cable plano y el conector de poder (rojo, azul y dos negros).", "Soltar y sacar el mecanismo.", "Levantar la placa de la base y darla vuelta para revisar las soldaduras."], "asm": "La palanca del frente se quiebra con facilidad. Hay un <a href='https://forums.atariage.com/topic/324169-atari-xf551-disk-drive-latch-disassemble-help/' target='_blank' rel='noopener'>hilo en AtariAge</a> sobre cómo sacarla.", "warn": ""},
   adj:[["Velocidad del motor","300 RPM","Las otras disqueteras Atari usan 288 o 290 RPM."]],
   parts:[["—","Controlador WD1772 (WD1770 en las últimas)"],["—","Microcontrolador 8040 o 8050"]],
   notes:["Alimentación: 9 V AC, adaptador de al menos 50 W.","Mecanismo Mitsumi (común): lee el reverso de discos de una cara. Chinon (escaso): usa el agujero índice y no lee ese reverso.","Algunos programas comerciales no cargan en ella."]};
 MAN.a2600={kind:"orig",doc:"2600/2600A VCS Domestic Field Service Manual",meta:"FD100133 · Rev. 02 · 1983 · Atari, Inc.",
   links:[["PDF original (archive.org)","https://archive.org/details/atari-2600-field-service-manual"]],
   intro:"Modelo de 6 switches (2600): dos placas unidas por un cable de 12 conductores. Los de 4 switches y el Jr. son 2600A, de una sola placa.",
+  dis:{"de": "<a href='https://www.ifixit.com/Guide/Atari+2600+Teardown/3541' target='_blank' rel='noopener'>Guía de iFixit</a>, modelo de 4 switches. El manual no trae el desarme.", "steps": ["Boca abajo, sacar los 4 tornillos Phillips de la base. Entran inclinados, unos 30°.", "Dar vuelta la consola y levantar la tapa.", "Desenchufar el cable RCA de la placa.", "Levantar la placa: no lleva más tornillos ni clips.", "Enderezar con alicate las 4 pestañas del blindaje y sacarlo."], "asm": "<b>De 6 switches:</b> son dos placas unidas por un cable de 12 conductores (J201). Las fotos 10 a 12 las muestran fuera de la carcasa; la cantidad de tornillos no está confirmada.", "warn": ""},
   chk:{ref:"Sección 5, págs. 5-2 a 5-4 (2600)",rows:[
    ["Pantalla de un color fijo","Placa madre: A200, A202, TIA, X200, Q200, Q201, línea de datos o dirección · Placa de switches: A101, modulador RF","Diagrama de flujo J, pág. 4-9"],
    ["Líneas verticales","A200, A201, A202, J200, línea de datos o dirección","Diagrama J, pág. 4-9"],
@@ -1808,14 +1810,24 @@ MAN.a2600.foro=[...MAN.a2600.foro,
 MAN.a400={kind:"orig",doc:"Atari 400/800 Home Computer Field Service Manual",meta:"Mayo 1983 · Atari, Inc.",
   links:[["PDF original, mayo 1983 (archive.org)","https://archive.org/details/atari400800fieldservicemanualmay1983"],["Technical Reference Notes 400/800 (archive.org)","https://archive.org/details/bitsavers_atari40080mputerTechnicalReferenceNotes1982_20170986"]],
   intro:"Modelo de 1979, hermano menor del 800: teclado de membrana, una sola ranura de cartucho y una tarjeta de RAM. Usa el mismo manual de servicio que el 800 (sección 4, desarme del 400 en págs. 4-1 a 4-7).",
-  notes:["Alimentación: 9 V AC, igual que el 800.","Teclado de membrana: si fallan teclas, revisar la cinta y limpiar los contactos de la membrana."]};
+  dis:{"ref": "Sección 4, págs. 4-1 a 4-7", "steps": ["Con la unidad boca abajo sobre algo blando, sacar los 4 tornillos de la base. Darla vuelta.", "Desenganchar la tapa superior del teclado, abrir la tapa de cartuchos y levantar la tapa superior.", "Sacar el único tornillo del teclado, levantarlo por la izquierda y desenchufar su cinta.", "Placa de fuente: desconectar el cable RF y sacar sus 2 tornillos.", "Separarla unos 6 mm de la fundición y sacar el émbolo del interruptor de seguridad. Después levantarla derecho, sin doblar los pines.", "Desconectar y sacar el parlante. Levantar el conjunto de la base.", "Cerrar y trabar la tapa de cartuchos, apoyar el conjunto de espaldas y sacar los 8 tornillos del blindaje inferior.", "Sacar la placa principal de la caja de aluminio y desenchufar las tarjetas de CPU y RAM.", "Desenganchar la guía plástica del cartucho."], "asm": "Son 15 tornillos en total: 4, 1, 2 y 8. Guárdalos por grupo; el manual insiste en no mezclarlos.", "warn": "Torque máximo: 6 lb·pulg en plástico, 10 lb·pulg en aluminio."},
+  chk:{"ref": "Sección 6, págs. 6-1 y 6-2", "rows": [["Pantalla con nieve", "Caja selectora, adaptador AC, selector de canal S201, ajuste del modulador A203, cable RF", "Diagrama AA, pág. 5-3"], ["Pantalla negra o gris", "Medir +5 V, −5 V y +12 V · CR201–CR209, C201–C205, C210, A201, A202, A301–A303, A103, A111, Z103–Z105, Q103, Q104, X101", "Diagrama BB, pág. 5-4"], ["Pantalla verde o amarilla", "Z103–Z105 · Z303, Z304", "Diagrama CC, pág. 5-6"], ["Pantalla azul fija", "A101, Q107, X101", "Diagrama DD, pág. 5-7"], ["Sin barras de color o malas", "Ajuste R309 · A301, A302 (CPU) · A111, Q107, X101, Q103, Q104", "Diagrama EE, pág. 5-9"], ["Sin barras grises", "A301, A111, Q107, ajuste R309, X101, Q103, Q104, modulador", "Diagrama HH, pág. 5-14"], ["Letras o figuras invertidas", "A302, A301 (CPU) · A111, Q107, modulador", "Diagrama II"], ["Fallan algunas teclas", "Teclado", "Diagrama KK, pág. 5-22"], ["Fallan todas las teclas", "A101, Z103, Z104", "Diagrama LL, pág. 5-22"], ["Sin sonido o faltan tonos", "A101, R160, R161, R166, R170, C164, C179, C184, Q105, Q106, L101, L118, A203", "Diagrama MM, pág. 5-24"], ["START, SELECT u OPTION no funcionan", "A301 (CPU) · R119–R122, C121–C124", "Diagrama NN, pág. 5-28"], ["Falla la prueba de ROM", "A103–A105", "Diagrama OO, pág. 5-29"], ["Falla la prueba de RAM", "Matriz de prueba de RAM", "Diagrama PP, pág. 5-31"], ["Joysticks no funcionan", "Matriz de prueba de puertos", "Diagrama QQ, pág. 5-33"]], "pie": "La lista del manual es común a la 400 y la 800. En la prueba de ROM nombra A401–A403, que son de la 800; en la 400 las ROM son A103–A105."},
+  adj:[["Color", "R309 (tarjeta CPU, 500 kΩ)", "En la prueba de barras de color, igualar la barra sobre la de referencia con la de abajo (pág. 3-6)."], ["Reloj", "3,579 MHz en A301, pines 28 y 29 · 1,789 MHz en A101 pin 7 y A102 pin 25", "Medir con osciloscopio o frecuencímetro (tabla 5-1, pág. 5-36)."]],
+  parts:[["A101", "POKEY (C012294)"], ["A102", "PIA 6520 (C014795)"], ["A103", "ROM 4K (C014599)"], ["A104", "ROM 4K (C012499)"], ["A105", "ROM 2K (C012399)"], ["A111", "CD4050, buffer"], ["Z101–Z102", "4051, lectura del teclado"], ["Z103", "74LS42, mapa de memoria"], ["Z104", "74LS10"], ["Z105", "74LS138, decodificador de E/S"], ["X101", "Cristal 3,579575 MHz"], ["A301", "GTIA (C014805)"], ["A302", "ANTIC (C012296)"], ["A303", "CPU 6502B"], ["R309", "Ajuste de color"], ["A201", "Regulador +12 V"], ["A202", "Regulador +5 V"], ["A203", "Modulador RF"], ["CR206–CR209", "Diodos rectificadores"], ["Z505–Z512", "RAM (tarjeta de RAM)"]],
+  notes:["Alimentación: 9 V AC, igual que el 800.","Teclado de membrana: si fallan teclas, revisar la cinta y limpiar los contactos de la membrana.","La tarjeta CPU de la foto es posterior a la del manual: trae 6502C (C014806) en A303 y un 74LS244 en Z302."]};
 MAN.a5200={kind:"orig",doc:"CX5200 Field Service Manual",meta:"Rev. 3, junio 1983 · Atari, Inc.",
   links:[["PDF original Rev. 3 (archive.org)","https://archive.org/details/CX_5200_Field_Service_Manual_Rev_3_June_1983_U"],["Copia en Atarimania (PDF)","https://www.atarimania.com/documents/Atari_5200_Field_Service_Manual.pdf"]],
   intro:"Consola de 1982 con el mismo chipset que los computadores de 8 bits (ANTIC, GTIA, POKEY). Hay versión de 4 puertos y de 2 puertos; el manual trae síntomas y esquemas de ambas, más el desarme y alineación de los controles.",
-  notes:["El manual incluye prueba con cartucho de diagnóstico y tabla de códigos de error.","Los controles analógicos fallan seguido: el manual trae su desarme y la alineación de los potenciómetros."]};
+  dis:{"de": "Pág. 1-3 del manual, <a href='https://www.ifixit.com/Guide/Atari+5200+Disassembly/30257' target='_blank' rel='noopener'>guía de iFixit</a> y usuarios de AtariAge", "steps": ["Con la consola boca abajo, sacar los tornillos Phillips de la base. El manual habla de 5 y la guía de iFixit de 7: cuenta los de la tuya.", "Darla vuelta y sacar la tapa superior, deslizándola.", "La placa va atornillada a la base junto con su blindaje. Sacar esos tornillos y levantar todo junto, con cuidado en la esquina trasera derecha, donde la placa se engancha.", "Enderezar con alicate de punta las pestañas del blindaje y separar sus dos mitades. No las cortes: después cuesta más sacarlo."], "asm": "<b>Control</b> (págs. 6-10 y 6-11): hacer palanca en el marco de los botones superiores y sacarlos. Quitar los 3 tornillos de abajo, separar la carcasa y retirar el circuito flexible con el teclado. Tirar hacia arriba los dos botones de disparo de cada lado. Antes de sacar la palanca, anotar la posición de la placa actuadora.", "warn": "El manual no describe paso a paso el desarme de la consola; solo el del control."},
+  chk:{"ref": "Sección 5, págs. 5-1 y 5-2 (4 puertos)", "rows": [["Pantalla de un color fijo", "A7, A2, A3, A5, Y1, Q1, Q2, VR1"], ["Líneas verticales", "J1, A2, A3, A5, A7, línea de datos o dirección abierta o en corto"], ["Pantalla con nieve", "VR2, A26, modulador RF"], ["Imagen deformada", "Modulador RF, A1, A5, A3"], ["Sin color", "A5, Q3, C9, C11, Y1"], ["Color débil", "Q3, C11, C9, R29, R32"], ["Sin sonido", "A7, Q4, C14, C13, L1"], ["Fallan solo algunos tonos", "A7"], ["Palanca no funciona", "Puerto de control, A5, A7, C91–C106, R106–R113"], ["Teclado del control no funciona", "Puerto de control, A9–A12"], ["Botón de disparo no funciona", "Puerto de control, A5, R114–R117, C107–C110"]], "pie": "Los números van con la letra A, como en la placa universal (CA020108) de la foto y en la de 2 puertos. La primera placa de 4 puertos (CA018087) usa los mismos con U: U2, U3, U5. La excepción es el 4013, que ahí es U29."},
+  cod:{"ref": "tabla 3-1, pág. 3-9", "rows": [["0 a 7", "RAM: U25, U24, U23, U22, U21, U20, U19 y U18, en ese orden"], ["8 a 11", "Puertos 1 a 4: datos y teclado"], ["12 a 15", "Disparo de los controles 0 a 3"], ["16 a 19", "Disparo superior de los controles 0 a 3"], ["22 a 29", "Líneas de las palancas 0 a 7"], ["30", "ROM del sistema, U8"]], "pie": "Si cambiar la RAM no lo arregla, seguir con U15, U16, U17 y U28 en la primera placa, o A14 a A17 en la universal."},
+  adj:[["Color", "R8 (500 kΩ)", "Girar hasta que las barras sobre y bajo la línea de referencia queden a un tono de diferencia (pág. 3-5)."], ["Palancas (POKEY)", "R132 (1 kΩ)", "Puerto 1 HOR en 112 ±1; los demás entre 100 y 124 (págs. 3-7 y 3A-9)."], ["Control", "Menos de 25 en la posición 1, más de 190 en la 2", "Alineación del potenciómetro (pág. 6-3)."]],
+  parts:[["A1", "CD4050"], ["A2", "CPU 6502 (C014806)"], ["A3", "ANTIC (C012296)"], ["A5", "GTIA (C014805)"], ["A6", "74LS139"], ["A7", "POKEY (C012294)"], ["A8", "ROM del sistema (C019156)"], ["A9–A13", "4052, multiplexores de los controles"], ["A14", "74LS125"], ["A15", "74LS51"], ["A16–A17", "74LS258"], ["A18–A25", "RAM 16K × 1"], ["A26", "4013"], ["A27", "74LS00"], ["VR1–VR2", "Reguladores +5 V"], ["Y1", "Cristal 3,579575 MHz"]],
+  notes:["Los controles analógicos fallan seguido: el manual trae su desarme y la alineación de los potenciómetros."]};
 MAN.a7800={kind:"none",doc:"Sin manual de servicio",meta:"Solo existen esquemas",
   links:[],
   intro:"Consola de 1986, compatible con casi todos los cartuchos de 2600.",
+  dis:{"de": "<a href='https://www.gametechwiki.com/w/index.php/Special:MobileDiff/4772' target='_blank' rel='noopener'>Guía de usuarios en GameTechWiki</a>, sin terminar. No hay manual.", "steps": ["Boca abajo, sacar los 5 tornillos de la base. Darla vuelta y levantar la tapa.", "Sacar la placa: no va atornillada a la base.", "Enderezar con alicate las pestañas del blindaje, incluidas las 2 que quedan detrás de la ranura del cartucho. Si una se resiste, vuelve a enderezarla antes de tirar.", "Plástico de la ranura: sacar sus 2 tornillos, más chicos que los demás, y empujar las lengüetas por sus agujeros."], "asm": "Al armar, el blindaje cuesta más ponerlo que sacarlo: presenta todas las pestañas antes de doblar la primera.", "warn": ""},
   notes:["Según el foro AtariAge no hay manual de servicio del 7800, solo esquemas.","R57 ajusta el color en modo 7800 y R58 en modo 2600 (los dos potenciómetros junto a la RAM)."]};
 MAN.a800={kind:"orig",doc:"Atari 400/800 Home Computer Field Service Manual",meta:"Mayo 1983 · Atari, Inc.",
   links:[["PDF original, mayo 1983 (archive.org)","https://archive.org/details/atari400800fieldservicemanualmay1983"],["Sams Computerfacts Atari 800 (archive.org)","https://archive.org/details/samscomputerfactstechnicalservicedataatarimodel800computer1984sams"],["Technical Reference Notes 400/800 (archive.org)","https://archive.org/details/bitsavers_atari40080mputerTechnicalReferenceNotes1982_20170986"]],
@@ -1906,7 +1918,7 @@ add("d1050",[["Lectura errática","Bastó limpiar el cabezal."],["El motor no gi
 add("a2600",[["Interferencia en RF tras restaurar un 6 switches","Limpieza, 3 condensadores y regulador nuevos devolvieron la imagen; la interferencia siguió, sin solución publicada."],["Mala sintonía y ruido por RF (2600 Jr.)","Mod de video compuesto con transistor 2N3904: mejoró, con algo de ruido."]]);}
 
 {const A=(k,r)=>{if(MAN[k])MAN[k].foro=[...(MAN[k].foro||[]),...r];};
-const F={"XL": [["Pantalla roja, negra o café al encender", "Lo más común: RAM, ROM del sistema y MMU (C061618). El MMU se reemplaza con una GAL16V8 programada.", "https://forums.atariage.com/topic/292497-600xl-and-800xl-red-screen-repair/"], ["Pantalla negra: revisión rápida", "Medir 5 V en el Vcc de cada chip y los diodos con el multímetro: un diodo en corto también da pantalla negra.", "https://forums.atariage.com/topic/282180-atari-800-xl-black-screen/page/4/"], ["Pantalla negra que vuelve al presionar un chip", "Contacto flojo en el zócalo. En un caso, presionar el OS con el equipo encendido dio la pantalla READY.", "https://forums.atariage.com/topic/341899-atari-800xl-with-black-screen"], ["Murió tras usar otra fuente", "Una fuente equivocada puede matar RAM, MMU y FREDDIE juntos. Medir que la fuente dé 5 V antes de probar chips.", "https://forums.atariage.com/topic/128129-another-dead-130xe/"]], "XE": [["130XE: ANTIC de repuesto", "Necesita la variante E del ANTIC; la del 65XE no sirve. El 130XE usa EMMU y los demás XE, MMU.", "https://forums.atariage.com/topic/178248-130xe-next-up-for-repairs/"], ["Pantalla amarilla", "Revisar RAM, CPU, OS y MMU. Si están bien, el reloj: FREDDIE pin 2 recibe el oscilador de su pin 37, que también va al GTIA pin 28.", "https://forums.atariage.com/topic/350849-atari-130xe-yellow-screen-issue"]], "a800": [["Pantalla en blanco o fallas intermitentes", "Limpiar los contactos de las tarjetas con goma de borrar para quitar la corrosión oscura.", "https://forums.atariage.com/topic/289043-atari-800-solid-white-screen/"]], "a400": [["Gráficos corruptos", "Sacar las tarjetas de CPU y RAM y limpiar sus contactos con goma antes de culpar al ANTIC o al GTIA.", "https://forums.atariage.com/topic/289751-graphics-problems-on-atari-400/"]], "c410": [["Error 143 en casi todas las cintas", "Ya con correas nuevas, revisar el azimut.", "https://www.vcfed.org/forum/forum/genres/atari/1236006-azimuth-adjustment-on-atari-410-casstte-player"], ["Probar el borrado", "Grabar sobre una cinta con música y escucharla en otro equipo: no debe oírse lo anterior.", "https://forums.atariage.com/topic/3376-program-recorder-problems"]], "c1010": [["Carga lo que grabó, pero no cintas comerciales", "Cabezal desalineado: ajustar el azimut.", "https://forums.atariage.com/topic/195138-head-alignment-adjustment-in-atari-1010"], ["1010 HK: error o entra a Self Test", "Revisar correa principal (plana o derretida) y limpiar los interruptores, sobre todo el grande de muchos contactos. Caso sin cierre publicado.", "https://forums.atariage.com/topic/353189-atari-1010-hk-same-problem-with-all-of-them-help-needed"]], "xc12": [["El motor gira pero la cinta no", "Correa gastada y volante desarmado (sus dos piezas plásticas se separan). Rearmarlo exige desarmar bastante.", "https://forums.atariage.com/topic/306219-xc12-repair/"]], "d1050": [["Ajustar la velocidad", "288 rpm. Potenciómetro en una cajita con tornillo, atrás a la izquierda; puede venir sellado con cera verde. Medir con el disco de diagnóstico o RPM.COM de SpartaDOS.", "https://forums.atariage.com/topic/280345-1050-drive-issue/"], ["Medir sin software", "Luz estroboscópica sobre el volante marcado, o video a 240 cuadros por segundo: a 288 rpm da 50 cuadros por vuelta.", "https://forums.atariage.com/topic/316721-both-1050-drives-gone-bad/page/2/"], ["Cambié el mecanismo", "Reajustar las rpm y el condensador del controlador para esa pareja de placa y mecanismo.", "https://forums.atariage.com/topic/351466-yet-another-1050-with-boot-errors"], ["Gira, pero el diagnóstico marca 0 rpm", "Era una soldadura fría entre U5 pin 4 y Q4.", "https://forums.atariage.com/topic/362760-atari-1050-problem-rpm-0-but-spinning/"], ["Fallas más comunes", "Condensador seco, CA3086 (U1), reguladores, diodos, 6532, sensor de pista 0 o de protección, y el fusible dentro del transformador (cortar el epoxi).", "https://forums.atariage.com/topic/133041-1050-woes-any-advice-how-to-fix/page/2/"]], "d810": [["Ajustar la velocidad", "No usar la marca estroboscópica de la base: está hecha para 300 rpm y la unidad va a 288.", "https://atarimagazines.com/v2n4/atariclinic.php"], ["810 antiguo (MPI) con fallas varias", "Fuente mal regulada y sin separador de datos. La mejora de Atari cambió la placa de fuente, agregó placa analógica y separador, y ROM Rev. C.", "https://forums.atariage.com/topic/223137-810-disk-drive-differences/"]], "xf551": [["Se desconecta o no responde", "Repasar con soldadura nueva todo el conector SIO y el de energía. Conectar y sacar el cable con cuidado.", "https://forums.atariage.com/topic/332451-css-xfd-15-dual-drive-xf551-trouble-shooting"], ["Zumbido en la fuente", "Medir AC en los reguladores: debe dar cero. En DC pueden marcar 12 V con 4 V de zumbido encima.", "https://forums.atariage.com/topic/286040-xf551-troubleshooting/page/2/"], ["No formatea a 360K", "Un usuario cambió el mecanismo Mitsumi por un Teac FD-55BR y el frente calzó.", "https://forums.atariage.com/topic/289882-help-with-xf551/"]], "a2600": [["La imagen se corta a los minutos", "Si al desenchufar y enchufar con el switch en ON vuelve, es el 7805. Cambiarlo junto al condensador tipo chiclet.", "https://forums.atariage.com/topic/241061-atari-2600-picture-cutting-out-after-a-few-minutes-of-gameplay/"], ["Sin imagen con chips y 5 V bien", "Medir el reloj: TIA pines 4, 11 y 26; 6507 pines 26 y 27; RIOT pin 39.", "https://forums.atariage.com/topic/316393-atari-2600-repair-help-needed"], ["Qué chip falla más", "Según un reparador: la CPU, después la TIA; el RIOT rara vez.", "https://forums.atariage.com/topic/275045-diagnose-and-repairing-a-dead-2600-4swvader-pal/"], ["Imagen pobre o joysticks fallando", "Resoldar CPU, TIA, RIOT, conector RF, puertos de joystick y switches. En 6 switches, también los cables a la placa de switches.", "https://consolemods.org/wiki/Atari_2600:General_Troubleshooting"]], "a5200": [["No enciende o el botón no responde", "En el 4 puertos, revisar la switchbox; luego el 4013 junto al interruptor, que controla el encendido.", "https://forums.atariage.com/topic/315229-atari-5200-power-issue-help-needed/"], ["Switchbox que falla", "Resoldar el conector RCA. Conectar el cable RF antes de enchufar el transformador.", "https://forums.atariage.com/topic/253145-5200-newcomer-troubleshooting/"], ["Fuente equivocada", "El transformador del 2 puertos no es el del 4 puertos.", "https://forums.atariage.com/topic/234098-help-is-my-5200-doa/"]], "a7800": [["Pantalla negra en juegos 2600 y 7800", "Buscar en lo común a ambos modos (RF, U3, reloj, reset) antes que en MARIA o TIA.", "https://forums.atariage.com/topic/286703-no-signal-output-from-7800"], ["Pantalla negra de un día para otro", "Revisar pistas de J1 a U5, U6 y U7 bajo la guía del cartucho: el roce las corta.", "https://forums.atariage.com/topic/249358-black-screen-of-death/page/2"], ["Funciona solo después de calentarse", "Soldadura fría probable: revisar reset, reloj y alimentación de cada chip.", "https://forums.atariage.com/topic/331120-black-screen-on-7800/"], ["No enciende", "El encendido lo controla un 4013, el mismo del 5200.", "https://forums.atariage.com/topic/326877-help-with-repair/"], ["Pantalla blanca", "Revisar el regulador 7805 con disipador.", "https://forums.atariage.com/topic/239852-7800-white-screen-when-power-on"]]};
+const F={"XL": [["Pantalla roja, negra o café al encender", "Lo más común: RAM, ROM del sistema y MMU (C061618). El MMU se reemplaza con una GAL16V8 programada.", "https://forums.atariage.com/topic/292497-600xl-and-800xl-red-screen-repair/"], ["Pantalla negra: revisión rápida", "Medir 5 V en el Vcc de cada chip y los diodos con el multímetro: un diodo en corto también da pantalla negra.", "https://forums.atariage.com/topic/282180-atari-800-xl-black-screen/page/4/"], ["Pantalla negra que vuelve al presionar un chip", "Contacto flojo en el zócalo. En un caso, presionar el OS con el equipo encendido dio la pantalla READY.", "https://forums.atariage.com/topic/341899-atari-800xl-with-black-screen"], ["Murió tras usar otra fuente", "Una fuente equivocada puede matar RAM, MMU y FREDDIE juntos. Medir que la fuente dé 5 V antes de probar chips.", "https://forums.atariage.com/topic/128129-another-dead-130xe/"]], "XE": [["130XE: ANTIC de repuesto", "Necesita la variante E del ANTIC; la del 65XE no sirve. El 130XE usa EMMU y los demás XE, MMU.", "https://forums.atariage.com/topic/178248-130xe-next-up-for-repairs/"], ["Pantalla amarilla", "Revisar RAM, CPU, OS y MMU. Si están bien, el reloj: FREDDIE pin 2 recibe el oscilador de su pin 37, que también va al GTIA pin 28.", "https://forums.atariage.com/topic/350849-atari-130xe-yellow-screen-issue"]], "a800": [["Pantalla en blanco o fallas intermitentes", "Limpiar los contactos de las tarjetas con goma de borrar para quitar la corrosión oscura.", "https://forums.atariage.com/topic/289043-atari-800-solid-white-screen/"]], "a400": [["Gráficos corruptos", "Sacar las tarjetas de CPU y RAM y limpiar sus contactos con goma antes de culpar al ANTIC o al GTIA.", "https://forums.atariage.com/topic/289751-graphics-problems-on-atari-400/"]], "c410": [["Error 143 en casi todas las cintas", "Ya con correas nuevas, revisar el azimut.", "https://www.vcfed.org/forum/forum/genres/atari/1236006-azimuth-adjustment-on-atari-410-casstte-player"], ["Probar el borrado", "Grabar sobre una cinta con música y escucharla en otro equipo: no debe oírse lo anterior.", "https://forums.atariage.com/topic/3376-program-recorder-problems"]], "c1010": [["Carga lo que grabó, pero no cintas comerciales", "Cabezal desalineado: ajustar el azimut.", "https://forums.atariage.com/topic/195138-head-alignment-adjustment-in-atari-1010"], ["1010 HK: error o entra a Self Test", "Revisar correa principal (plana o derretida) y limpiar los interruptores, sobre todo el grande de muchos contactos. Caso sin cierre publicado.", "https://forums.atariage.com/topic/353189-atari-1010-hk-same-problem-with-all-of-them-help-needed"]], "xc12": [["El motor gira pero la cinta no", "Correa gastada y volante desarmado (sus dos piezas plásticas se separan). Rearmarlo exige desarmar bastante.", "https://forums.atariage.com/topic/306219-xc12-repair/"]], "d1050": [["Ajustar la velocidad", "288 rpm. Potenciómetro en una cajita con tornillo, atrás a la izquierda; puede venir sellado con cera verde. Medir con el disco de diagnóstico o RPM.COM de SpartaDOS.", "https://forums.atariage.com/topic/280345-1050-drive-issue/"], ["Medir sin software", "Luz estroboscópica sobre el volante marcado, o video a 240 cuadros por segundo: a 288 rpm da 50 cuadros por vuelta.", "https://forums.atariage.com/topic/316721-both-1050-drives-gone-bad/page/2/"], ["Cambié el mecanismo", "Reajustar las rpm y el condensador del controlador para esa pareja de placa y mecanismo.", "https://forums.atariage.com/topic/351466-yet-another-1050-with-boot-errors"], ["Gira, pero el diagnóstico marca 0 rpm", "Era una soldadura fría entre U5 pin 4 y Q4.", "https://forums.atariage.com/topic/362760-atari-1050-problem-rpm-0-but-spinning/"], ["Fallas más comunes", "Condensador seco, CA3086 (U1), reguladores, diodos, 6532, sensor de pista 0 o de protección, y el fusible dentro del transformador (cortar el epoxi).", "https://forums.atariage.com/topic/133041-1050-woes-any-advice-how-to-fix/page/2/"]], "d810": [["Ajustar la velocidad", "No usar la marca estroboscópica de la base: está hecha para 300 rpm y la unidad va a 288.", "https://atarimagazines.com/v2n4/atariclinic.php"], ["810 antiguo (MPI) con fallas varias", "Fuente mal regulada y sin separador de datos. La mejora de Atari cambió la placa de fuente, agregó placa analógica y separador, y ROM Rev. C.", "https://forums.atariage.com/topic/223137-810-disk-drive-differences/"]], "xf551": [["No conversa con el computador", "En una unidad fueron varias cosas simples: un chip mal metido en su zócalo, soldaduras frías y el conector de poder sucio.", "https://retrohax.net/?p=33598"], ["Se desconecta o no responde", "Repasar con soldadura nueva todo el conector SIO y el de energía. Conectar y sacar el cable con cuidado.", "https://forums.atariage.com/topic/332451-css-xfd-15-dual-drive-xf551-trouble-shooting"], ["Zumbido en la fuente", "Medir AC en los reguladores: debe dar cero. En DC pueden marcar 12 V con 4 V de zumbido encima.", "https://forums.atariage.com/topic/286040-xf551-troubleshooting/page/2/"], ["No formatea a 360K", "Un usuario cambió el mecanismo Mitsumi por un Teac FD-55BR y el frente calzó.", "https://forums.atariage.com/topic/289882-help-with-xf551/"]], "a2600": [["La imagen se corta a los minutos", "Si al desenchufar y enchufar con el switch en ON vuelve, es el 7805. Cambiarlo junto al condensador tipo chiclet.", "https://forums.atariage.com/topic/241061-atari-2600-picture-cutting-out-after-a-few-minutes-of-gameplay/"], ["Sin imagen con chips y 5 V bien", "Medir el reloj: TIA pines 4, 11 y 26; 6507 pines 26 y 27; RIOT pin 39.", "https://forums.atariage.com/topic/316393-atari-2600-repair-help-needed"], ["Qué chip falla más", "Según un reparador: la CPU, después la TIA; el RIOT rara vez.", "https://forums.atariage.com/topic/275045-diagnose-and-repairing-a-dead-2600-4swvader-pal/"], ["Imagen pobre o joysticks fallando", "Resoldar CPU, TIA, RIOT, conector RF, puertos de joystick y switches. En 6 switches, también los cables a la placa de switches.", "https://consolemods.org/wiki/Atari_2600:General_Troubleshooting"]], "a5200": [["No enciende o el botón no responde", "En el 4 puertos, revisar la switchbox; luego el 4013 junto al interruptor, que controla el encendido.", "https://forums.atariage.com/topic/315229-atari-5200-power-issue-help-needed/"], ["Switchbox que falla", "Resoldar el conector RCA. Conectar el cable RF antes de enchufar el transformador.", "https://forums.atariage.com/topic/253145-5200-newcomer-troubleshooting/"], ["Fuente equivocada", "El transformador del 2 puertos no es el del 4 puertos.", "https://forums.atariage.com/topic/234098-help-is-my-5200-doa/"]], "a7800": [["Corre juegos de 2600, pero no de 7800", "Limpiar y enderezar los contactos de la ranura: los cartuchos de 7800 usan dos más por lado. Probar otra fuente. Después, RAM 6116 y MARIA.", "https://forums.atariage.com/topic/351778-7800-plays-2600-games-but-not-7800-games/"], ["El botón de encendido no responde", "Puentear un instante sus dos patas: si enciende, el botón está malo. Es un pulsador de 12 × 12 mm; compara la altura antes de comprarlo.", "https://forums.atariage.com/topic/353099-replacing-7800-power-button/"], ["No enciende y el botón está bueno", "Medir el pin 1 de U10 (4013): 0 V apagada, cerca de 5 V encendida. Si queda en 0 V, falla el 4013 o lo que lo rodea. Si sube a 5 V, revisar Q9 y Q10.", "https://forums.atariage.com/topic/163769-my-7800-wont-power-on/"], ["No se apaga", "Un corto en Q9 o Q10 la deja encendida hasta desenchufarla. En algunas placas PAL esos transistores llevan otro número.", "https://forums.atariage.com/topic/309255-atari-7800-won%E2%80%99t-turn-off/"], ["Pantalla negra en juegos 2600 y 7800", "Buscar en lo común a ambos modos (RF, U3, reloj, reset) antes que en MARIA o TIA.", "https://forums.atariage.com/topic/286703-no-signal-output-from-7800"], ["Pantalla negra de un día para otro", "Revisar pistas de J1 a U5, U6 y U7 bajo la guía del cartucho: el roce las corta.", "https://forums.atariage.com/topic/249358-black-screen-of-death/page/2"], ["Funciona solo después de calentarse", "Soldadura fría probable: revisar reset, reloj y alimentación de cada chip.", "https://forums.atariage.com/topic/331120-black-screen-on-7800/"], ["No enciende", "El encendido lo controla un 4013, el mismo del 5200.", "https://forums.atariage.com/topic/326877-help-with-repair/"], ["Pantalla blanca", "Revisar el regulador 7805 con disipador.", "https://forums.atariage.com/topic/239852-7800-white-screen-when-power-on"]]};
 A("600xl",F.XL);A("800xl",F.XL);A("xe",[...F.XL,...F.XE]);
 for(const k of ["a800","a400","c410","c1010","xc12","d1050","d810","xf551","a2600","a5200","a7800"])A(k,F[k]);}
 
@@ -1928,17 +1940,18 @@ function secHTML(){
   // Desarme
   h+=`<div class="sec"><h3 class="sect">Desarme</h3>`;
   h+=desHTML(devKey());
-  if(m.dis) h+=src(`Según el manual · ${m.dis.ref}`)+`<ol class="steps">${m.dis.steps.map(x=>`<li>${x}</li>`).join("")}</ol>${m.dis.asm?`<p class="small">${m.dis.asm}</p>`:""}${m.dis.warn?`<p class="small"><b>Ojo:</b> ${m.dis.warn}</p>`:""}`;
+  if(m.dis) h+=src(m.dis.de||`Según el manual · ${m.dis.ref}`)+`<ol class="steps">${m.dis.steps.map(x=>`<li>${x}</li>`).join("")}</ol>${m.dis.asm?`<p class="small">${m.dis.asm}</p>`:""}${m.dis.warn?`<p class="small"><b>Ojo:</b> ${m.dis.warn}</p>`:""}`;
   else if(d){const Ls=layers(d);h+=src("Guía del banco (el manual no la describe)")+`<ol class="steps">${Ls.slice(0,-1).filter(L=>L.open).map(L=>`<li><b>${L.name}.</b> ${L.open}</li>`).join("")}</ol>`;}
   else h+=none("El manual no describe el desarme.");
   if(d) h+=`<details class="benchdet"><summary>Desarme interactivo por capas</summary><div id="benchslot"></div></details>`;
   h+=`</div>`;
   // Síntomas
   h+=`<div class="sec"><h3 class="sect">Síntomas</h3>`;
-  if(m.chk) h+=src(`Lista del manual · ${m.chk.ref}`)+`<table><tr><th>Síntoma</th><th>Causas posibles</th><th>Acción</th></tr>${m.chk.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}${chipsHTML(k,r[1])}</td><td>${r[2]}</td></tr>`).join("")}</table>`;
+  if(m.chk) h+=src(`Lista del manual · ${m.chk.ref}`)+`<table><tr><th>Síntoma</th><th>Causas posibles</th>${m.chk.rows[0][2]?"<th>Acción</th>":""}</tr>${m.chk.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}${chipsHTML(k,r[1])}</td>${r[2]?`<td>${r[2]}</td>`:""}</tr>`).join("")}</table>`+(m.chk.pie?`<p class="small">${m.chk.pie}</p>`:"");
   else if(d){h+=src("Guía del banco (el manual no trae lista de síntomas)")+`<table><tr><th>Síntoma</th><th>Revisar en orden</th></tr>${symptoms(d).map(r=>`<tr><td>${r[0]}</td><td><ol class="pasosf">${r[1].map(x=>`<li><b>${C[x[0]]?C[x[0]].n:x[0]}.</b> ${x[1]||""}</li>`).join("")}</ol></td></tr>`).join("")}</table>`;}
   else if(xcur&&XD[xcur].grp==="Disqueteras") h+=src("Fallas comunes de disqueteras (manuales 810 y 1050, y foros)")+DRVTABLE;
   else h+=none("Sin lista de síntomas en el banco; ver el manual enlazado.");
+  if(m.cod) h+=`<p class="secsrc" style="margin-top:14px">Códigos del cartucho de diagnóstico · ${m.cod.ref}</p><table class="codigos"><tr><th>Código</th><th>Qué falla</th></tr>${m.cod.rows.map(r=>`<tr><td class="des">${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table><p class="small">${m.cod.pie}</p>`;
   if(m.foro) h+=`<p class="secsrc" style="margin-top:14px">${m.foro.every(r=>r[2].includes("retrogames"))?"Foro RetroGames":"Foros y guías de usuarios"}</p><table><tr><th>Falla</th><th>Qué hacer</th><th></th></tr>${m.foro.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><a href="${r[2]}" target="_blank" rel="noopener">${/retrogames|atariage|vcfed/.test(r[2])?"hilo":r[2].includes("facebook")?"grupo":"guía"}</a></td></tr>`).join("")}</table>`;
   h+=`</div>`;
   // Ajustes
@@ -1997,7 +2010,7 @@ function manHTML(){
   }
   if(left||right) h+=`<div class="mgrid"><div>${left}</div><div>${right}</div></div>`;
   if(m.chk){
-    h+=`<div class="msec"><h5>Lista de síntomas del manual<span>${m.chk.ref}</span></h5><table><tr><th>Síntoma</th><th>Causas posibles</th><th>Acción</th></tr>${m.chk.rows.map(r=>`<tr><td>${r[0]}</td><td class="des">${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table><p class="mnote">Traducido y resumido del manual. Las causas siguen el orden de probabilidad que indica el manual.</p></div>`;
+    h+=`<div class="msec"><h5>Lista de síntomas del manual<span>${m.chk.ref}</span></h5><table><tr><th>Síntoma</th><th>Causas posibles</th><th>Acción</th></tr>${m.chk.rows.map(r=>`<tr><td>${r[0]}</td><td class="des">${r[1]}</td><td>${r[2]||""}</td></tr>`).join("")}</table><p class="mnote">Traducido y resumido del manual. Las causas siguen el orden de probabilidad que indica el manual.</p></div>`;
   }
   return h;
 }
@@ -2066,7 +2079,7 @@ const DES={
  xf551:[{a:"92a2b1849c99334413f7c28827b5732a",t:"Tapa retirada: mecanismo Mitsumi y fuente blindada",c:"retrohax.net",l:"uso personal",u:"https://retrohax.net/?p=33598"},
   {a:"2a563eb1f4ba007e139ddb66f938612d",t:"Mecanismo fuera, con su blindaje superior",c:"retrohax.net",l:"uso personal",u:"https://retrohax.net/?p=33598"},
   {a:"75a3ca71e20cb248ecdc1a190360bad0",t:"Sin blindaje: cabezal y sensor de índice",c:"retrohax.net",l:"uso personal",u:"https://retrohax.net/?p=33598"},
-  {a:"63e79c7f4b62ce6c2b1bc0b631bf4f7e",t:"Placa fuera: controlador 8050, WD1770/2793 y cable plano",c:"retrohax.net",l:"uso personal",u:"https://retrohax.net/?p=33598"},
+  {a:"63e79c7f4b62ce6c2b1bc0b631bf4f7e",t:"Placa fuera: 8040, WD1770 y cable plano",c:"retrohax.net",l:"uso personal",u:"https://retrohax.net/?p=33598"},
   {a:"8b697c04ee6d44005f77c453646bfab4",t:"Lado de soldaduras: revisar puentes y soldaduras del enchufe de poder",c:"retrohax.net",l:"uso personal",u:"https://retrohax.net/?p=33598"}],
  a400:[{a:"cdda5fe4a9850b5777af54d0ebfa6f8c",t:"Abrir la tapa de cartuchos: caja de aluminio y ranura",c:"Evan-Amos",l:"CC BY-SA 3.0",u:"https://commons.wikimedia.org/wiki/File:Atari-400-Computer-Opened.jpg"},
   {a:"40cb637bd4493570d777e526cb1f0269",t:"Carcasa superior fuera: blindaje, placa de fuente y parlante",c:"oldcrap.org",l:"uso personal",u:"https://oldcrap.org/2020/05/06/atari-400/"},
@@ -2132,12 +2145,375 @@ GAL.a5200=[{a:"8d8dcd13f802b609561bf917999aea0a",t:"Exterior (4 puertos)",c:"Eva
 GAL.a7800=[{a:"34a3643a980aa0656987bfa4af1cac89",t:"Exterior",c:"Evan-Amos",l:"Dominio público",u:"https://commons.wikimedia.org/wiki/File:Atari-7800-Console-FL.jpg"}];
 GAL.a800=[{a:"b25306d226a89180704e1cff0fe0d5f4",t:"Exterior",c:"Evan-Amos",l:"Dominio público",u:"https://commons.wikimedia.org/wiki/File:Atari-800-Computer-FL.jpg"},{a:"839ab8a51d81481c9592b1bc286827bf",t:"Costado: monitor, SIO, canal 2/3, encendido y 9 V AC",c:"Evan-Amos",l:"Dominio público",u:"https://commons.wikimedia.org/wiki/File:Atari-800-Computer-Port-Side.jpg"}];
 GAL["800xl"]=[]; GAL.c1010=[]; GAL.a2600=[]; GAL.d1050=GAL.d1050.slice(0,1);
-function desHTML(k){const L=DES[k]; if(!L) return `<p class="secsrc">Sin fotos de desarme con licencia libre para este equipo.</p>`; return `<div class="gal des">${L.map((g,i)=>`<button data-lb="des_${k}:${i}" aria-label="Ampliar: ${g.t}"${marcasDe(g.a).length>5?' class="conpiezas"':""}><img loading="lazy" src="/_blob/${g.a}" alt="${g.t}"><span><b>${i+1}</b> ${g.t}</span></button>`).join("")}</div>`;}
+function desHTML(k){const L=DES[k]; if(!L) return `<p class="secsrc">Sin fotos de desarme con licencia libre para este equipo.</p>`; return `<div class="gal des">${L.map((g,i)=>`<button data-lb="des_${k}:${i}" aria-label="Ampliar: ${g.t}"${marcasDe(g.a).length>4?' class="conpiezas"':""}><img loading="lazy" src="/_blob/${g.a}" alt="${g.t}"><span><b>${i+1}</b> ${g.t}</span></button>`).join("")}</div>`;}
 function galHTML(k,cls){return `<div class="gal ${cls||""}">${GAL[k].map((g,i)=>`<button data-lb="${k}:${i}" aria-label="Ampliar foto: ${g.t}"><img loading="lazy" src="/_blob/${g.a}" alt="${g.t}"><span>${g.t}</span></button>`).join("")}</div>`;}
 /* Foto grande. Tocarla la acerca en ese punto; si es una de las que tienen
    piezas marcadas, se pueden mostrar y tocar cada una para saber qué es. */
 const LB={g:null,k:null,i:0,zoom:1,ver:false,solo:null};
-const marcasDe=a=>{const p=Object.values(photos).find(p=>p.assetId===a); return p&&p.spots?p.spots.filter(s=>C[s.id]):[];};
+/* Piezas que no están en la biblioteca de los computadores: consolas y disqueteras. */
+const PZ={
+ p_6507:{n:"Procesador 6507",role:"Un 6502 en encapsulado de 28 pines. Ejecuta el programa: el del cartucho en la 2600, el de la ROM en las disqueteras."},
+ p_tia:{n:"TIA",role:"Genera la imagen y el sonido, y lee los botones de disparo y las paletas."},
+ p_riot:{n:"RIOT 6532",role:"Junta 128 bytes de RAM, un temporizador y dos puertos de entrada y salida. En las consolas lee las palancas y los interruptores."},
+ p_maria:{n:"MARIA",role:"Chip de video propio de la 7800. En los juegos de 2600 la imagen la hace la TIA."},
+ p_ram78:{n:"RAM de la 7800",role:"Dos chips de 2 KB. La usan los juegos de 7800."},
+ p_bios:{n:"ROM BIOS",role:"Lo primero que corre al encender: revisa el cartucho y elige modo 7800 o 2600."},
+ p_ram128:{n:"RAM 6810",role:"128 bytes de memoria de trabajo para el procesador de la disquetera."},
+ p_rom:{n:"ROM",role:"Guarda el programa propio del equipo, el que corre al encender."},
+ p_fdc:{n:"Controlador de disco",role:"Convierte los pulsos del cabezal en datos y los datos en pulsos para grabar."},
+ p_ajfdc:{n:"Ajustes del controlador",role:"Calibran la lectura y la grabación. No los muevas sin osciloscopio y el procedimiento del manual."},
+ p_mcu:{n:"Microcontrolador",role:"Maneja la disquetera y conversa con el computador por el SIO."},
+ p_vel:{n:"Ajuste de velocidad del motor",role:"Se gira hasta que el disco dé una vuelta en 208,3 ms (288 RPM)."},
+ p_tacom:{n:"Control de velocidad del motor",role:"Compara la señal del tacómetro con el ajuste de VR2 y corrige el motor."},
+ p_velq:{n:"Pieza sin confirmar",role:"Por su posición parece del control del motor, pero su número no se lee en la foto. Confírmala con el esquema antes de tocarla."},
+ p_reg:{n:"Regulador de voltaje",role:"Entrega un voltaje fijo a la placa. Mide su salida antes de sospechar de los chips."},
+ p_diodo:{n:"Puente rectificador",role:"Convierte en continua la corriente alterna del adaptador."},
+ p_disip:{n:"Fuente con su disipador",role:"Debajo van los reguladores y los condensadores de la fuente."},
+ p_jack:{n:"Entrada de poder",role:"Recibe el adaptador externo. Un enchufe suelto o sucio apaga el equipo al moverlo."},
+ p_sw:{n:"Interruptor",role:"Si responde a tirones, límpialo con limpiacontactos antes de cambiarlo."},
+ p_boton:{n:"Botón de consola",role:"Pulsador táctil soldado a la placa. Se gasta con el uso."},
+ p_num:{n:"Selector de número de unidad",role:"Define si el computador la ve como D1, D2, D3 o D4."},
+ p_canal:{n:"Selector de canal",role:"Elige el canal 2 o 3 para la salida de TV."},
+ p_rca:{n:"Salida de RF",role:"Aquí se enchufa el cable que va a la TV."},
+ p_puerto:{n:"Puerto de control",role:"Revisa pines doblados y soldaduras: aquí se hace fuerza cada vez que se enchufa un control."},
+ p_ranura:{n:"Conector interno",role:"Une las placas entre sí. Limpia los contactos antes de culpar a un chip."},
+ p_cable:{n:"Cable entre placas",role:"Doce conductores que unen la placa madre con la de interruptores."},
+ p_cplano:{n:"Conexión al mecanismo",role:"Desenchúfala tirando del conector, no de los cables."},
+ p_tarjeta:{n:"Tarjeta enchufable",role:"Sale tirando derecho hacia arriba. Limpia sus contactos con goma de borrar."},
+ p_buf:{n:"Buffer CD4050",role:"Refuerza señales, sobre todo las de luminancia que van al video."},
+ p_audio:{n:"Amplificador LM358",role:"Mezcla el audio."},
+ p_cmos:{n:"Lectura del teclado",role:"Selecciona filas y columnas del teclado para el POKEY."},
+ p_4052:{n:"Multiplexor 4052",role:"Reparte entre los puertos las lecturas del teclado y las palancas."},
+ p_4013:{n:"Encendido 4013",role:"Recuerda si la consola está encendida o apagada cada vez que aprietas el botón."},
+ p_color:{n:"Ajuste de color",role:"Marca su posición antes de girarlo y muévelo de a poco, mirando las barras de color."},
+ p_sonido:{n:"Ajuste de sonido",role:"Bobina de la portadora de audio. Usa una herramienta plástica: el núcleo se quiebra."},
+ p_tr:{n:"Transistor",role:"Amplifica o conmuta una señal de la placa."},
+ p_cond:{n:"Condensadores de audio",role:"Van en el camino del sonido."},
+ p_led810:{n:"Luz del panel",role:"Indicador del frente."},
+ p_borra:{n:"Cabezal de borrado",role:"Borra la cinta antes de grabar. Se limpia igual que el otro."},
+ p_ttl:{n:"Lógica TTL",role:"Une los chips grandes y decide cuál responde. Falla poco."},
+ p_mux:{n:"Multiplexores de memoria",role:"Entregan a la RAM la dirección en dos mitades."},
+ p_tecl:{n:"Teclado",role:"Lo lee el POKEY a través de su cable plano."},
+ p_osc:{n:"Cristal",role:"Da el reloj del procesador. Sin él la disquetera no arranca."},
+ p_cont:{n:"Contador",role:"Cuenta las vueltas del carrete. Lo mueve su propia correa."}};
+const pieza=id=>C[id]||PZ[id];
+/* Piezas de las fotos de desarme, por foto: pieza|nombre|izquierda arriba derecha abajo, en % de la foto.
+   Los números son los que se leen en la placa. Van aparte de la base para que no
+   dependan de ella; si la base tiene marcas para la misma foto, mandan esas. */
+const MARCAS={
+ "4da12d8f2c8f6aaacb92326d841a3c3b":`power_jack|Alimentación|3 1 16 18
+monitor|Monitor|17.5 6 23.5 19
+rf|Modulador RF|24 4 33.5 48
+cart|Cartucho|42.5 15 54.5 21
+bus|PBI|62 6 79 14
+sio|SIO|82 4 94 19
+joy|Joystick 1|92 24 99 43
+joy|Joystick 2|92 48 99 67
+kbd|J8 teclado|85 31 88 75
+glue|U1 74LS138|36 30 42 36
+mmu|U2 MMU|44 30 51 36
+glue|U18 74S32|36 39.5 41.5 45
+glue|U16 74LS51|44 39.5 49.5 45
+glue|U13 retardo|36 48.5 41.5 55
+glue|U15 74LS375|44 48.5 50 55
+glue|U7 74LS08|36 58 41.5 64.5
+glue|U14 74LS14|44 58 49.5 64.5
+ram|U11 / U12 RAM|52.5 30 59 36
+ram|U11 / U12 RAM|52.5 37.5 59 43.5
+mux|U5 74LS158|52.5 53.5 58.5 60
+mux|U6 74LS158|52.5 61 58.5 67.5
+rom|U4 BASIC|67.5 25 76.8 35
+rom|U3 sistema|66.5 37 76.5 47
+pokey|U20 POKEY|64.5 58 78.8 68.5
+pia|U21 PIA|64.5 75 78.8 85.5
+cpu|U10 CPU|47 75 61 85.5
+antic|U9 ANTIC|30 75 44 85.5
+gtia|U17 GTIA|13.3 75 28 85.5
+p_buf|U19 CD4050|13 48 19.5 54.5
+p_audio|U8 LM358|25 54 28.5 60.5
+p_cmos|U22 / U23 teclado|79 43 82.2 56.5
+p_cmos|U22 / U23 teclado|79 59.5 82.2 73.5
+p_color|R43 color|6.3 68 11.8 79.5
+crystal|Cristal|3 43 7 49.8
+crystal|Cristal|3 51 7 57.5`,
+ "ae4142745dcd0a3a87fc927b1802928e":`power_jack|Interruptor|6 1 9.7 15
+power_jack|Alimentación|12 3 19 14
+rf|Modulador RF|21.5 5 31.7 30
+monitor|Monitor|35 3 41 14
+cart|Cartucho|52 8 65 19
+sio|SIO|75 2 89 15
+joy|Joystick|90 4 99 20
+joy|Joystick|90 20 99 36
+ram|4164|7 28 13.7 33.3
+ram|4164|7 34 13.7 39.5
+ram|4164|7 41 13.7 46.5
+ram|4164|7 48.3 13.7 53.8
+ram|4164|7 56 13.7 61.5
+ram|4164|7 63.7 13.7 69.2
+ram|4164|7 71 13.7 76.5
+ram|4164|7 78.7 13.7 84.2
+cpu|CPU|44 21.3 59.7 29.6
+antic|ANTIC|44 33.7 59.7 42
+gtia|GTIA|44 46.8 59.7 55.2
+pokey|U22 POKEY|63.5 34.5 79.2 43
+pia|U23 PIA|63.5 58.5 79.2 67
+p_buf|U20 4050|36 40 42.2 45.4
+glue|U2 74LS138|36 54.8 42.2 59.6
+mmu|U3 MMU|36 64 43.7 69
+rom|U5 sistema|51 61 62.5 69.3
+freddie|U6 FREDDIE|37 74.3 52.7 83
+rom|U4 BASIC|52.8 74.3 62.5 83
+crystal|Cristal|17 80 21.2 85.5
+crystal|Y1|49 87 53.2 92.3
+kbd|Conector del teclado|72 87 91 90.5
+p_cmos|Decodificador|68.7 69.8 75 75.4
+p_cmos|Decodificador|68.7 78.7 75 84.4
+p_color|R36 color|31.8 29.5 34.6 36
+caps|Condensadores|15.3 43.3 21 51.3`,
+ "1c827ebec261596b7c63403398463ff5":`sio|SIO|2 27 7.6 47
+sio|SIO|2 56 7.6 74
+p_jack|9 V AC|3.3 83 7.2 89.5
+p_num|S2 número de unidad|5.8 12 8.3 22
+p_reg|Q7 +5 V|12.7 7.5 17.3 12.5
+p_reg|Q8 +12 V|12.7 89.5 17.3 96.5
+caps|Condensador|12.3 43.5 20 54.5
+caps|Condensador|19 33.5 26 45
+caps|Condensador|24 46.5 30 58.5
+p_diodo|CR17–CR20|13.3 60 17.3 80
+p_riot|U7 6532|42.3 17.5 59.3 28.5
+p_ram128|U8 RAM 6810|46.3 29.7 56.8 40.5
+p_6507|U9 6507|46.3 40.7 58.4 50.8
+p_rom|U10 ROM|47.8 51.8 58.4 62.5
+p_fdc|U13 WD2793|42 70.5 59.4 80.7
+p_osc|Y1 4 MHz|61 41.5 62.8 48.5
+p_vel|VR2 velocidad|28.3 79.7 31.8 85
+p_tacom|U5 LM2917|25.3 71 27.8 82.7
+p_ajfdc|Ajustes del WD2793|42.2 65 45.4 69.3
+p_ajfdc|Ajustes del WD2793|51.4 80.6 54.8 85.4
+p_ajfdc|Ajustes del WD2793|55.2 81.5 59 88.6
+p_ttl|U14 74LS74|62.8 15.5 69.2 20.5
+p_sw|Encendido|90 81 98 91
+led|LED|90 71.5 97.7 76.5
+p_tr|Q6|29.3 89.5 34.5 96.5
+p_ttl|U6 74LS00|41.6 39.8 44.4 51.7`,
+ "3b27d6f8925863f46c65630acf4bf15e":`p_tia|TIA|32 68 54 79
+p_riot|RIOT 6532|36 46 59 56.7
+p_6507|6507|37.5 57.3 54.2 68
+p_reg|Regulador +5 V|4 65.5 14.7 75.5
+p_sonido|Ajuste de sonido|54 56.3 61.7 64.7
+p_color|Ajuste de color|18.3 59.3 27.7 73.2
+rf|Modulador RF|77 65.3 100 84.3
+cart|Cartucho|30 30 68 46
+p_puerto|Control|13 11 25 24.3
+p_puerto|Control|72 11 84 24.3
+p_sw|Interruptor|7.4 33 13.6 45
+p_sw|Interruptor|20 33 26.2 45
+p_sw|Interruptor|71 33 78.2 45
+p_sw|Interruptor|83 33 91.2 45
+crystal|Cristal|31 56.8 36 59.3
+caps|Condensador|6 50.8 21.7 58.3`,
+ "bf4148059b280274d2ef301936ef8556":`p_6507|A200 6507|33 13 42 47.3
+p_riot|A202 RIOT|48 12 57.7 62.3
+p_tia|A201 TIA|6.3 40 16.2 89.3
+p_buf|A203 CD4050|34 72 39.3 93.3
+p_sonido|L201 sonido|44.3 63.7 50.8 72.3
+p_color|R211 color|20 5 29.2 24.3
+crystal|X200 cristal|8.8 7.7 15.7 16.3
+cart|J200 cartucho|60.3 4 75.2 95.3
+p_puerto|J202 / J203 control|85.3 4 98.2 33.3
+p_puerto|J202 / J203 control|85.3 67 98.2 97.3
+p_cable|J201 a switches|81.8 36 85.2 64.3
+p_tr|Q200|3.3 13.7 6.2 19.3
+p_tr|Q201|13.8 14.7 17.2 19.5
+p_tr|Q202|39.3 69.7 42.7 75.3
+p_cond|C206–C207|33.3 56.7 39.7 68.3`,
+ "af3163994270f915e64dfd5b41162ee0":`rf|Modulador RF|9 28 24 50
+cart|Cartucho|26 11 56 42
+p_jack|Alimentación|58 13.7 62.7 21.3
+caps|Condensador|65 6 70.2 19.3
+p_reg|Regulador 7805|54.8 15.7 57.7 22.3
+p_4013|U10 4013|66.5 27 73 33
+p_color|R57 / R58 color|46 39 51.2 46.3
+p_color|R57 / R58 color|49 45 54.2 52.3
+p_ram78|RAM|51.5 32 64.2 41.3
+p_ram78|RAM|54.3 38 66.7 47.3
+p_bios|ROM BIOS|56.8 42 68.7 51.3
+p_tia|TIA|54 47 71.7 60.3
+p_riot|RIOT 6532|55.3 55 74.2 67.3
+p_maria|MARIA|21.3 58 43.7 73.3
+cpu|CPU 6502C|24.7 70 44.2 83.3
+crystal|Y1 cristal|35.3 40.7 39.7 47.5
+p_puerto|Control|44 74.7 53.3 86.3
+p_puerto|Control|70.3 61.7 80.2 73.3
+p_sw|Dificultad|52.3 71.7 60.7 80.3
+p_sw|Dificultad|62.8 66.7 71.2 76.3
+p_boton|Botón|27 83.7 32.7 90.3
+p_boton|Botón|37.8 79.7 43.2 86.3
+p_boton|Botón|77.8 60.7 83.2 67.3
+p_boton|Botón|87.8 55.7 93.2 62.3
+led|LED|33.3 74.7 37.2 88.3`,
+ "8463b3e52aabd9e26e93c63db90610d6":`cpu|A2 CPU 6502C|32.5 28.5 46.3 36
+antic|A3 ANTIC|52 28.5 65.8 36
+gtia|A5 GTIA|52 52.8 65.8 60
+pokey|A7 POKEY|32.5 52.5 46.3 60
+p_rom|A8 ROM|38 40.3 46.3 48
+ram|A18–A25 RAM|14 28.8 19.7 33.3
+ram|A18–A25 RAM|14 34 19.7 38.6
+ram|A18–A25 RAM|14 39.2 19.7 43.7
+ram|A18–A25 RAM|14 44.4 19.7 48.9
+ram|A18–A25 RAM|14 49.4 19.7 53.9
+ram|A18–A25 RAM|14 54.6 19.7 59.1
+ram|A18–A25 RAM|14 59.6 19.7 64.2
+ram|A18–A25 RAM|14 64.7 19.7 69.2
+p_mux|A16–A17 74LS258|23 29.3 28.8 33.3
+p_mux|A16–A17 74LS258|23 36.5 28.8 40.6
+p_ttl|A14 74LS125|22.8 43.3 28.4 47.6
+p_ttl|A6 74LS139|32.4 42 37.9 46
+p_ttl|A15 74LS51|6.3 64.8 11.8 68.3
+p_ttl|A27 74LS00|22.7 64.8 27.7 68.3
+p_buf|A1 CD4050|60.8 40.3 66.3 44.4
+p_4052|A9 4052|33 65 38.3 68.8
+p_4052|A11 4052|40.9 65 46.2 68.8
+p_4052|A12 4052|52.4 65 57.7 68.8
+p_4052|A10 4052|60.2 65 65.7 68.8
+p_4052|A13 4052|67.8 65 73.7 68.8
+p_4013|A26 4013|87.3 69.7 92.2 73.3
+p_color|R8 color|91.8 75.7 96.3 83.3
+cart|Cartucho|41 15.8 57.7 21.7
+bus|Expansión|5.3 15.3 17.7 18.2
+p_puerto|Puerto 1–4|24 88 34 97
+p_puerto|Puerto 1–4|37.5 88 47.5 97
+p_puerto|Puerto 1–4|50.5 88 60.5 97
+p_puerto|Puerto 1–4|64 88 74 97
+p_reg|VR1 / VR2|71 7 98 21.3
+rf|Modulador RF|90 28 98.2 49.3
+p_sw|Encendido|84 1 90.2 8.3`,
+ "1299b08b0d9f8c5679d550d7d4769907":`gtia|A301 GTIA|5 13 16.2 75.5
+antic|A302 ANTIC|25 13 36.2 76.5
+cpu|A303 CPU|43 12 54.2 76.5
+p_ttl|Z302|62.8 12 69.2 45.5
+p_color|R309 color|81.8 7 91.7 25.5`,
+ "7d0720fdcd41704e5efc05301eb0cc73":`p_puerto|J101–J104|2.5 3 13 17.3
+p_puerto|J101–J104|2.5 23 13 37.3
+p_puerto|J101–J104|2.5 43 13 57.3
+p_puerto|J101–J104|2.5 63 13 77.3
+pia|A102 PIA|35.3 7 42.4 33
+p_rom|A103 ROM|43.5 7 50.3 23.5
+p_rom|A104 ROM|51.8 7 58.8 23.5
+p_rom|A105 ROM|51.8 25 58.8 40.7
+pokey|A101 POKEY|37 41.5 58.2 51.8
+p_cmos|Z102 / Z101|32.4 52 36.7 62.5
+p_cmos|Z102 / Z101|37.4 52 41.7 62.5
+cart|Cartucho|64.8 28 69.3 51.2
+p_ttl|Z104 74LS10|75.7 24.5 83.7 31
+p_ttl|Z103 74LS42|75 33.2 83.7 39.5
+p_ttl|Z105 74LS138|75 42.5 83.7 49
+crystal|X101 cristal|79.7 2 84.8 12.5
+p_ranura|J109 tarjeta CPU|83.3 14 87.8 66.3
+p_ranura|J110 tarjeta RAM|90.8 8 95.8 72.3
+p_tecl|J107 teclado|30.8 91.7 53.2 96.3
+p_buf|A111 CD4050|64.8 65.7 69.3 76.3`,
+ "e5b61069d06278547981e4f2be6bf1dc":`sio|J202 SIO|28.5 70 44.7 96
+p_sw|S203 encendido|48.7 66 54.7 98
+p_jack|J204 9 V AC|59.3 69 63.3 87
+p_canal|S201 canal|60.2 4.5 67.3 11
+rf|A203 modulador RF|66.8 26.5 86.7 58.7
+p_diodo|CR206–CR209|55 52 66 68.5
+p_reg|A201 +12 V|67.5 9.3 74.5 20
+p_reg|A202 +5 V|87.7 47.5 97 62
+caps|Condensador|30.3 9 46.5 28.5
+caps|Condensador|51.3 12 60.7 45
+caps|Condensador|65.8 62.5 81.3 82.5
+caps|C201|24 53 34 65
+caps|C202|13.5 70 23.7 82.5
+led|CR210 LED|16 50 21 62.5
+p_ranura|J201 a la placa|29.7 33 48 43.5
+p_rca|J203 salida RF|47.8 10 51.5 21.5`,
+ "9ab5ef14cd8a4baa91b588da6a9d3d93":`p_tarjeta|CPU|3.5 33 11.7 89
+p_tarjeta|RAM|12.3 33.5 17.2 86.3
+p_tarjeta|RAM|18 33.5 22.3 86.3
+p_tarjeta|RAM|22.8 33.5 27.2 86.3
+p_tarjeta|ROM|27.5 34 32 86.3
+cart|Cartucho|36.2 58 45.7 86.7
+pokey|A101 POKEY|46 74.3 50.8 90.7
+pia|A102 PIA|55.5 76 60.8 92.7
+rf|Modulador RF|25 14 41.3 24.3
+p_reg|Reguladores (disipador)|7 13 25 24.5
+caps|Condensador|10.5 5 16.7 15.3
+sio|SIO|31 8 40 15.3
+console|START, SELECT, OPTION y RESET|46.7 16 61.7 24
+led|LED|62 20 64.3 24.5
+joy|Puerto de control|68.3 46.5 74.5 55
+joy|Puerto de control|69.8 55.5 75.7 64.5
+joy|Puerto de control|71 73 77.7 82.3
+joy|Puerto de control|72 83.5 79 93
+p_tecl|Teclado|70.5 8 98.5 76`,
+ "2e97a46586e6b602758af21059e27016":`p_6507|A101 6507|46.3 12 52.6 53.3
+p_rom|A102 ROM|38.9 12 44.8 49
+p_ram128|A103 RAM 6810|53.9 12 60 48
+p_riot|RIOT 6532|61 11 67.4 70.5
+p_fdc|Zócalo del FD1771 (vacío)|31.4 12 37.8 70.5
+p_osc|Cristal|16.5 6 20.8 29
+p_led810|CR105 ocupado|2 44.5 9.8 53.5
+p_led810|CR106|2 59 9.8 67
+p_sw|S102 encendido|0.3 73.5 10.7 92
+p_ranura|A la placa de fuente|76.5 78.5 97.3 90`,
+ "75bb7ce1bedfb26aeefc93d5f083f555":`p_reg|7812 +12 V|4 9 14 20.3
+p_reg|7805 +5 V|4 44 13.7 54.7
+caps|Condensador|14 3.5 29.3 34
+caps|Condensador|30.5 3 45 31.5
+caps|Condensador|13.4 32 29.5 61
+p_diodo|CR100–CR103|30.5 48 48.7 60.5
+sio|J107 SIO|13.4 66 36 90.5
+sio|J108 SIO|36.4 66 58.7 90.5
+p_num|S101 número de unidad|61.5 68.5 74 80
+p_jack|J110 9 V AC|74 70 80.3 86
+p_velq|Ajuste sin confirmar|64.7 26.5 68 37
+p_velq|Chip de 8 pines|56.6 28 61.5 38.5`,
+ "63e79c7f4b62ce6c2b1bc0b631bf4f7e":`p_mcu|U1 8040|34 40 53.2 52
+p_fdc|WD1770|37.2 64 50 74.5
+p_rom|U6 ROM 2764|59 22.3 70.7 30.5
+p_ttl|74LS373|59.5 38.3 68.2 43.7
+p_osc|Oscilador 8,333 MHz|29 65.7 37.3 80
+sio|SIO|22.5 28 31 48.5
+sio|SIO|18.5 52 30 76
+p_jack|9 V AC|25.3 12 33 28.5
+p_num|S2 número de unidad|20.8 81 26.2 89
+p_disip|Fuente y disipador|32.3 0 55 20.3
+p_cplano|Cable plano al mecanismo|60.7 43 72.3 81.5
+p_cplano|Poder del mecanismo|47.3 72 62.7 97`,
+ "bd115be8e2e41956393a09210f70d744":`c_head|Cabezal|42.5 21.5 59.5 31
+p_borra|Cabezal de borrado|63 23.3 79 31
+c_capstan|Rodillo de presión|24 21.5 36.3 31
+c_reels|Carrete|25 44 44.7 60
+c_reels|Carrete|55.3 44 76.2 60.5
+c_motor|Motor|10.3 72 41 95.5
+c_belt|Correa del contador|31.5 50.5 61 80
+p_cont|Contador|50.7 83 80 99
+c_keys|Teclas|14 1.8 87.5 14
+c_pcb|Placa|84 61 100 86`,
+ "de4195db1d9c66f4ffd46d6e025e0284":`c_capstan|Volante del cabrestante|50 19 82.7 46
+c_belt|Correa principal|54.5 40 80 82
+c_motor|Motor y polea|56 68 90.5 96.3
+c_belt|Correa del contador|37 71 50.7 89.3
+c_keys|Teclas|13.7 1.8 84 12`,
+ "546457bd8a0c53c6300c4e2902dbc2ed":`c_motor|Motor|14.5 13 34 36
+c_capstan|Volante|33 33.5 56 64
+c_belt|Correa|22 19 34 48
+c_reels|Polea del carrete|50.5 22.3 62 39.5
+p_cont|Contador|15.7 47.5 31 62.5
+c_keys|Teclas|30.3 73 80 90
+c_pcb|Placa|48 61 61.5 73
+shield|Blindaje de aluminio|61 27 88.5 71.5
+c_sio|Cable SIO|53 0 60 9`};
+for(const a in MARCAS) MARCAS[a]=MARCAS[a].split("\n").map(l=>{const [id,label,c]=l.split("|"),[x,y,X,Y]=c.split(" ").map(Number); return {id,label,x,y,w:X-x,h:Y-y};});
+const marcasDe=a=>{const p=Object.values(photos).find(p=>p.assetId===a), s=p&&p.spots?p.spots.filter(s=>pieza(s.id)):[]; return s.length?s:MARCAS[a]||[];};
+/* Lo que el manual dice de una pieza: las fallas de su lista en que aparece. */
+function dondeFalla(k,label){
+  const m=MAN[k], r=refsDe(label||""); if(!r.length||!m||!m.chk||D[k]) return "";
+  const f=m.chk.rows.filter(x=>refsDe(x[1]).some(y=>r.includes(y))).map(x=>/^[A-ZÁÉÍÓÚ]{2}/.test(x[0])?x[0]:x[0][0].toLowerCase()+x[0].slice(1));
+  return f.length?"El manual la nombra en: "+f.slice(0,4).join(" · ")+(f.length>4?` y ${f.length-4} más`:"")+".":"";
+}
 const FUENTES=[["ifixit","iFixit"],["oldcrap","oldcrap.org"],["retrohax","retrohax.net"],["oldcomputer.info","oldcomputer.info"],["facebook","Facebook"]];
 function lbx(){
   let b=$("lbx"); if(b) return b;
@@ -2184,12 +2560,18 @@ function pintaMarcas(){
   h.querySelectorAll(".marca").forEach(x=>x.remove());
   bt.hidden=!ms.length; bt.setAttribute("aria-pressed",LB.ver); bt.textContent=LB.solo?"Ver todas":LB.ver?"Ocultar piezas":"Ver piezas";
   if(LB.ver) ms.forEach((s,n)=>{ if(LB.solo&&!LB.solo.includes(n)) return;
-    const l=esc(s.label||SHORT[s.id]||C[s.id].n);
+    const l=esc(s.label||SHORT[s.id]||pieza(s.id).n);
     h.insertAdjacentHTML("beforeend",`<button type="button" class="marca${LB.solo?" on":""}" data-n="${n}" aria-label="${l}" style="left:${s.x}%;top:${s.y}%;width:${s.w}%;height:${s.h}%"><span>${l}</span></button>`);});
 }
+/* Los textos de C son de los XL y XE: en otro equipo sirve el papel del chip, no sus fallas. */
+const OTRO={cpu:"Procesador 6502 con una línea extra (HALT) para que ANTIC tome el bus.",ram:"Memoria principal.",gtia:"Genera el color y las figuras, y lee los botones de disparo.",pokey:"Hace el sonido y lee el teclado y las entradas analógicas.",pia:"Lee las direcciones de los joysticks.",joy:"Conector de los controles.",led:"Indica que llega alimentación.",bus:"Conector de expansión.",console:"Teclas de consola del equipo."};
+const equipoLB=()=>String(LB.k).replace(/^des_/,"");
+const propia=s=>/^(p_|c_)/.test(s.id)||!!D[equipoLB()];
+const rolDe=s=>!propia(s)&&OTRO[s.id]||pieza(s.id).role;
+const notaDe=s=>dondeFalla(equipoLB(),s.label)||(propia(s)&&pieza(s.id).faults||[""])[0];
 function pieFoto(s){
   const g=LB.g, n=GAL[LB.k].length, cuenta=n>1?`<i>${LB.i+1} / ${n}</i>`:"", f=g.u&&(FUENTES.find(x=>g.u.includes(x[0]))||[0,"Wikimedia Commons"])[1];
-  $("lbx").querySelector(".cap").innerHTML=s?`${cuenta}<b>${esc(s.label||C[s.id].n)}</b>: ${C[s.id].n}. ${C[s.id].role}<small>${C[s.id].faults[0]}</small>`
+  $("lbx").querySelector(".cap").innerHTML=s?`${cuenta}<b>${esc(s.label||pieza(s.id).n)}</b>: ${pieza(s.id).n}. ${rolDe(s)}<small>${notaDe(s)}</small>`
     :`${cuenta}${g.t}<small>Foto: ${g.c} · ${g.l}${f?` · <a href="${g.u}" target="_blank" rel="noopener">${f}</a>`:""}</small>`;
   requestAnimationFrame(mideFoto);
 }
@@ -2206,7 +2588,11 @@ function openLbx(k,i,solo){
 }
 function pasaFoto(d){const i=LB.i+d; if(lbxAbierto()&&GAL[LB.k][i]) openLbx(LB.k,i);}
 /* de una causa ("U17, U22") a la foto de la placa con esas piezas señaladas */
-function abrePlaca(k,refs){
+function abrePlaca(k,refs,foto){
+  if(foto){
+    const i=GAL["des_"+k].findIndex(g=>g.a===foto), ns=marcasDe(foto).map((s,n)=>refsDe(s.label).some(r=>refs.includes(r))?n:-1).filter(n=>n>=0);
+    if(i>=0) openLbx("des_"+k,i,ns); return;
+  }
   const p=PLACA[k], ph=photos[p.foto], i=ph?GAL["des_"+k].findIndex(g=>g.a===ph.assetId):-1; if(i<0) return;
   const ms=marcasDe(ph.assetId), ram=ms.map((s,n)=>s.id==="ram"?n:-1).filter(n=>n>=0), solo=new Set();
   refs.forEach(r=>{const id=p.piezas[r]; if(!id) return;
@@ -2404,6 +2790,10 @@ const MASPARTES={"800xl":[["U2","74LS138"],["U3","MMU"],["U4","BASIC ROM"],["U5"
 /* pieza del banco que corresponde a cada número, para señalarla en la foto de la placa */
 const PLACA={"800xl":{foto:"800xl_3",piezas:{U3:"mmu",U4:"rom",U5:"rom",U7:"antic",U8:"cpu",U17:"gtia",U22:"pokey",U23:"pia",U26:"mux",U27:"mux",J1:"sio",J5:"joy",J6:"joy"}}};
 for(let i=9;i<17;i++) PLACA["800xl"].piezas["U"+i]="ram";
+/* En estos equipos el número de la pieza está en la marca misma. La 65XE no va: la
+   tabla del manual usa otra numeración que la placa de la foto. */
+const FOTOPLACA={"600xl":[["4da12d8f2c8f6aaacb92326d841a3c3b","la placa"]],d1050:[["1c827ebec261596b7c63403398463ff5","la placa"]],a2600:[["bf4148059b280274d2ef301936ef8556","la placa"]],a5200:[["8463b3e52aabd9e26e93c63db90610d6","la placa"]],
+ a400:[["7d0720fdcd41704e5efc05301eb0cc73","la placa principal"],["1299b08b0d9f8c5679d550d7d4769907","la tarjeta CPU"],["e5b61069d06278547981e4f2be6bf1dc","la placa de fuente"]],a800:[["9ab5ef14cd8a4baa91b588da6a9d3d93","la placa"]]};
 const RX=/\b(IC|[A-Z]{1,2})(\d+)(?:\s?[–-]\s?(?:[A-Z]{1,2})?(\d+))?/g;
 function refsDe(t){
   const r=[]; for(const m of String(t).matchAll(RX)){const a=+m[2],z=m[3]?+m[3]:a; if(z>=a&&z-a<40) for(let i=a;i<=z;i++) r.push(m[1]+i); else r.push(m[1]+a);}
@@ -2421,6 +2811,10 @@ function chipsHTML(k,t){
     const ps=[...new Set([...refs].map(x=>p.piezas[x]).filter(x=>x&&hay.has(x)))];
     if(ps.length) h+=`<button type="button" class="enplaca" data-placa="${k}" data-piezas="${[...refs].filter(x=>p.piezas[x]).join(",")}">Ver en la placa</button>`;
   }
+  (FOTOPLACA[k]||[]).forEach(([a,n])=>{
+    const ps=[...refs].filter(r=>marcasDe(a).some(s=>refsDe(s.label).includes(r)));
+    if(ps.length) h+=`<button type="button" class="enplaca" data-placa="${k}" data-foto="${a}" data-piezas="${ps.join(",")}">Ver en ${n}</button>`;
+  });
   return h;
 }
 
@@ -2498,7 +2892,7 @@ $("buscaf").oninput=()=>{
 };
 function fallas(k){
   const h=[...document.querySelectorAll("#secman h3.sect")].find(x=>x.textContent==="Síntomas");
-  const filas=h?[...h.parentElement.querySelectorAll("tr:not(.cab):not(.grupo)")]:[];
+  const filas=h?[...h.parentElement.querySelectorAll("table:not(.codigos) tr:not(.cab):not(.grupo)")]:[];
   caja.hidden=!filas.length;
   $("buscaf").value=""; $("buscaf").hidden=filas.length<=TOPE+1; $("nada").hidden=true;
   const cont=$("fallas"); cont.innerHTML="";
@@ -2550,7 +2944,7 @@ document.addEventListener("error",e=>{
   if(e.target.tagName==="IMG"){const c=e.target.closest(".gal button,.tph");if(c) c.classList.add("sinfoto");}
 },true);
 
-document.addEventListener("click",e=>{const t=e.target.closest("[data-placa]"); if(t) abrePlaca(t.dataset.placa,t.dataset.piezas.split(","));});
+document.addEventListener("click",e=>{const t=e.target.closest("[data-placa]"); if(t) abrePlaca(t.dataset.placa,t.dataset.piezas.split(","),t.dataset.foto);});
 
 renderAll(); $("tabbody").innerHTML=toolsHTML(); document.querySelectorAll("#refsec table").forEach(fichaTabla);
 $("pfile").addEventListener("change",onFile);
