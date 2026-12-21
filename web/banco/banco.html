@@ -1621,8 +1621,11 @@ const MAN = {
   notes:["Adaptador de 9 V AC; la casetera lo rectifica con puente. La 1010C además toma +5 V del computador."]},
 
  "xc12":{kind:"none",doc:"Sin manual de servicio publicado",meta:"XC12 / XCA12",
-  links:[["Esquema publicado en AtariAge (tema 324182)","https://forums.atariage.com/topic/324182/","web"],["Manual del usuario (archive.org)","https://archive.org/details/atari-xc12-manual","web"]],
-  intro:"No encontré un manual de servicio de Atari para la XC12 en archivos ni foros. Lo más cercano es un diagrama de circuito que publicó un usuario de AtariAge y el manual del usuario. Las indicaciones de esta casetera en la página vienen de foros, no de documentación oficial.",
+  links:[["Esquema de Jerzy Sobola, 2009 (oldcomputer.info)","https://oldcomputer.info/8bit/aptaperec/xc12.gif","web"],["Reparación de caseteras Atari, de Jer (en polaco)","http://atari.myftp.org/jer/dere/serw.html","web"],["Esquema publicado en AtariAge (tema 324182)","https://forums.atariage.com/topic/324182/","web"],["Manual del usuario (archive.org)","https://archive.org/details/atari-xc12-manual","web"]],
+  intro:"No encontré un manual de servicio de Atari para la XC12. Lo más completo es el esquema de Jerzy Sobola y la guía de reparación de Jer. Nada de esto es documentación oficial. Sirve también para la XCA12 y la CA12, que usan el mismo mecanismo.",
+  dis:{de:"<a href='http://atari.myftp.org/jer/dere/serw.html' target='_blank' rel='noopener'>Guía de Jer</a> y las fotos de arriba",steps:["Sacar los 4 tornillos de la base, al fondo de los huecos, y separar la carcasa con cuidado: hay cables entre las partes.","<b>Para cambiar la correa</b>: ubicar la chapa que sujeta el volante. Aflojar el tornillo de un extremo y sacar el del otro, que también sujeta el pestillo de la tapa.","Levantar la chapa por el lado del tornillo que sacaste, lo justo para retirar la correa vieja y pasar la nueva.","Volver a atornillar cuidando que la lengüeta del pestillo entre en su agujero.","Limpiar cabezales, cabrestante y rodillo antes de cerrar."],asm:"Antes de cerrar, escribir POKE 54018,52 en BASIC y apretar PLAY: tienen que girar el eje derecho y el rodillo.",warn:"Prueba con una cinta cualquiera, no con un juego original: si el mecanismo falla, la marca."},
+  adj:[["Correa principal","78 mm de diámetro, sección cuadrada de 1 mm","En AtariOnLine también usan 78,5 × 1,5 × 1,5 mm con buen resultado."],["Velocidad del motor","Hasta 2,5 % de error","Se gira con un destornillador fino por el agujero del motor."],["Inclinación del cabezal","Máximo de agudos","Con una cinta de música original y POKE 54018,52, girar de a poco el tornillo del cabezal hasta oír más agudos."]],
+  parts:[["U1","LM324 o HA17324, lectura de datos"],["Q1","2SA950, corriente del motor"],["Q3–Q4","2SC1815, pista de audio"],["Q5–Q6","2SC1815, amplificador del cabezal"],["Q7","2SC1815, salida de datos al computador"],["SW1","Grabar / leer"],["S1–S3","Contactos de PLAY, avance y rebobinado"],["CR3–CR4","1N4148, limitador"],["C15, C16, C21, C22","820 pF, filtros de tono (680 pF en placas antiguas)"],["C13","50 pF como máximo"]],
   notes:["Si tienes un PDF de servicio de la XC12 (por ejemplo, de un grupo de Facebook), súbelo y lo incorporo."]}
 };
 MAN["130xe"]=MAN.xe; MAN["65xe"]=MAN.xe;
@@ -1640,14 +1643,14 @@ MAN.d810={kind:"orig",doc:"810 Disk Drive Field Service Manual",meta:"FS015854 �
 MAN.xf551={kind:"none",doc:"Sin manual de servicio publicado",meta:"1987",
   links:[["Ficha técnica (Atarimania FAQ)","https://www.atarimania.com/faq-atari-400-800-xl-xe-what-is-the-atari-xf551-disk-drive_29.html"]],
   intro:"Atari no publicó manual de servicio de la XF551. Los datos son de fichas técnicas.",
-  dis:{"de": "Orden que muestran las fotos. No hay manual y la cantidad de tornillos no está confirmada.", "steps": ["Desenchufar todo y sacar la tapa: quedan a la vista el mecanismo y la fuente blindada.", "Desenchufar del mecanismo el cable plano y el conector de poder (rojo, azul y dos negros).", "Soltar y sacar el mecanismo.", "Levantar la placa de la base y darla vuelta para revisar las soldaduras."], "asm": "La palanca del frente se quiebra con facilidad. Hay un <a href='https://forums.atariage.com/topic/324169-atari-xf551-disk-drive-latch-disassemble-help/' target='_blank' rel='noopener'>hilo en AtariAge</a> sobre cómo sacarla.", "warn": ""},
+  dis:{"de": "Orden que muestran las fotos y <a href='https://forums.atariage.com/topic/44375-drive-mech-for-xf551-whatwhere-to-get' target='_blank' rel='noopener'>un hilo de AtariAge</a>. No hay manual y la cantidad de tornillos no está confirmada.", "steps": ["Desenchufar todo, sacar los tornillos de la base y levantar la tapa: quedan a la vista el mecanismo y la fuente blindada.", "Desenchufar del mecanismo el cable plano y el conector de poder (rojo, azul y dos negros).", "Soltar y sacar el mecanismo.", "Levantar la placa de la base y darla vuelta para revisar las soldaduras."], "asm": "La palanca del frente se quiebra con facilidad. Hay un <a href='https://forums.atariage.com/topic/324169-atari-xf551-disk-drive-latch-disassemble-help/' target='_blank' rel='noopener'>hilo en AtariAge</a> sobre cómo sacarla.", "warn": ""},
   adj:[["Velocidad del motor","300 RPM","Las otras disqueteras Atari usan 288 o 290 RPM."]],
   parts:[["—","Controlador WD1772 (WD1770 en las últimas)"],["—","Microcontrolador 8040 o 8050"]],
   notes:["Alimentación: 9 V AC, adaptador de al menos 50 W.","Mecanismo Mitsumi (común): lee el reverso de discos de una cara. Chinon (escaso): usa el agujero índice y no lee ese reverso.","Algunos programas comerciales no cargan en ella."]};
 MAN.a2600={kind:"orig",doc:"2600/2600A VCS Domestic Field Service Manual",meta:"FD100133 · Rev. 02 · 1983 · Atari, Inc.",
   links:[["PDF original (archive.org)","https://archive.org/details/atari-2600-field-service-manual"]],
   intro:"Modelo de 6 switches (2600): dos placas unidas por un cable de 12 conductores. Los de 4 switches y el Jr. son 2600A, de una sola placa.",
-  dis:{"de": "<a href='https://www.ifixit.com/Guide/Atari+2600+Teardown/3541' target='_blank' rel='noopener'>Guía de iFixit</a>, modelo de 4 switches. El manual no trae el desarme.", "steps": ["Boca abajo, sacar los 4 tornillos Phillips de la base. Entran inclinados, unos 30°.", "Dar vuelta la consola y levantar la tapa.", "Desenchufar el cable RCA de la placa.", "Levantar la placa: no lleva más tornillos ni clips.", "Enderezar con alicate las 4 pestañas del blindaje y sacarlo."], "asm": "<b>De 6 switches:</b> son dos placas unidas por un cable de 12 conductores (J201). Las fotos 10 a 12 las muestran fuera de la carcasa; la cantidad de tornillos no está confirmada.", "warn": ""},
+  dis:{"de": "<a href='https://www.ifixit.com/Guide/Atari+2600+Teardown/3541' target='_blank' rel='noopener'>Guía de iFixit</a>, modelo de 4 switches. El manual no trae el desarme.", "steps": ["Boca abajo, sacar los 4 tornillos Phillips de la base. Entran inclinados, unos 30°.", "Dar vuelta la consola y levantar la tapa.", "Desenchufar el cable RCA de la placa.", "Levantar la placa: no lleva más tornillos ni clips.", "Enderezar con alicate las 4 pestañas del blindaje y sacarlo."], "asm": "<b>De 6 switches:</b> son dos placas unidas por un cable de 12 conductores (J201). Las fotos 10 a 12 las muestran fuera de la carcasa. Por abajo lleva 6 tornillos: 4 cierran la caja y los 2 del centro sujetan la placa. Los de atrás son distintos de los de adelante: no los mezcles. El blindaje se cierra con otros 6 (<a href='https://dfarq.homeip.net/how-to-disassemble-an-atari-2600-vcs/' target='_blank' rel='noopener'>guía de Dave Farquhar</a>).", "warn": ""},
   chk:{ref:"Sección 5, págs. 5-2 a 5-4 (2600)",rows:[
    ["Pantalla de un color fijo","Placa madre: A200, A202, TIA, X200, Q200, Q201, línea de datos o dirección · Placa de switches: A101, modulador RF","Diagrama de flujo J, pág. 4-9"],
    ["Líneas verticales","A200, A201, A202, J200, línea de datos o dirección","Diagrama J, pág. 4-9"],
@@ -1818,7 +1821,7 @@ MAN.a400={kind:"orig",doc:"Atari 400/800 Home Computer Field Service Manual",met
 MAN.a5200={kind:"orig",doc:"CX5200 Field Service Manual",meta:"Rev. 3, junio 1983 · Atari, Inc.",
   links:[["PDF original Rev. 3 (archive.org)","https://archive.org/details/CX_5200_Field_Service_Manual_Rev_3_June_1983_U"],["Copia en Atarimania (PDF)","https://www.atarimania.com/documents/Atari_5200_Field_Service_Manual.pdf"]],
   intro:"Consola de 1982 con el mismo chipset que los computadores de 8 bits (ANTIC, GTIA, POKEY). Hay versión de 4 puertos y de 2 puertos; el manual trae síntomas y esquemas de ambas, más el desarme y alineación de los controles.",
-  dis:{"de": "Pág. 1-3 del manual, <a href='https://www.ifixit.com/Guide/Atari+5200+Disassembly/30257' target='_blank' rel='noopener'>guía de iFixit</a> y usuarios de AtariAge", "steps": ["Con la consola boca abajo, sacar los tornillos Phillips de la base. El manual habla de 5 y la guía de iFixit de 7: cuenta los de la tuya.", "Darla vuelta y sacar la tapa superior, deslizándola.", "La placa va atornillada a la base junto con su blindaje. Sacar esos tornillos y levantar todo junto, con cuidado en la esquina trasera derecha, donde la placa se engancha.", "Enderezar con alicate de punta las pestañas del blindaje y separar sus dos mitades. No las cortes: después cuesta más sacarlo."], "asm": "<b>Control</b> (págs. 6-10 y 6-11): hacer palanca en el marco de los botones superiores y sacarlos. Quitar los 3 tornillos de abajo, separar la carcasa y retirar el circuito flexible con el teclado. Tirar hacia arriba los dos botones de disparo de cada lado. Antes de sacar la palanca, anotar la posición de la placa actuadora.", "warn": "El manual no describe paso a paso el desarme de la consola; solo el del control."},
+  dis:{"de": "Pág. 1-3 del manual, <a href='https://www.ifixit.com/Guide/Atari+5200+Disassembly/30257' target='_blank' rel='noopener'>guía de iFixit</a> y usuarios de AtariAge", "steps": ["Con la consola boca abajo, sacar los tornillos Phillips de la base. El manual habla de 5, pero en la foto 1 hay 7: cuenta los de la tuya.", "Darla vuelta y sacar la tapa superior, deslizándola.", "La placa va atornillada a la base junto con su blindaje. Sacar esos tornillos y levantar todo junto, con cuidado en la esquina trasera derecha, donde la placa se engancha.", "Enderezar con alicate de punta las pestañas del blindaje y separar sus dos mitades. No las cortes: después cuesta más sacarlo."], "asm": "<b>Control</b> (págs. 6-10 y 6-11): hacer palanca en el marco de los botones superiores y sacarlos. Quitar los 3 tornillos de abajo, separar la carcasa y retirar el circuito flexible con el teclado. Tirar hacia arriba los dos botones de disparo de cada lado. Antes de sacar la palanca, anotar la posición de la placa actuadora. Al cerrar, cada potenciómetro tiene que calzar en su ranura.<br><b>Botón de encendido</b>: se suelta por dentro de la tapa, apretando sus dos pestañas naranjas. Cuidado con el resorte.", "warn": "El manual no describe paso a paso el desarme de la consola; solo el del control."},
   chk:{"ref": "Sección 5, págs. 5-1 y 5-2 (4 puertos)", "rows": [["Pantalla de un color fijo", "A7, A2, A3, A5, Y1, Q1, Q2, VR1"], ["Líneas verticales", "J1, A2, A3, A5, A7, línea de datos o dirección abierta o en corto"], ["Pantalla con nieve", "VR2, A26, modulador RF"], ["Imagen deformada", "Modulador RF, A1, A5, A3"], ["Sin color", "A5, Q3, C9, C11, Y1"], ["Color débil", "Q3, C11, C9, R29, R32"], ["Sin sonido", "A7, Q4, C14, C13, L1"], ["Fallan solo algunos tonos", "A7"], ["Palanca no funciona", "Puerto de control, A5, A7, C91–C106, R106–R113"], ["Teclado del control no funciona", "Puerto de control, A9–A12"], ["Botón de disparo no funciona", "Puerto de control, A5, R114–R117, C107–C110"]], "pie": "Los números van con la letra A, como en la placa universal (CA020108) de la foto y en la de 2 puertos. La primera placa de 4 puertos (CA018087) usa los mismos con U: U2, U3, U5. La excepción es el 4013, que ahí es U29."},
   cod:{"ref": "tabla 3-1, pág. 3-9", "rows": [["0 a 7", "RAM: U25, U24, U23, U22, U21, U20, U19 y U18, en ese orden"], ["8 a 11", "Puertos 1 a 4: datos y teclado"], ["12 a 15", "Disparo de los controles 0 a 3"], ["16 a 19", "Disparo superior de los controles 0 a 3"], ["22 a 29", "Líneas de las palancas 0 a 7"], ["30", "ROM del sistema, U8"]], "pie": "Si cambiar la RAM no lo arregla, seguir con U15, U16, U17 y U28 en la primera placa, o A14 a A17 en la universal."},
   adj:[["Color", "R8 (500 kΩ)", "Girar hasta que las barras sobre y bajo la línea de referencia queden a un tono de diferencia (pág. 3-5)."], ["Palancas (POKEY)", "R132 (1 kΩ)", "Puerto 1 HOR en 112 ±1; los demás entre 100 y 124 (págs. 3-7 y 3A-9)."], ["Control", "Menos de 25 en la posición 1, más de 190 en la 2", "Alineación del potenciómetro (pág. 6-3)."]],
@@ -1918,7 +1921,7 @@ add("d1050",[["Lectura errática","Bastó limpiar el cabezal."],["El motor no gi
 add("a2600",[["Interferencia en RF tras restaurar un 6 switches","Limpieza, 3 condensadores y regulador nuevos devolvieron la imagen; la interferencia siguió, sin solución publicada."],["Mala sintonía y ruido por RF (2600 Jr.)","Mod de video compuesto con transistor 2N3904: mejoró, con algo de ruido."]]);}
 
 {const A=(k,r)=>{if(MAN[k])MAN[k].foro=[...(MAN[k].foro||[]),...r];};
-const F={"XL": [["Pantalla roja, negra o café al encender", "Lo más común: RAM, ROM del sistema y MMU (C061618). El MMU se reemplaza con una GAL16V8 programada.", "https://forums.atariage.com/topic/292497-600xl-and-800xl-red-screen-repair/"], ["Pantalla negra: revisión rápida", "Medir 5 V en el Vcc de cada chip y los diodos con el multímetro: un diodo en corto también da pantalla negra.", "https://forums.atariage.com/topic/282180-atari-800-xl-black-screen/page/4/"], ["Pantalla negra que vuelve al presionar un chip", "Contacto flojo en el zócalo. En un caso, presionar el OS con el equipo encendido dio la pantalla READY.", "https://forums.atariage.com/topic/341899-atari-800xl-with-black-screen"], ["Murió tras usar otra fuente", "Una fuente equivocada puede matar RAM, MMU y FREDDIE juntos. Medir que la fuente dé 5 V antes de probar chips.", "https://forums.atariage.com/topic/128129-another-dead-130xe/"]], "XE": [["130XE: ANTIC de repuesto", "Necesita la variante E del ANTIC; la del 65XE no sirve. El 130XE usa EMMU y los demás XE, MMU.", "https://forums.atariage.com/topic/178248-130xe-next-up-for-repairs/"], ["Pantalla amarilla", "Revisar RAM, CPU, OS y MMU. Si están bien, el reloj: FREDDIE pin 2 recibe el oscilador de su pin 37, que también va al GTIA pin 28.", "https://forums.atariage.com/topic/350849-atari-130xe-yellow-screen-issue"]], "a800": [["Pantalla en blanco o fallas intermitentes", "Limpiar los contactos de las tarjetas con goma de borrar para quitar la corrosión oscura.", "https://forums.atariage.com/topic/289043-atari-800-solid-white-screen/"]], "a400": [["Gráficos corruptos", "Sacar las tarjetas de CPU y RAM y limpiar sus contactos con goma antes de culpar al ANTIC o al GTIA.", "https://forums.atariage.com/topic/289751-graphics-problems-on-atari-400/"]], "c410": [["Error 143 en casi todas las cintas", "Ya con correas nuevas, revisar el azimut.", "https://www.vcfed.org/forum/forum/genres/atari/1236006-azimuth-adjustment-on-atari-410-casstte-player"], ["Probar el borrado", "Grabar sobre una cinta con música y escucharla en otro equipo: no debe oírse lo anterior.", "https://forums.atariage.com/topic/3376-program-recorder-problems"]], "c1010": [["Carga lo que grabó, pero no cintas comerciales", "Cabezal desalineado: ajustar el azimut.", "https://forums.atariage.com/topic/195138-head-alignment-adjustment-in-atari-1010"], ["1010 HK: error o entra a Self Test", "Revisar correa principal (plana o derretida) y limpiar los interruptores, sobre todo el grande de muchos contactos. Caso sin cierre publicado.", "https://forums.atariage.com/topic/353189-atari-1010-hk-same-problem-with-all-of-them-help-needed"]], "xc12": [["El motor gira pero la cinta no", "Correa gastada y volante desarmado (sus dos piezas plásticas se separan). Rearmarlo exige desarmar bastante.", "https://forums.atariage.com/topic/306219-xc12-repair/"]], "d1050": [["Ajustar la velocidad", "288 rpm. Potenciómetro en una cajita con tornillo, atrás a la izquierda; puede venir sellado con cera verde. Medir con el disco de diagnóstico o RPM.COM de SpartaDOS.", "https://forums.atariage.com/topic/280345-1050-drive-issue/"], ["Medir sin software", "Luz estroboscópica sobre el volante marcado, o video a 240 cuadros por segundo: a 288 rpm da 50 cuadros por vuelta.", "https://forums.atariage.com/topic/316721-both-1050-drives-gone-bad/page/2/"], ["Cambié el mecanismo", "Reajustar las rpm y el condensador del controlador para esa pareja de placa y mecanismo.", "https://forums.atariage.com/topic/351466-yet-another-1050-with-boot-errors"], ["Gira, pero el diagnóstico marca 0 rpm", "Era una soldadura fría entre U5 pin 4 y Q4.", "https://forums.atariage.com/topic/362760-atari-1050-problem-rpm-0-but-spinning/"], ["Fallas más comunes", "Condensador seco, CA3086 (U1), reguladores, diodos, 6532, sensor de pista 0 o de protección, y el fusible dentro del transformador (cortar el epoxi).", "https://forums.atariage.com/topic/133041-1050-woes-any-advice-how-to-fix/page/2/"]], "d810": [["Ajustar la velocidad", "No usar la marca estroboscópica de la base: está hecha para 300 rpm y la unidad va a 288.", "https://atarimagazines.com/v2n4/atariclinic.php"], ["810 antiguo (MPI) con fallas varias", "Fuente mal regulada y sin separador de datos. La mejora de Atari cambió la placa de fuente, agregó placa analógica y separador, y ROM Rev. C.", "https://forums.atariage.com/topic/223137-810-disk-drive-differences/"]], "xf551": [["No conversa con el computador", "En una unidad fueron varias cosas simples: un chip mal metido en su zócalo, soldaduras frías y el conector de poder sucio.", "https://retrohax.net/?p=33598"], ["Se desconecta o no responde", "Repasar con soldadura nueva todo el conector SIO y el de energía. Conectar y sacar el cable con cuidado.", "https://forums.atariage.com/topic/332451-css-xfd-15-dual-drive-xf551-trouble-shooting"], ["Zumbido en la fuente", "Medir AC en los reguladores: debe dar cero. En DC pueden marcar 12 V con 4 V de zumbido encima.", "https://forums.atariage.com/topic/286040-xf551-troubleshooting/page/2/"], ["No formatea a 360K", "Un usuario cambió el mecanismo Mitsumi por un Teac FD-55BR y el frente calzó.", "https://forums.atariage.com/topic/289882-help-with-xf551/"]], "a2600": [["La imagen se corta a los minutos", "Si al desenchufar y enchufar con el switch en ON vuelve, es el 7805. Cambiarlo junto al condensador tipo chiclet.", "https://forums.atariage.com/topic/241061-atari-2600-picture-cutting-out-after-a-few-minutes-of-gameplay/"], ["Sin imagen con chips y 5 V bien", "Medir el reloj: TIA pines 4, 11 y 26; 6507 pines 26 y 27; RIOT pin 39.", "https://forums.atariage.com/topic/316393-atari-2600-repair-help-needed"], ["Qué chip falla más", "Según un reparador: la CPU, después la TIA; el RIOT rara vez.", "https://forums.atariage.com/topic/275045-diagnose-and-repairing-a-dead-2600-4swvader-pal/"], ["Imagen pobre o joysticks fallando", "Resoldar CPU, TIA, RIOT, conector RF, puertos de joystick y switches. En 6 switches, también los cables a la placa de switches.", "https://consolemods.org/wiki/Atari_2600:General_Troubleshooting"]], "a5200": [["No enciende o el botón no responde", "En el 4 puertos, revisar la switchbox; luego el 4013 junto al interruptor, que controla el encendido.", "https://forums.atariage.com/topic/315229-atari-5200-power-issue-help-needed/"], ["Switchbox que falla", "Resoldar el conector RCA. Conectar el cable RF antes de enchufar el transformador.", "https://forums.atariage.com/topic/253145-5200-newcomer-troubleshooting/"], ["Fuente equivocada", "El transformador del 2 puertos no es el del 4 puertos.", "https://forums.atariage.com/topic/234098-help-is-my-5200-doa/"]], "a7800": [["Corre juegos de 2600, pero no de 7800", "Limpiar y enderezar los contactos de la ranura: los cartuchos de 7800 usan dos más por lado. Probar otra fuente. Después, RAM 6116 y MARIA.", "https://forums.atariage.com/topic/351778-7800-plays-2600-games-but-not-7800-games/"], ["El botón de encendido no responde", "Puentear un instante sus dos patas: si enciende, el botón está malo. Es un pulsador de 12 × 12 mm; compara la altura antes de comprarlo.", "https://forums.atariage.com/topic/353099-replacing-7800-power-button/"], ["No enciende y el botón está bueno", "Medir el pin 1 de U10 (4013): 0 V apagada, cerca de 5 V encendida. Si queda en 0 V, falla el 4013 o lo que lo rodea. Si sube a 5 V, revisar Q9 y Q10.", "https://forums.atariage.com/topic/163769-my-7800-wont-power-on/"], ["No se apaga", "Un corto en Q9 o Q10 la deja encendida hasta desenchufarla. En algunas placas PAL esos transistores llevan otro número.", "https://forums.atariage.com/topic/309255-atari-7800-won%E2%80%99t-turn-off/"], ["Pantalla negra en juegos 2600 y 7800", "Buscar en lo común a ambos modos (RF, U3, reloj, reset) antes que en MARIA o TIA.", "https://forums.atariage.com/topic/286703-no-signal-output-from-7800"], ["Pantalla negra de un día para otro", "Revisar pistas de J1 a U5, U6 y U7 bajo la guía del cartucho: el roce las corta.", "https://forums.atariage.com/topic/249358-black-screen-of-death/page/2"], ["Funciona solo después de calentarse", "Soldadura fría probable: revisar reset, reloj y alimentación de cada chip.", "https://forums.atariage.com/topic/331120-black-screen-on-7800/"], ["No enciende", "El encendido lo controla un 4013, el mismo del 5200.", "https://forums.atariage.com/topic/326877-help-with-repair/"], ["Pantalla blanca", "Revisar el regulador 7805 con disipador.", "https://forums.atariage.com/topic/239852-7800-white-screen-when-power-on"]]};
+const F={"XL": [["Pantalla roja, negra o café al encender", "Lo más común: RAM, ROM del sistema y MMU (C061618). El MMU se reemplaza con una GAL16V8 programada.", "https://forums.atariage.com/topic/292497-600xl-and-800xl-red-screen-repair/"], ["Pantalla negra: revisión rápida", "Medir 5 V en el Vcc de cada chip y los diodos con el multímetro: un diodo en corto también da pantalla negra.", "https://forums.atariage.com/topic/282180-atari-800-xl-black-screen/page/4/"], ["Pantalla negra que vuelve al presionar un chip", "Contacto flojo en el zócalo. En un caso, presionar el OS con el equipo encendido dio la pantalla READY.", "https://forums.atariage.com/topic/341899-atari-800xl-with-black-screen"], ["Murió tras usar otra fuente", "Una fuente equivocada puede matar RAM, MMU y FREDDIE juntos. Medir que la fuente dé 5 V antes de probar chips.", "https://forums.atariage.com/topic/128129-another-dead-130xe/"]], "XE": [["130XE: ANTIC de repuesto", "Necesita la variante E del ANTIC; la del 65XE no sirve. El 130XE usa EMMU y los demás XE, MMU.", "https://forums.atariage.com/topic/178248-130xe-next-up-for-repairs/"], ["Pantalla amarilla", "Revisar RAM, CPU, OS y MMU. Si están bien, el reloj: FREDDIE pin 2 recibe el oscilador de su pin 37, que también va al GTIA pin 28.", "https://forums.atariage.com/topic/350849-atari-130xe-yellow-screen-issue"]], "a800": [["Pantalla en blanco o fallas intermitentes", "Limpiar los contactos de las tarjetas con goma de borrar para quitar la corrosión oscura.", "https://forums.atariage.com/topic/289043-atari-800-solid-white-screen/"]], "a400": [["Gráficos corruptos", "Sacar las tarjetas de CPU y RAM y limpiar sus contactos con goma antes de culpar al ANTIC o al GTIA.", "https://forums.atariage.com/topic/289751-graphics-problems-on-atari-400/"]], "c410": [["Error 143 en casi todas las cintas", "Ya con correas nuevas, revisar el azimut.", "https://www.vcfed.org/forum/forum/genres/atari/1236006-azimuth-adjustment-on-atari-410-casstte-player"], ["Probar el borrado", "Grabar sobre una cinta con música y escucharla en otro equipo: no debe oírse lo anterior.", "https://forums.atariage.com/topic/3376-program-recorder-problems"]], "c1010": [["Carga lo que grabó, pero no cintas comerciales", "Cabezal desalineado: ajustar el azimut.", "https://forums.atariage.com/topic/195138-head-alignment-adjustment-in-atari-1010"], ["1010 HK: error o entra a Self Test", "Revisar correa principal (plana o derretida) y limpiar los interruptores, sobre todo el grande de muchos contactos. Caso sin cierre publicado.", "https://forums.atariage.com/topic/353189-atari-1010-hk-same-problem-with-all-of-them-help-needed"]], "xc12": [["El motor no para nunca", "Casi siempre son los contactos bajo las teclas de avance y rebobinado, que quedan pegados. Si no, el transistor Q7 del computador, en corto.", "http://atari.myftp.org/jer/dere/serw.html"], ["Lee mal, aunque la mecánica está bien", "Revisar C13: tiene que ser de 50 pF o menos, y algunas unidades traen 470 pF. Los condensadores baratos cambian de valor con el calor.", "http://atari.myftp.org/jer/dere/serw.html"], ["Zumbido fuerte al cargar", "Es normal en este modelo: el amplificador de audio va muy alto y mal blindado. No es una pieza quemada.", "http://atari.myftp.org/jer/dere/serw.html"], ["No avanza ni graba, pero rebobina", "Correa floja. Con la tapa abierta, apretar PLAY y mirar si giran el rodillo y el cabrestante.", "https://atarionline.pl/forum/comments.php?DiscussionID=7940&page=1"], ["Quitar un turbo viejo", "Orden de cables en la placa, de izquierda a derecha: verde, rojo, café, blanco, negro, vacío, azul, vacío, negro y rojo (estos dos van al motor).", "https://atarionline.pl/forum/comments.php?DiscussionID=7940&page=1"], ["El motor gira pero la cinta no", "Correa gastada y volante desarmado (sus dos piezas plásticas se separan). Rearmarlo exige desarmar bastante.", "https://forums.atariage.com/topic/306219-xc12-repair/"]], "d1050": [["Ajustar la velocidad", "288 rpm. Potenciómetro en una cajita con tornillo, atrás a la izquierda; puede venir sellado con cera verde. Medir con el disco de diagnóstico o RPM.COM de SpartaDOS.", "https://forums.atariage.com/topic/280345-1050-drive-issue/"], ["Medir sin software", "Luz estroboscópica sobre el volante marcado, o video a 240 cuadros por segundo: a 288 rpm da 50 cuadros por vuelta.", "https://forums.atariage.com/topic/316721-both-1050-drives-gone-bad/page/2/"], ["Cambié el mecanismo", "Reajustar las rpm y el condensador del controlador para esa pareja de placa y mecanismo.", "https://forums.atariage.com/topic/351466-yet-another-1050-with-boot-errors"], ["Gira, pero el diagnóstico marca 0 rpm", "Era una soldadura fría entre U5 pin 4 y Q4.", "https://forums.atariage.com/topic/362760-atari-1050-problem-rpm-0-but-spinning/"], ["Fallas más comunes", "Condensador seco, CA3086 (U1), reguladores, diodos, 6532, sensor de pista 0 o de protección, y el fusible dentro del transformador (cortar el epoxi).", "https://forums.atariage.com/topic/133041-1050-woes-any-advice-how-to-fix/page/2/"]], "d810": [["Ajustar la velocidad", "No usar la marca estroboscópica de la base: está hecha para 300 rpm y la unidad va a 288.", "https://atarimagazines.com/v2n4/atariclinic.php"], ["810 antiguo (MPI) con fallas varias", "Fuente mal regulada y sin separador de datos. La mejora de Atari cambió la placa de fuente, agregó placa analógica y separador, y ROM Rev. C.", "https://forums.atariage.com/topic/223137-810-disk-drive-differences/"]], "xf551": [["No conversa con el computador", "En una unidad fueron varias cosas simples: un chip mal metido en su zócalo, soldaduras frías y el conector de poder sucio.", "https://retrohax.net/?p=33598"], ["Se desconecta o no responde", "Repasar con soldadura nueva todo el conector SIO y el de energía. Conectar y sacar el cable con cuidado.", "https://forums.atariage.com/topic/332451-css-xfd-15-dual-drive-xf551-trouble-shooting"], ["Zumbido en la fuente", "Medir AC en los reguladores: debe dar cero. En DC pueden marcar 12 V con 4 V de zumbido encima.", "https://forums.atariage.com/topic/286040-xf551-troubleshooting/page/2/"], ["No formatea a 360K", "Un usuario cambió el mecanismo Mitsumi por un Teac FD-55BR y el frente calzó.", "https://forums.atariage.com/topic/289882-help-with-xf551/"]], "a2600": [["La imagen se corta a los minutos", "Si al desenchufar y enchufar con el switch en ON vuelve, es el 7805. Cambiarlo junto al condensador tipo chiclet.", "https://forums.atariage.com/topic/241061-atari-2600-picture-cutting-out-after-a-few-minutes-of-gameplay/"], ["Sin imagen con chips y 5 V bien", "Medir el reloj: TIA pines 4, 11 y 26; 6507 pines 26 y 27; RIOT pin 39.", "https://forums.atariage.com/topic/316393-atari-2600-repair-help-needed"], ["Qué chip falla más", "Según un reparador: la CPU, después la TIA; el RIOT rara vez.", "https://forums.atariage.com/topic/275045-diagnose-and-repairing-a-dead-2600-4swvader-pal/"], ["Imagen pobre o joysticks fallando", "Resoldar CPU, TIA, RIOT, conector RF, puertos de joystick y switches. En 6 switches, también los cables a la placa de switches.", "https://consolemods.org/wiki/Atari_2600:General_Troubleshooting"]], "a5200": [["No enciende o el botón no responde", "En el 4 puertos, revisar la switchbox; luego el 4013 junto al interruptor, que controla el encendido.", "https://forums.atariage.com/topic/315229-atari-5200-power-issue-help-needed/"], ["Switchbox que falla", "Resoldar el conector RCA. Conectar el cable RF antes de enchufar el transformador.", "https://forums.atariage.com/topic/253145-5200-newcomer-troubleshooting/"], ["Fuente equivocada", "El transformador del 2 puertos no es el del 4 puertos.", "https://forums.atariage.com/topic/234098-help-is-my-5200-doa/"]], "a7800": [["Corre juegos de 2600, pero no de 7800", "Limpiar y enderezar los contactos de la ranura: los cartuchos de 7800 usan dos más por lado. Probar otra fuente. Después, RAM 6116 y MARIA.", "https://forums.atariage.com/topic/351778-7800-plays-2600-games-but-not-7800-games/"], ["El botón de encendido no responde", "Puentear un instante sus dos patas: si enciende, el botón está malo. Es un pulsador de 12 × 12 mm; compara la altura antes de comprarlo.", "https://forums.atariage.com/topic/353099-replacing-7800-power-button/"], ["No enciende y el botón está bueno", "Medir el pin 1 de U10 (4013): 0 V apagada, cerca de 5 V encendida. Si queda en 0 V, falla el 4013 o lo que lo rodea. Si sube a 5 V, revisar Q9 y Q10.", "https://forums.atariage.com/topic/163769-my-7800-wont-power-on/"], ["No se apaga", "Un corto en Q9 o Q10 la deja encendida hasta desenchufarla. En algunas placas PAL esos transistores llevan otro número.", "https://forums.atariage.com/topic/309255-atari-7800-won%E2%80%99t-turn-off/"], ["Pantalla negra en juegos 2600 y 7800", "Buscar en lo común a ambos modos (RF, U3, reloj, reset) antes que en MARIA o TIA.", "https://forums.atariage.com/topic/286703-no-signal-output-from-7800"], ["Pantalla negra de un día para otro", "Revisar pistas de J1 a U5, U6 y U7 bajo la guía del cartucho: el roce las corta.", "https://forums.atariage.com/topic/249358-black-screen-of-death/page/2"], ["Funciona solo después de calentarse", "Soldadura fría probable: revisar reset, reloj y alimentación de cada chip.", "https://forums.atariage.com/topic/331120-black-screen-on-7800/"], ["No enciende", "El encendido lo controla un 4013, el mismo del 5200.", "https://forums.atariage.com/topic/326877-help-with-repair/"], ["Pantalla blanca", "Revisar el regulador 7805 con disipador.", "https://forums.atariage.com/topic/239852-7800-white-screen-when-power-on"]]};
 A("600xl",F.XL);A("800xl",F.XL);A("xe",[...F.XL,...F.XE]);
 for(const k of ["a800","a400","c410","c1010","xc12","d1050","d810","xf551","a2600","a5200","a7800"])A(k,F[k]);}
 
@@ -2090,9 +2093,17 @@ const DES={
   {a:"1299b08b0d9f8c5679d550d7d4769907",t:"Tarjeta CPU: 6502, ANTIC y GTIA",c:"oldcrap.org",l:"uso personal",u:"https://oldcrap.org/2020/05/06/atari-400/"},
   {a:"60fddd6200c5153433575d8275d6cf8a",t:"Tarjeta de RAM de 16K",c:"oldcrap.org",l:"uso personal",u:"https://oldcrap.org/2020/05/06/atari-400/"},
   {a:"da134023b7616544efd9e07792e32276",t:"Teclado de membrana",c:"oldcrap.org",l:"uso personal",u:"https://oldcrap.org/2020/05/06/atari-400/"}],
- a5200:[{a:"482958bf83dbe68937bb71c91a19d876",t:"Placa fuera, vista frontal: 4 puertos de control y blindajes",c:"Evan-Amos",l:"Dominio público",u:"https://commons.wikimedia.org/wiki/File:Atari-5200-4-Port-Motherboard-FL.jpg"},
+ a5200:[{a:"7cbe251a39df9f4c4a07c3887321419f",t:"Base: los 7 tornillos",c:"iFixit",l:"CC BY-NC-SA 3.0",u:"https://www.ifixit.com/Guide/Atari+5200+Disassembly/30257"},
+  {a:"c73844ae5fae8aa566ba01286223324b",t:"Tapa superior: sale hacia arriba",c:"iFixit",l:"CC BY-NC-SA 3.0",u:"https://www.ifixit.com/Guide/Atari+5200+Disassembly/30257"},
+  {a:"60395e3e2e9b36a732eff0b85f5bcaff",t:"Placa en la base, con el blindaje puesto",c:"iFixit",l:"CC BY-NC-SA 3.0",u:"https://www.ifixit.com/Guide/Atari+5200+Disassembly/30257"},
+  {a:"482958bf83dbe68937bb71c91a19d876",t:"Placa fuera, vista frontal: 4 puertos de control y blindajes",c:"Evan-Amos",l:"Dominio público",u:"https://commons.wikimedia.org/wiki/File:Atari-5200-4-Port-Motherboard-FL.jpg"},
   {a:"3815a2a61b48ab5dacbfe20fe970e0b5",t:"Placa vista desde atrás: regulador con disipador y modulador RF",c:"Evan-Amos",l:"Dominio público",u:"https://commons.wikimedia.org/wiki/File:Atari-5200-4-Port-Motherboard-BL.jpg"},
-  {a:"8463b3e52aabd9e26e93c63db90610d6",t:"Placa completa desde arriba: chips ANTIC, GTIA, POKEY y RAM",c:"Evan-Amos",l:"Dominio público",u:"https://commons.wikimedia.org/wiki/File:Atari-5200-4-Port-Motherboard-Flat.jpg"}],
+  {a:"8463b3e52aabd9e26e93c63db90610d6",t:"Placa completa desde arriba: chips ANTIC, GTIA, POKEY y RAM",c:"Evan-Amos",l:"Dominio público",u:"https://commons.wikimedia.org/wiki/File:Atari-5200-4-Port-Motherboard-Flat.jpg"},
+  {a:"4a70410d2e472e7c98fe45c1f0dbabe2",t:"Botón de encendido, visto por dentro de la tapa",c:"iFixit",l:"CC BY-NC-SA 3.0",u:"https://www.ifixit.com/Guide/Atari+5200+Entertainment+System+Power+Button+Replacement/32156"},
+  {a:"082f62995f1f24bbdae4ec0d4e9a1f08",t:"Control: los 3 tornillos de atrás",c:"iFixit",l:"CC BY-NC-SA 3.0",u:"https://www.ifixit.com/Guide/Atari+5200+Controller+Side+Buttons+Replacement/32155"},
+  {a:"aa4dd44a01bc0801b1d012d6cff2f2d3",t:"Control: hacer palanca en el marco de START",c:"iFixit",l:"CC BY-NC-SA 3.0",u:"https://www.ifixit.com/Guide/Atari+5200+Controller+Start%2FPause%2FReset+Buttons+Replacement/32154"},
+  {a:"c0174daf74921e566bf88b5c0bb50058",t:"Control abierto: circuito flexible y teclado",c:"iFixit",l:"CC BY-NC-SA 3.0",u:"https://www.ifixit.com/Guide/Atari+5200+Number+Pad+Cleaning+or+Replacement/32152"},
+  {a:"22ae53df1e82bdc32496ac36f9412e8b",t:"Control: los 2 potenciómetros y las ranuras donde encajan",c:"iFixit",l:"CC BY-NC-SA 3.0",u:"https://www.ifixit.com/Guide/Atari+5200+Joystick+Repair/32151"}],
  a7800:[{a:"f1d8751a0722bef717e7cb0bcbff38dc",t:"Placa fuera con su blindaje inferior",c:"Evan-Amos",l:"Dominio público",u:"https://commons.wikimedia.org/wiki/File:Atari-7800-Motherboard-05.jpg"},
   {a:"a91305cb6d3dc83dc80a512e13eed997",t:"Placa sin blindaje: ranura de cartucho, modulador y controles",c:"Evan-Amos",l:"Dominio público",u:"https://commons.wikimedia.org/wiki/File:Atari-7800-Motherboard-01.jpg"},
   {a:"748d4b802cf057e75210d75e8b3fe3a5",t:"Otra vista: potenciómetros de color R57 y R58 junto a la RAM",c:"Evan-Amos",l:"Dominio público",u:"https://commons.wikimedia.org/wiki/File:Atari-7800-Motherboard-03.jpg"},
@@ -2100,7 +2111,11 @@ const DES={
   {a:"058aa48311bb907287964a24cbf5cf58",t:"Lado de soldaduras",c:"Evan-Amos",l:"Dominio público",u:"https://commons.wikimedia.org/wiki/File:Atari-7800-Motherboard-Bottom.jpg"}],
  xc12:[{a:"dfe85fde592214d88c1935b646bbb4bf",t:"Base: tornillos en los 4 huecos profundos",c:"Multicherry",l:"CC BY-SA 4.0",u:"https://commons.wikimedia.org/wiki/File:Atari_XC12_Cassette_Data_Recorder_(underside).jpg"},
   {a:"546457bd8a0c53c6300c4e2902dbc2ed",t:"Abierta: mecanismo Tanashin, motor y correas, placa con blindaje de aluminio",c:"MCbx (oldcomputer.info)",l:"CC BY-NC-SA 3.0",u:"https://oldcomputer.info/8bit/aptaperec/index.htm"},
-  {a:"aade5ae7ef3c7a61f8167bfbdf882d6c",t:"Placa levantada: cables al mecanismo (esta unidad trae módulo Turbo)",c:"MCbx (oldcomputer.info)",l:"CC BY-NC-SA 3.0",u:"https://oldcomputer.info/8bit/aptaperec/index.htm"}],
+  {a:"aade5ae7ef3c7a61f8167bfbdf882d6c",t:"Placa levantada: cables al mecanismo (esta unidad trae módulo Turbo)",c:"MCbx (oldcomputer.info)",l:"CC BY-NC-SA 3.0",u:"https://oldcomputer.info/8bit/aptaperec/index.htm"},
+  {a:"cacd27f3323265eec17ba81897ba94ab",t:"Mecanismo fuera, por el lado del cassette",c:"tonual (AtariOnLine)",l:"uso personal",u:"https://atarionline.pl/forum/comments.php?DiscussionID=7940&page=1"},
+  {a:"cf5dd81bb0c9e0366dd1feb2a2f3de84",t:"Placa por el lado de los componentes",c:"tonual (AtariOnLine)",l:"uso personal",u:"https://atarionline.pl/forum/comments.php?DiscussionID=7940&page=1"},
+  {a:"a09113fe603fc95e10e2635d0cfe41f7",t:"Lado de soldaduras (placa 4401-5) y cables del SIO",c:"tonual (AtariOnLine)",l:"uso personal",u:"https://atarionline.pl/forum/comments.php?DiscussionID=7940&page=1"},
+  {a:"fb576dd8a7a0f6b02b879d8829562db1",t:"Esquema de la XC12",c:"Jerzy Sobola",l:"uso personal",u:"https://oldcomputer.info/8bit/aptaperec/xc12.gif"}],
  d1050:[{a:"b654613badb1f2870c95a7834ace4557",t:"Sacar 6 tornillos de abajo y levantar juntas las tapas superior y frontal",c:"RodCastler (iFixit)",l:"CC BY-NC-SA 3.0",u:"https://www.ifixit.com/Guide/The+simple+Atari+1050+Disk+Drive+Conversion+to+DC/172455"},
   {a:"5242ee33cb1d0a03d04288a549e006eb",t:"Tapa retirada: mecanismo y fuente",c:"MOS6502",l:"CC BY-SA 3.0",u:"https://commons.wikimedia.org/wiki/File:Atari_1050_Diskettenlaufwerk_offen.jpg"},
   {a:"fe5fa0da8960febfdcf0f5f9abe062fc",t:"Base abierta: mecanismo Tandon junto a la fuente blindada",c:"oldcrap.org",l:"uso personal",u:"https://oldcrap.org/2020/04/14/atari-1050-fdd/"},
@@ -2130,7 +2145,12 @@ const DES={
   {a:"42c22df43659894d0566e728af273456",t:"6 switches: placa de switches",c:"Evan-Amos",l:"Dominio público",u:"https://commons.wikimedia.org/wiki/File:Atari-2600-Six-Switch-Console-07.jpg"},
   {a:"bf4148059b280274d2ef301936ef8556",t:"6 switches: placa madre sin blindaje",c:"Evan-Amos",l:"Dominio público",u:"https://commons.wikimedia.org/wiki/File:Atari-2600-Six-Switch-Motherboard-Flat.jpg"}]
 };
-DES["65xe"]=DES.xe; DES["130xe"]=[{a:"8a71cf2ec29134bbffc5d27d04327908",t:"Placa 130XE real (CA200519 rev. 1) dentro de la base",c:"retrohax.net",l:"uso personal",u:"https://retrohax.net/?p=68"},...DES.xe.map(g=>({...g,t:g.t+" (65XE, misma carcasa)"}))]; delete DES.xe;
+DES["65xe"]=DES.xe; DES["130xe"]=[{a:"6c8ccee567044f9993dbe0d02de1e5a3",t:"Teclado levantado: su cinta plana sale por abajo",c:"retrohax.net",l:"uso personal",u:"https://retrohax.net/?p=68"},
+  {a:"2052bbdbc977916f580d1b18425277f3",t:"Placa en la base, con el blindaje puesto",c:"retrohax.net",l:"uso personal",u:"https://retrohax.net/?p=68"},
+  {a:"61f61362b54fb4ccba68991270d21327",t:"Sin blindaje: placa de 4 chips de RAM (CA200519 rev. 1)",c:"retrohax.net",l:"uso personal",u:"https://retrohax.net/?p=68"},
+  {a:"426633350ab66fadf40d38aaa8d885d5",t:"La misma placa, de frente: 4 chips 4464",c:"JER / Eightbitter, manual XE 2014",l:"uso personal",u:"https://www.valoroso.it/file-share/documenti-manuali/Atari-130XE-service-manual.pdf"},
+  {a:"1ee6e4c9e786f5da648d60c9d84fdaf2",t:"La otra versión, de frente: 16 chips 4164 (CO70067)",c:"JER / Eightbitter, manual XE 2014",l:"uso personal",u:"https://www.valoroso.it/file-share/documenti-manuali/Atari-130XE-service-manual.pdf"},
+  ...DES.xe.slice(2).map(g=>({...g,t:g.t+" (65XE, misma carcasa)"}))]; delete DES.xe;
 DES["600xl"]=[{a:"71ca94249b9847373952790bd302e094",t:"Tapa superior abierta: teclado y su cinta plana",c:"oldcrap.org",l:"uso personal",u:"https://oldcrap.org/2018/02/20/atari-600xl/"},
   {a:"01c316127e4a735040723f7c67681025",t:"Placa en la base, con blindaje",c:"oldcrap.org",l:"uso personal",u:"https://oldcrap.org/2018/02/20/atari-600xl/"},
   {a:"5651751f275bf1b26d149c7f2091d384",t:"Placa fuera, con blindaje superior",c:"oldcrap.org",l:"uso personal",u:"https://oldcrap.org/2018/02/20/atari-600xl/"},
@@ -2195,12 +2215,166 @@ const PZ={
  p_mux:{n:"Multiplexores de memoria",role:"Entregan a la RAM la dirección en dos mitades."},
  p_tecl:{n:"Teclado",role:"Lo lee el POKEY a través de su cable plano."},
  p_osc:{n:"Cristal",role:"Da el reloj del procesador. Sin él la disquetera no arranca."},
+ p_555:{n:"Temporizador 555",role:"Da el pulso de reset al encender."},
+ p_pot:{n:"Potenciómetro de la palanca",role:"Mide la posición de la palanca en un eje. Si la palanca tiembla o no llega al borde, límpialo antes de cambiarlo."},
+ p_act:{n:"Ranura del actuador",role:"Aquí entra la perilla del potenciómetro. Al cerrar el control tienen que quedar alineadas."},
+ p_opx:{n:"Amplificador LM324",role:"Convierte los tonos de la cinta en los datos que recibe el computador. HA17324 es el mismo chip de otra marca."},
+ p_filtro:{n:"Condensadores de filtro",role:"Separan los dos tonos de la cinta. Son de precisión: si cambias uno, usa el mismo valor y tipo."},
+ p_q1:{n:"Transistor del motor",role:"Le da corriente al motor cuando aprietas PLAY y el computador lo pide."},
+ p_sw1:{n:"Interruptor grabar / leer",role:"Lo mueve la tecla RECORD. Si está sucio lee mal: échale limpiacontactos y muévelo varias veces."},
+ p_lim:{n:"Diodos del limitador",role:"Recortan la señal para que todas las cintas lleguen con el mismo nivel."},
  p_cont:{n:"Contador",role:"Cuenta las vueltas del carrete. Lo mueve su propia correa."}};
 const pieza=id=>C[id]||PZ[id];
 /* Piezas de las fotos de desarme, por foto: pieza|nombre|izquierda arriba derecha abajo, en % de la foto.
    Los números son los que se leen en la placa. Van aparte de la base para que no
    dependan de ella; si la base tiene marcas para la misma foto, mandan esas. */
 const MARCAS={
+ "426633350ab66fadf40d38aaa8d885d5":`power_jack|Interruptor|3.3 1.5 6.2 11
+power_jack|Alimentación|7.5 1 14.3 13
+rf|Modulador RF|16.7 3.5 26.8 28
+monitor|Monitor|29.2 1 35.6 12.3
+bus|ECI|40.3 6.7 47.8 18.8
+cart|Cartucho|52.4 6.7 66 19.8
+sio|SIO|76.3 1 90.6 15
+joy|Joystick J5|92.3 5 99.8 17.5
+joy|Joystick J6|92.2 19 99.8 33.3
+cpu|U8 CPU|40.2 23.3 56.3 30.8
+antic|U7 ANTIC|40.2 34.4 56.3 42
+gtia|U17 GTIA|40.2 45.8 56.2 54
+rom|U5 sistema|44.6 57.5 56 65.3
+rom|U4 BASIC|46 69.7 55.8 77.8
+pia|U23 PIA|61.4 34.8 77.7 42
+pokey|U22 POKEY|61.3 54 77.6 62
+freddie|U6 FREDDIE|9.2 76.3 25.2 85
+mmu|U3 MMU|31.2 56.5 39.4 61
+emmu|U34 EMMU|19.3 61.5 25.4 66.2
+p_buf|U20 4050|32.8 44.4 38.9 48.6
+glue|U2 74LS138|61.9 46 68.1 50
+glue|U18 74LS08|72.5 46.8 78.7 50.9
+glue|U21 74LS74|39.3 67.2 45.1 71.6
+p_555|U19 555|58.7 69.2 62 73.4
+p_audio|U1 LM358|20.9 30.8 24.4 35.4
+p_cmos|U24 / U25 4051|69.8 65.7 75.8 70.3
+p_cmos|U24 / U25 4051|69.8 72.2 75.8 76.7
+kbd|J8 teclado|71.1 78.8 91.3 83.3
+crystal|Y1 14,19 MHz|5.8 86.3 11.6 92.8
+crystal|Y2 4,43 MHz|35.7 79 40.4 85
+p_color|R38 color|25.9 39.4 29.2 45.4
+caps|Condensadores|20.9 44 26.2 49
+ram|RAM 4464|6 30.7 12.8 34.3
+ram|RAM 4464|6 36.5 12.8 40.2
+ram|RAM 4464|6 41.7 12.8 46
+ram|RAM 4464|6 47.6 12.8 51.8`,
+ "1ee6e4c9e786f5da648d60c9d84fdaf2":`power_jack|Interruptor|3 2 5.8 13.3
+power_jack|Alimentación|7.3 3 13.6 15
+rf|Modulador RF|16 3.5 26.2 29.3
+monitor|Monitor|28.7 3 35.1 15.5
+bus|ECI|40 8 47.5 20.3
+cart|Cartucho|52 8 65.9 21.5
+sio|SIO|75.6 2 90.7 16.3
+joy|Joystick J5|92.2 7 99.8 19.3
+joy|Joystick J6|92 20.5 99.8 34.8
+cpu|U8 CPU|39.9 25.4 56.1 32.4
+antic|U7 ANTIC|39.9 36.8 56.1 44
+gtia|U17 GTIA|39.9 47.7 56.1 55.4
+rom|U5 sistema|44.4 59.8 56 67.4
+rom|U4 BASIC|46 71.8 55.8 79.5
+pia|U23 PIA|61.4 36.6 77.7 43.8
+pokey|U22 POKEY|61.2 56.3 77.7 64
+freddie|U6 FREDDIE|8.9 80.2 24.9 87.8
+mmu|U3 MMU|31 59.2 39.2 63.2
+emmu|U34 EMMU|19.7 64.4 25.9 68.4
+p_buf|U20 4050|32.4 46.7 38.7 51.2
+glue|U2 74LS138|61.6 47.7 68 51.7
+glue|U18 74LS08|72.6 48.5 78.9 52.5
+glue|U21 74LS74|39.2 69.7 45.1 73.9
+p_555|U19 555|58.7 70.6 62 75.5
+p_audio|U1 LM358|20.3 32.9 23.9 37.4
+p_cmos|U24 / U25 4051|69.9 68.2 76 72
+p_cmos|U24 / U25 4051|69.9 74.7 76 78.5
+kbd|J8 teclado|71.4 81.3 91.4 85
+crystal|Y1 14,19 MHz|4.9 87.5 11.6 94
+crystal|Y2 4,43 MHz|35.8 82 40.9 87.7
+p_color|R38 color|24.4 40 29.7 48.7
+caps|Condensadores|20.4 46.3 26 51.2
+ram|4164|5.6 33.2 11.7 36.8
+ram|4164|5.6 38.5 11.7 41.9
+ram|4164|5.6 43.6 11.7 47.1
+ram|4164|5.6 48.9 11.7 52.4
+ram|4164|5.6 54.1 11.7 57.7
+ram|4164|5.6 59.3 11.7 62.9
+ram|4164|5.6 64.5 11.7 68.1
+ram|4164|5.6 70 11.7 73.6
+ram|4164|13.1 33.2 19.2 36.8
+ram|4164|13.1 38.5 19.2 41.9
+ram|4164|13.1 43.6 19.2 47.1
+ram|4164|13.1 48.9 19.2 52.4
+ram|4164|13.1 54.1 19.2 57.7
+ram|4164|13.1 59.3 19.2 62.9
+ram|4164|13.1 64.5 19.2 68.1
+ram|4164|13.1 70 19.2 73.6`,
+ "61f61362b54fb4ccba68991270d21327":`power_jack|Interruptor|11.4 19.8 14.6 28
+power_jack|Alimentación|15.3 19.4 21.6 28.3
+rf|Modulador RF|22 21.3 31.8 38
+monitor|Monitor|33.6 19.2 39.2 28.3
+bus|ECI|42.7 19.8 50 31.8
+cart|Cartucho|52.3 19.8 65.5 32.2
+sio|SIO|74.3 19 83.4 28.5
+joy|Joystick|85.9 21.3 94.2 28.8
+joy|Joystick|88.1 30 96.4 39.8
+cpu|CPU|43.6 34.8 57.6 40.4
+antic|ANTIC|43.6 41.9 58 48
+gtia|GTIA|43.6 50.2 58.6 56.6
+rom|Sistema|48 59.2 59.4 65.5
+rom|BASIC|49.8 69 60 76.4
+pia|PIA|62.7 41.6 77.6 47.2
+pokey|POKEY|64 55.6 80 62.6
+freddie|FREDDIE|9.8 77.2 27.8 85.2
+mmu|MMU|35 59.3 42.9 63.2
+emmu|EMMU|22.5 64.1 28.8 68.2
+p_buf|4050|36.8 49.8 42.5 53.6
+glue|74LS138|63.6 49.8 69.4 53.2
+glue|74LS08|74 49.4 79.7 53.3
+glue|74LS74|42.7 67.4 48.9 71.2
+p_555|555|62.6 68.2 65.8 72
+p_audio|LM358|25.6 40.3 28.8 44
+ram|RAM 4464|11.6 41 19 44.5
+ram|RAM 4464|11 45.1 18.4 48.7
+ram|RAM 4464|10.4 49.4 17.8 53.1
+ram|RAM 4464|9.9 53.6 17.5 57.5
+p_cmos|4051|73 65.1 79.4 68.9
+p_cmos|4051|73.8 70.6 80.3 74.4
+kbd|Teclado|76.4 75.4 97.8 79.6
+crystal|Y1|5.7 85.4 11.5 92.2
+crystal|Y2|39.3 78.4 44.4 84.2
+p_color|Color|30.1 46.3 33.1 50.8
+caps|Condensadores|25 48.4 30.1 53.8`,
+ "22ae53df1e82bdc32496ac36f9412e8b":`p_pot|Potenciómetro|24 28 39 48
+p_pot|Potenciómetro|21 55 37 76
+p_act|Ranura|64 23 77 40
+p_act|Ranura|61 60 74 76`,
+ "cacd27f3323265eec17ba81897ba94ab":`c_motor|Motor|0.3 32 22.8 62.5
+c_sio|Conector SIO|11.8 28.2 27.4 37.6
+c_pcb|Placa|31.8 34.5 42.2 76.2
+c_reels|Eje izquierdo|52 36.3 62 47.5
+c_reels|Eje derecho|69.8 34.5 82 48.5
+p_cont|Contador|93 55 100 69
+p_borra|Cabezal de borrado|52.4 62.8 59 72
+c_head|Cabezal|65.2 62 72 70
+c_capstan|Cabrestante|75.6 55 80.8 60.3
+c_capstan|Rodillo|76.4 60.8 88.3 70
+c_keys|Teclas|41.9 77 96.5 99.5`,
+ "cf5dd81bb0c9e0366dd1feb2a2f3de84":`p_opx|U1 HA17324|58 24.4 66.4 47.2
+p_sw1|SW1 grabar / leer|19 36.6 52 57.6
+p_q1|Q1 A950|16.8 25.9 20.8 32.8
+p_filtro|Condensadores de filtro|40.5 21.5 58 44
+p_lim|Diodos|69.7 43.8 73.8 55.8
+p_tr|Q5|47.6 67.6 52.6 77.4
+p_tr|Q3|38.8 67.8 43.4 78.2
+p_tr|Q6|57.2 58.2 62.3 67.8
+caps|C9 220 µF|22.2 55.8 30 74.8
+caps|C7 4,7 µF|69.8 57.3 74.8 75
+c_sio|Cables del SIO|5 11 12.5 48.5`,
  "4da12d8f2c8f6aaacb92326d841a3c3b":`power_jack|Alimentación|3 1 16 18
 monitor|Monitor|17.5 6 23.5 19
 rf|Modulador RF|24 4 33.5 48
