@@ -325,9 +325,30 @@ with sync_playwright() as p:
         prueba(nombre + " banco: se abre a pantalla completa",
                pg.evaluate("(function(d){var r=d.getBoundingClientRect();return d.open&&r.width>=innerWidth-1&&r.height>=innerHeight-1})(document.getElementById('taller'))"))
         fr = pg.frame_locator("#tallerMarco")
-        fr.locator("h1").first.wait_for(timeout=20000)
-        prueba(nombre + " banco: carga su pagina", "Banco de reparaci" in fr.locator("h1").first.inner_text())
-        fr.locator("img").first.scroll_into_view_if_needed(); pg.wait_for_timeout(1500)
+        pg.wait_for_function("!!document.getElementById('tallerMarco').contentWindow.bancoListo", timeout=20000)
+        b = [x for x in pg.frames if x != pg.main_frame][0]
+        prueba(nombre + " banco: se abre en la maquina puesta",
+               b.evaluate("devKey()") == pg.evaluate("document.body.dataset.maq"), b.evaluate("devKey()"))
+        # los quince equipos, sin nada cortado por la derecha
+        anchos = b.evaluate("""() => [...document.querySelectorAll('#devs button')].map(x => x.dataset.k).filter(k => {
+            irEquipo(k, true); return document.documentElement.scrollWidth > innerWidth || !document.querySelector('#irsec button'); })""")
+        prueba(nombre + " banco: ningun equipo se sale de la pantalla", not anchos, anchos)
+        # la falla se busca, se toca y su fila queda a la vista y marcada
+        b.evaluate("irEquipo('800xl', true)")
+        fr.locator("#buscaf").fill("teclado"); pg.wait_for_timeout(200)
+        cuantas = fr.locator("#fallas button:visible").count()
+        fr.locator("#fallas button:visible").first.click(); pg.wait_for_timeout(1500)
+        fila = b.evaluate("(function(r){return [r.top, innerHeight]})(document.querySelector('tr.elegida').getBoundingClientRect())")
+        prueba(nombre + " banco: buscar una falla lleva a su fila", 0 < cuantas < 42 and 40 <= fila[0] < fila[1], (cuantas, fila))
+        b.evaluate("irEquipo('800xl', true)")
+        # fotos: siguiente con la flecha; Escape cierra la foto y no el banco
+        fr.locator(".gal.des button").first.click()
+        fr.locator("#lbx .sig").click()
+        cap = fr.locator("#lbx .cap").inner_text()
+        pg.keyboard.press("Escape")
+        prueba(nombre + " banco: pasar fotos, y Escape cierra solo la foto", cap.startswith("2 /")
+               and pg.evaluate("document.getElementById('taller').open")
+               and not fr.locator("#lbx").is_visible(), cap[:30])
         prueba(nombre + " banco: pide fotos y todas son del emulador", pedidas and not set(pedidas) - nuevos,
                "%d pedidas, %d ajenas" % (len(set(pedidas)), len(set(pedidas) - nuevos)))
         prueba(nombre + " banco: la pagina del emulador no se desborda",
@@ -358,6 +379,16 @@ with sync_playwright() as p:
     pg.click("#tallerCerrar"); pg.wait_for_timeout(300)
     prueba("BASIC banco: al cerrarlo sigue corriendo", pg.evaluate(mueve))
     prueba("BASIC banco: sin errores de JS", not errs, errs[:3])
+    # ida y vuelta: del drive a su ficha, y de una ficha a esa maquina
+    pg.click('.paso[data-ir="3"]'); pg.click('.repara[data-equipo="d1050"]')
+    b = [x for x in pg.frames if x != pg.main_frame][0]
+    prueba("Banco: desde la disquetera se abre la 1050", b.evaluate("devKey()") == "d1050")
+    b.evaluate("irEquipo('130xe', true)"); b.click(".alemu"); pg.wait_for_timeout(1200)
+    prueba("Banco: 'Ver en el emulador' pone esa maquina",
+           pg.evaluate("[document.body.dataset.maq, document.body.dataset.paso, document.getElementById('taller').open]") == ["130xe", "1", False])
+    pg.click("#pasoTaller")
+    prueba("Banco: Atras del telefono cierra el banco y no la aplicacion",
+           pg.evaluate("[salirPantallaCompleta(), salirPantallaCompleta()]") == [True, False])
     ctx.close()
     nav.close()
 
