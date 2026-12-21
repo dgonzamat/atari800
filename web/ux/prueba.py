@@ -349,6 +349,26 @@ with sync_playwright() as p:
         prueba(nombre + " banco: pasar fotos, y Escape cierra solo la foto", cap.startswith("2 /")
                and pg.evaluate("document.getElementById('taller').open")
                and not fr.locator("#lbx").is_visible(), cap[:30])
+        # de la causa a la foto de la placa, con la pieza senalada; acercar y ver todas
+        b.evaluate("irEquipo('800xl', true)")
+        fr.locator("tr", has_text="Letras o jugadores invertidos").locator(".enplaca").click()
+        sola = fr.locator("#lbx .marca").all_inner_texts()
+        fr.locator("#lbx .marca").first.click()
+        dice = fr.locator("#lbx .cap").inner_text()
+        fr.locator("#lbx .piezas").click()
+        todas = fr.locator("#lbx .marca").count()
+        antes = b.evaluate("document.querySelector('#lbx .hoja').offsetWidth")
+        fr.locator("#lbx .acerca").click()
+        veces = b.evaluate("document.querySelector('#lbx .hoja').offsetWidth") / antes
+        pg.keyboard.press("Escape")
+        prueba(nombre + " banco: 'Ver en la placa' senala el chip de la falla",
+               sola == ["U7 ANTIC"] and "ANTIC" in dice and todas > 20, (sola, dice[:40], todas))
+        prueba(nombre + " banco: la foto se acerca", 2.5 < veces < 3.1, round(veces, 2))
+        guias = b.evaluate("""() => [...document.querySelectorAll('#devs button')].map(x => x.dataset.k).map(k => {
+            irEquipo(k, true); return [k, document.querySelectorAll('#guias details').length,
+                [...document.querySelectorAll('#guias details>div')].some(d => !d.textContent.trim())]; })""")
+        prueba(nombre + " banco: cada equipo trae sus guias y ninguna vacia",
+               all(g[1] > 0 and not g[2] for g in guias), [g for g in guias if not g[1] or g[2]])
         prueba(nombre + " banco: pide fotos y todas son del emulador", pedidas and not set(pedidas) - nuevos,
                "%d pedidas, %d ajenas" % (len(set(pedidas)), len(set(pedidas) - nuevos)))
         prueba(nombre + " banco: la pagina del emulador no se desborda",

@@ -249,6 +249,90 @@ td.des{font:500 14px var(--mono)}
 .zspot:hover,.zspot:focus-visible{background:#ffd23f55}
 .zspot span{position:absolute;left:0;bottom:100%;white-space:nowrap;font:700 12px var(--sans);color:#000;background:#ffd23f;padding:1px 5px;border-radius:3px;margin-bottom:2px}
 .zcr{font-size:12px;color:#bdb3a5;padding:6px 14px 12px}
+/* navegar la ficha: barra fija, equipo y secciones */
+#ir{position:sticky;top:0;z-index:40;background:var(--band);color:var(--bandink);display:flex;align-items:stretch;gap:10px;
+  padding:0 clamp(12px,3vw,32px);box-shadow:0 2px 8px #0005}
+#ir select{display:none;flex:none;max-width:46vw;margin:7px 0;padding:0 8px;min-height:40px;border-radius:8px;border:1px solid #ffffff40;
+  background:#2a2d31;color:#fff;font:600 16px var(--sans)}
+#irsec{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
+#irsec::-webkit-scrollbar{display:none}
+#irsec button{flex:none;background:none;border:0;border-bottom:3px solid transparent;border-top:3px solid transparent;color:#c8cbcf;
+  padding:0 12px;min-height:48px;font:600 15px var(--sans);white-space:nowrap}
+#irsec button:hover{color:#fff}
+#irsec button[aria-current=true]{color:#fff;border-bottom-color:var(--hot)}
+#ir :focus-visible{outline-color:var(--hot);outline-offset:-3px}
+.sect{scroll-margin-top:64px}
+@media (min-width:1100px){.devs{grid-template-columns:auto 1fr auto 1fr}.devs .grp:nth-child(even) b{padding-left:28px}
+  .devs .grp:nth-last-child(2) b,.devs .grp:nth-last-child(2) div{border-bottom:0}}
+/* lo primero que se pregunta: que le pasa */
+#falla{padding:20px clamp(16px,2.5vw,28px)}
+#falla p{margin:-4px 0 12px;color:var(--muted);font-size:14px}
+#fallas{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px}
+#fallas button{display:flex;align-items:center;gap:10px;justify-content:space-between;text-align:left;min-height:48px;padding:9px 14px;
+  border:1px solid var(--line);border-radius:8px;background:var(--paper);font:600 15px/1.3 var(--sans)}
+#fallas button::after{content:"\2192";color:var(--accent);flex:none}
+#fallas button:hover{border-color:var(--ink);background:var(--paper2)}
+#fallas button.mas{justify-content:center;color:var(--info);border-style:dashed}#fallas button.mas::after{content:""}
+tr.elegida{--el:light-dark(#fff3c4,#3b3417);background:var(--el);box-shadow:-10px 0 0 var(--el),10px 0 0 var(--el)}
+tr{scroll-margin-top:64px}
+.pasosf{margin:0;padding-left:20px}.pasosf li{margin:4px 0}
+#falla input{width:100%;max-width:560px;min-height:46px;margin:0 0 12px;padding:8px 14px;border:1px solid var(--muted);border-radius:8px;
+  background:var(--paper);color:var(--ink);font:400 16px var(--sans)}
+#falla input[hidden]{display:none}
+#nada{margin:0!important}
+@media (min-width:761px){.dh>div:first-child{flex:1 1 0;min-width:0}.dh .docs{flex:0 1 400px}}
+.docs summary{display:none}.docs{border:0}.docs>ul{padding:0}
+/* sin conexion con el almacen de fotos queda la descripcion, no un icono roto */
+#fallas [hidden]{display:none}tr:focus{outline:none}
+.gal button.sinfoto{background:#23272c;aspect-ratio:4/3}
+.gal button.sinfoto img,.tph.sinfoto img{visibility:hidden}
+@media (max-width:760px){
+  .devs{display:none}
+  header{border:0;padding-bottom:14px}
+  #ir select{display:block}
+  #ir{padding-right:0}
+  #fallas{grid-template-columns:1fr}
+  .dh>div:first-child>.dintro{display:none}
+  .docs{width:100%}.docs .dintro{margin:0 0 12px}
+  .docs summary{display:list-item;color:var(--info);font-size:15px;padding:12px 0}
+  /* las fotos en fila, para pasarlas con el dedo; tocar una la agranda */
+  .gal,.gal.des{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-16px;padding:0 16px 4px;scrollbar-width:none;gap:10px}
+  .gal::-webkit-scrollbar{display:none}
+  .gal button{flex:0 0 78%;scroll-snap-align:center}
+  .gal button:only-child{flex-basis:100%}
+}
+/* foto grande: acercar, pasar y ver piezas */
+#lbx{background:#0a0b0c;padding:0}
+#lbx .marco{flex:1 1 0;width:100%;min-height:0;overflow:auto;display:flex;overscroll-behavior:contain;scrollbar-width:none}
+#lbx .marco::-webkit-scrollbar{display:none}
+#lbx .hoja{position:relative;margin:auto;flex:none;cursor:zoom-in}
+#lbx .cerca .hoja{cursor:zoom-out}
+#lbx .hoja img{display:block;width:100%;height:auto;max-width:none;max-height:none;border-radius:6px;box-shadow:none}
+#lbx .pie{flex:none;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 16px max(14px,env(safe-area-inset-bottom))}
+#lbx .cap{margin:0;max-width:78ch}
+#lbx .cap i{font-style:normal;color:#ffd23f;margin-right:8px}
+#lbx .cap b{color:#fff}
+#lbx .mandos{display:flex;gap:10px;align-items:center;justify-content:center}
+#lbx .mandos button{min-height:48px;border:0;border-radius:24px;background:#33373c;color:#fff;font:600 15px var(--sans);padding:0 18px}
+#lbx .mandos .nav{width:48px;padding:0;font-size:22px}
+#lbx .mandos button:disabled{opacity:.3;cursor:default}
+#lbx .mandos button[aria-pressed=true]{background:#ffd23f;color:#16181b}
+#lbx .x{width:46px;height:46px;z-index:2}
+#lbx :focus-visible{outline-color:#ffd23f}
+#lbx .marca{all:unset;box-sizing:border-box;position:absolute;border:2px solid #ffd23f;border-radius:3px;background:#ffd23f1f;cursor:pointer}
+#lbx .marca:hover,#lbx .marca:focus-visible,#lbx .marca.on{background:#ffd23f66}
+#lbx .marca span{position:absolute;left:-2px;bottom:100%;white-space:nowrap;font:700 12px/1.3 var(--sans);color:#000;background:#ffd23f;padding:0 4px;border-radius:3px 3px 3px 0}
+#lbx .hoja.chica .marca:not(.on) span{display:none}
+/* nombres de los chips junto a su numero */
+.chips{display:block;margin-top:4px;color:var(--muted);font-size:14px;font-weight:400}
+.enplaca{display:inline-block;margin-top:8px;min-height:38px;padding:5px 12px;border:1px solid var(--pcb);border-radius:8px;background:none;color:var(--pcb);font:600 14px var(--sans)}
+.enplaca:hover{background:var(--paper2)}
+/* guias */
+#guias{padding:20px clamp(16px,2.5vw,28px)}
+#guias details:last-child{border-bottom:0}
+#guias details>div>:first-child{margin-top:0}
+#guias li{margin:6px 0}
+.gal .conpiezas::before{content:"Piezas marcadas";position:absolute;z-index:1;top:8px;left:8px;background:#ffd23f;color:#16181b;font:700 12px var(--sans);padding:2px 8px;border-radius:999px}
 /* tablas en el teléfono */
 #refsec td[style],#refsec td span[style]{color:var(--muted)!important}
 @media(max-width:760px){
@@ -319,6 +403,7 @@ td.des{font:500 14px var(--mono)}
 </div></div>
 
 <section class="card" id="secman"></section>
+<section class="card" id="guias"><h3 class="sect">Guías</h3><div id="guiascont"></div></section>
 <section class="card" id="refsec"><h3 class="sect">Herramientas</h3><div id="tabbody"></div><h3 class="sect" style="margin-top:22px">Testers</h3><p class="secsrc">No encontré probadores de chips retro en tiendas chilenas; todos son importados. Precios revisados el 20-12-2026; "estimado" = convertido a CLP, sin envío.</p><table><tr><th>Tester</th><th>Tienda</th><th>Precio</th><th></th><th>Nota</th></tr><tr><th colspan="5" style="text-align:left;padding-top:12px">Diagnóstico por equipo</th></tr><tr><td><b>Super SALT 4 en 1 (cartucho de diagnóstico 400/800/XL/XE)</b><br><span style="color:#666">Video, color, teclado, RAM, sonido, puertos</span></td><td>MyRetroStore UK (eBay)</td><td>≈ $23.000 (estimado, £19,30)</td><td><a href="https://www.ebay.de/itm/255786641363" target="_blank" rel="noopener">ver</a></td><td>Reino Unido</td></tr><tr><td><b>Sys-Check II</b><br><span style="color:#666">RAM y ROM de XL con puerto PBI</span></td><td>tfhh, vía AtariAge</td><td>≈ $47.000 (estimado)</td><td><a href="https://atariprojects.org/?p=2796" target="_blank" rel="noopener">ver</a></td><td>No sirve en 65XE ni 130XE</td></tr><tr><td><b>Cartucho de diagnóstico XE 3.4 (archivo .car)</b><br><span style="color:#666">Prueba de producción: audio, video, puertos, teclado, ROM y RAM, incluidos los bancos del 130XE</span></td><td>Foro AtariAge</td><td>Gratis (necesita un multicartucho)</td><td><a href="https://forums.atariage.com/topic/338173-65130xe-production-test-hardware" target="_blank" rel="noopener">ver</a></td><td>Cargarlo en un cartucho flash</td></tr><tr><td><b>Testcart Atari 2600</b><br><span style="color:#666">Video, sonido, switches, joysticks y paddles</span></td><td>AtariAge Store</td><td>≈ $28.500 (estimado, US$30)</td><td><a href="https://store.atariage.com/products/testcart-atari-2600" target="_blank" rel="noopener">ver</a></td><td>EE.UU.</td></tr><tr><td><b>Programas de prueba (disco 1050, cinta 410, burn-in XL)</b><br><span style="color:#666">Velocidad de disquetera, cinta, RAM</span></td><td>Atarimania</td><td>Gratis</td><td><a href="https://www.atarimania.com/list_utilities_atari-400-800-xl-xe-hardware-testing_genre_196_8_U.html" target="_blank" rel="noopener">ver</a></td><td>Lista de software de prueba</td></tr><tr><th colspan="5" style="text-align:left;padding-top:12px">Caseteras (410, 1010, XC12)</th></tr><tr><td><b>Cinta de diagnóstico 410 (Atari)</b><br><span style="color:#666">Programa original de prueba de casetera; sirve para 410, 1010 y XC12</span></td><td>Atarimania</td><td>Gratis (archivo)</td><td><a href="https://www.atarimania.com/list_utilities_atari-400-800-xl-xe-hardware-testing_genre_196_8_U.html" target="_blank" rel="noopener">ver</a></td><td>Pasarla a cinta o cargarla con adaptador</td></tr><tr><td><b>Manual de servicio 1010: alineación y velocidad</b><br><span style="color:#666">Procedimiento con osciloscopio y formas de onda de alineación del cabezal y velocidad del motor</span></td><td>AtariWiki (PDF)</td><td>Gratis</td><td><a href="https://AtariWiki.org/wiki/attach/ATARI%20Diagnostic%20Test%20Tape/Atari%201010%20Cassette%20Recorder%20Field%20Service%20Manual-FD%20100223%20Rev.%2002-OCR.pdf" target="_blank" rel="noopener">ver</a></td><td>Vale como guía para 410 y XC12</td></tr><tr><td><b>Cinta de velocidad 3.000 Hz</b><br><span style="color:#666">Velocidad del motor: medir el tono con una app de afinador o analizador de espectro</span></td><td>chankaiche2011 (eBay)</td><td>≈ $10.500 (estimado, €10)</td><td><a href="https://www.ebay.de/itm/125577867310" target="_blank" rel="noopener">ver</a></td><td>España</td></tr><tr><td><b>Cinta de velocidad 3.150 Hz (y 440 Hz)</b><br><span style="color:#666">Velocidad; el tono de 440 Hz se mide con un afinador de guitarra</span></td><td>Analogue Media (duplication.com)</td><td>≈ $9.000 (estimado, US$9,48)</td><td><a href="https://www.duplication.com/audio-cassette-speed-calibration-test-tape-ns.html" target="_blank" rel="noopener">ver</a></td><td>Canadá</td></tr><tr><td><b>Cinta 3 en 1: velocidad y azimut</b><br><span style="color:#666">Velocidad y ajuste del tornillo de azimut del cabezal</span></td><td>racoonlabs (eBay)</td><td>≈ $37.000 (estimado, US$39,20)</td><td><a href="https://www.ebay.de/itm/256908586569" target="_blank" rel="noopener">ver</a></td><td>Europa</td></tr><tr><td><b>Cinta 4 en 1: canales, nivel, velocidad y azimut</b><br><span style="color:#666">Lo más completo para dejar la casetera calibrada</span></td><td>racoonlabs (eBay)</td><td>≈ $50.000 (estimado, US$52,90)</td><td><a href="https://www.ebay.com/itm/256520512248" target="_blank" rel="noopener">ver</a></td><td>Europa</td></tr><tr><td><b>Adaptador de cassette a auxiliar (de auto)</b><br><span style="color:#666">Mete audio desde el celular o PC (archivo WAV del juego) sin usar la cinta: separa falla mecánica de falla electrónica</span></td><td>MercadoLibre Chile</td><td>Sin precio confirmado</td><td><a href="https://listado.mercadolibre.cl/casetera" target="_blank" rel="noopener">ver</a></td><td>Chile</td></tr><tr><td><b>Cinta DIN1966 (BASF): velocidad, azimut y lloro</b><br><span style="color:#666">Tonos de 3 kHz, 400 Hz y 10 kHz</span></td><td>chankaiche2011 (eBay)</td><td>Sin precio confirmado</td><td><a href="https://www.ebay.de/itm/124936174156" target="_blank" rel="noopener">ver</a></td><td>España</td></tr><tr><td><b>Cintas profesionales S31A (3.150 Hz) y A100B (10 kHz)</b><br><span style="color:#666">Velocidad y azimut, grado laboratorio</span></td><td>A.N.T. Audio</td><td>Sin precio confirmado</td><td><a href="https://ant-audio.co.uk/products/alignment-tapes" target="_blank" rel="noopener">ver</a></td><td>Reino Unido</td></tr><tr><td colspan="5" style="color:#444">Para empezar: cinta de 3.150 Hz + adaptador de cassette. Con eso separas falla mecánica de electrónica y ajustas la velocidad.</td></tr><tr><th colspan="5" style="text-align:left;padding-top:12px">Probadores de chips y RAM</th></tr><tr><td><b>Probador de DRAM 4164 / 41256</b><br><span style="color:#666">RAM del 800XL y XE, uno por uno</span></td><td>MyRetroStore UK (eBay)</td><td>≈ $23.000 (estimado, £19,30)</td><td><a href="https://www.ebay.de/itm/254648489833" target="_blank" rel="noopener">ver</a></td><td>Pasa / no pasa</td></tr><tr><td><b>Probador de DRAM de 1 bit (4116 a 1 Mbit)</b><br><span style="color:#666">4116, 4164, 41256 y otras</span></td><td>analog-kid (eBay)</td><td>≈ $32.000 (estimado, £25)</td><td><a href="https://www.ebay.com/itm/115545495551" target="_blank" rel="noopener">ver</a></td><td>Reino Unido</td></tr><tr><td><b>Vintage RAM Tester (tops4u / ReUseCircuit)</b><br><span style="color:#666">4164, 4464, 41256 y más; 4116 con adaptador</span></td><td>Tindie</td><td>Sin precio confirmado</td><td><a href="https://www.tindie.com/products/tops4u/ram-tester" target="_blank" rel="noopener">ver</a></td><td>Suiza; código abierto</td></tr><tr><td><b>BackBit Chip Tester Pro V2</b><br><span style="color:#666">Lógica 74xx/4000 y chips Atari; según AtariAge prueba todo el 7800 salvo MARIA</span></td><td>BackBit</td><td>Sin precio confirmado</td><td><a href="https://store.backbit.io/product-category/tester/" target="_blank" rel="noopener">ver</a></td><td>EE.UU.</td></tr><tr><td><b>Vetus Pars Retro Chip Tester</b><br><span style="color:#666">Lógica, RAM y algunas CPU</span></td><td>Retrotroniks (Lectronz)</td><td>≈ $94.000 (estimado, US$99)</td><td><a href="https://www.lectronz.com/products/vetus-pars-retro-chip-tester" target="_blank" rel="noopener">ver</a></td><td>EE.UU.</td></tr><tr><td><b>Retro Chip Tester Pro (RCT)</b><br><span style="color:#666">SRAM, DRAM, 74xx, PAL/GAL, ROM/EPROM</span></td><td>retrolemon_uk (eBay)</td><td>≈ $127.000 (estimado, US$133,81 la placa)</td><td><a href="https://www.ebay.com/usr/retrolemon_uk" target="_blank" rel="noopener">ver</a></td><td>El vendedor de Tindie solo envía a la UE</td></tr></table><h3 class="sect" style="margin-top:22px">Dónde comprar</h3><p class="secsrc">Precios en CLP revisados el 20-12-2026. "Estimado" = convertido desde USD, GBP o EUR.</p><table><tr><th>Producto</th><th>Tienda</th><th>Precio</th><th></th><th>Nota</th></tr><tr><td>Kit de destornilladores iFixit Mako, 64 puntas (Phillips 000–2, JIS)</td><td>Paris.cl (MCI Electronics)</td><td>$74.990</td><td><a href="https://www.paris.cl/kit-de-destornilladores-de-precision-con-64-piezas-ifixit-MKS5B3A893.html" target="_blank" rel="noopener">ver</a></td><td>Chile; stock no confirmado</td></tr><tr><td>Extractor de tornillos Truper EXT-5, 5 piezas</td><td>Paris.cl</td><td>$6.990</td><td><a href="https://www.paris.cl/juego-extractor-de-tornillos-18-a-34-5-pzs-truper-ext-5-MKV0K2THQX.html" target="_blank" rel="noopener">ver</a></td><td>Chile; el más chico (1/8&quot;) puede quedar grande en M2</td></tr><tr><td>Correas surtidas para caseteras (genéricas)</td><td>MercadoLibre Chile</td><td>$7.130</td><td><a href="https://listado.mercadolibre.cl/casetera" target="_blank" rel="noopener">ver</a></td><td>Chile; medir la correa original antes (no son específicas Atari)</td></tr><tr><td>Correas 1010, 410 y XC12 (kits)</td><td>Dataserve Retro</td><td>≈ $6.700 (estimado)</td><td><a href="https://dataserve-retro.co.uk/contents/en-uk/d204.html" target="_blank" rel="noopener">ver</a></td><td>Reino Unido; envío a Chile no confirmado</td></tr><tr><td>Kit de 4 correas para la 410</td><td>Console5</td><td>Sin precio visible</td><td><a href="https://console5.com/store/atari-410-program-recorder-cassette-player-4-piece-belt-kit.html" target="_blank" rel="noopener">ver</a></td><td>EE.UU.; envío a Chile no confirmado</td></tr><tr><td>Medidas correa 1010 Hong Kong</td><td>Foro AtariAge</td><td>—</td><td>—</td><td>Arrastre 9,5&quot; (MCM 42-260); contador 7,432&quot; (MCM 42-235)</td></tr><tr><td>Cautín 60 W regulable con bomba desoldadora</td><td>Easy.cl</td><td>Sin precio visible</td><td>—</td><td>Chile; marca genérica</td></tr></table></section>
 </main>
 <div class="tip" id="tip"></div>
@@ -329,7 +414,7 @@ const C = {
  psu:{n:"Fuente de poder externa",tag:"Alimentación",
   role:"Entrega +5 V DC regulados al computador por un conector DIN.",
   faults:["El regulador interno falla y entrega sobrevoltaje: daña RAM y chips (falla más conocida de las fuentes selladas de la época).","Voltaje bajo o con rizado: arranques erráticos, cuelgues, memoria inestable.","Cable cortado o intermitente junto al conector."],
-  test:["Medir ANTES de conectar el equipo: sin carga y luego con carga.","Referencia práctica de foros: ~5,0–5,25 V DC. Si supera ~5,3 V, no la uses.","Si tienes osciloscopio o multímetro en AC, revisa rizado sobre la línea de 5 V."],
+  test:["Medir ANTES de conectar el equipo: sin carga y luego con carga.","Referencia práctica de foros: ~5,0–5,25 V DC. Si supera 5,25 V, no la uses.","Si tienes osciloscopio o multímetro en AC, revisa rizado sobre la línea de 5 V."],
   fix:["Reemplazar por una fuente moderna de 5 V regulada, de 2 A o más, con el conector correcto y la polaridad verificada.","Guardar la original solo como pieza de colección."],warn:"Rango de voltaje: criterio de foros, no especificación oficial."},
  power_jack:{n:"Conector de alimentación e interruptor",tag:"Alimentación",
   role:"Recibe los 5 V y los conmuta hacia la placa.",
@@ -384,7 +469,7 @@ const C = {
  ram:{n:"Memoria DRAM",tag:"RAM",
   role:"Memoria principal.",
   faults:["Bloques rojos en la prueba de memoria del self-test.","Pantalla con basura, cuelgues.","Es lo primero que muere cuando la fuente entrega sobrevoltaje.","Los chips marca Micron (prefijo MT) tienen mala reputación en foros."],
-  test:["Self-test completo de memoria (ver Procedimientos).","Prueba “piggyback”: montar un chip bueno sobre el sospechoso, pin con pin, y repetir la prueba.","Un chip dañado a veces se calienta más que el resto."],
+  test:["Self-test completo de memoria (ver Guías).","Prueba “piggyback”: montar un chip bueno sobre el sospechoso, pin con pin, y repetir la prueba.","Un chip dañado a veces se calienta más que el resto."],
   fix:["Desoldar, instalar zócalo y reemplazar con chips del mismo tipo y velocidad similar (en foros: 100–200 ns)."]},
  rom:{n:"ROM del sistema operativo y BASIC",tag:"ROM",
   role:"Contienen el sistema operativo y Atari BASIC.",
@@ -1517,7 +1602,7 @@ const MAN = {
    ["Falla prueba de RAM","U1–U9, U7, U14, U22","Reemplazar"]]},
   adj:[["Color","VR1, accesible por un agujero en la tapa inferior","Con el cartucho de prueba: girar hasta que desaparezca la barra pequeña dentro de la barra de sintonía."],
        ["Modulador RF","Según pág. 4-4","Si hay nieve o faltan barras grises."]],
-  notes:["La numeración de chips de esta tabla no coincide con todas las revisiones de placa XE (por ejemplo, la placa de 16 × 4164 frente a la de 4 × 4464). Antes de cambiar un chip, confirma el designador con la serigrafía de tu placa.","Los códigos del cartucho de prueba 65/130XE están en la pestaña Códigos de error."]},
+  notes:["La numeración de chips de esta tabla no coincide con todas las revisiones de placa XE (por ejemplo, la placa de 16 × 4164 frente a la de 4 × 4464). Antes de cambiar un chip, confirma el designador con la serigrafía de tu placa.","Los códigos del cartucho de prueba 65/130XE están más abajo, en Guías."]},
 
  "c410":{kind:"orig",doc:"410 Program Cassette Recorder Field Service Manual",meta:"1982 · Atari, Inc. · incluye boletines técnicos",
   links:[["PDF original escaneado (archive.org)","https://archive.org/details/atari410programcassetterecorderfieldservicemanual1982atari"],["Esquemas de la 410 (Skematik's, archive.org)","https://archive.org/details/atari-410-schematic-a-skematiks"],["Copia en elektrotanya (34 págs.)","https://elektrotanya.com/atari_410_cassette_recorder_sm.pdf/download.html","web"]],
@@ -1850,8 +1935,8 @@ function secHTML(){
   h+=`</div>`;
   // Síntomas
   h+=`<div class="sec"><h3 class="sect">Síntomas</h3>`;
-  if(m.chk) h+=src(`Lista del manual · ${m.chk.ref}`)+`<table><tr><th>Síntoma</th><th>Causas posibles</th><th>Acción</th></tr>${m.chk.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table>`;
-  else if(d){h+=src("Guía del banco (el manual no trae lista de síntomas)")+`<table><tr><th>Síntoma</th><th>Revisar en orden</th></tr>${symptoms(d).map(r=>`<tr><td>${r[0]}</td><td>${r[1].map(x=>C[x[0]]?C[x[0]].n:x[0]).join(" → ")}</td></tr>`).join("")}</table>`;}
+  if(m.chk) h+=src(`Lista del manual · ${m.chk.ref}`)+`<table><tr><th>Síntoma</th><th>Causas posibles</th><th>Acción</th></tr>${m.chk.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}${chipsHTML(k,r[1])}</td><td>${r[2]}</td></tr>`).join("")}</table>`;
+  else if(d){h+=src("Guía del banco (el manual no trae lista de síntomas)")+`<table><tr><th>Síntoma</th><th>Revisar en orden</th></tr>${symptoms(d).map(r=>`<tr><td>${r[0]}</td><td><ol class="pasosf">${r[1].map(x=>`<li><b>${C[x[0]]?C[x[0]].n:x[0]}.</b> ${x[1]||""}</li>`).join("")}</ol></td></tr>`).join("")}</table>`;}
   else if(xcur&&XD[xcur].grp==="Disqueteras") h+=src("Fallas comunes de disqueteras (manuales 810 y 1050, y foros)")+DRVTABLE;
   else h+=none("Sin lista de síntomas en el banco; ver el manual enlazado.");
   if(m.foro) h+=`<p class="secsrc" style="margin-top:14px">${m.foro.every(r=>r[2].includes("retrogames"))?"Foro RetroGames":"Foros y guías de usuarios"}</p><table><tr><th>Falla</th><th>Qué hacer</th><th></th></tr>${m.foro.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><a href="${r[2]}" target="_blank" rel="noopener">${/retrogames|atariage|vcfed/.test(r[2])?"hilo":r[2].includes("facebook")?"grupo":"guía"}</a></td></tr>`).join("")}</table>`;
@@ -1887,6 +1972,7 @@ function renderDevice(){
   $("devhead").innerHTML=headHTML(); $("secman").innerHTML=secHTML(); $("secman").querySelectorAll("table").forEach(fichaTabla);
   const k=devKey(); const hasG=GAL[k]&&GAL[k].length; $("secvista").hidden=!hasG; $("galvista").innerHTML=hasG?galHTML(k,"wide"):"";
   const slot=$("benchslot"); if(slot&&!xcur){slot.appendChild(box);const dt=slot.closest("details");dt.ontoggle=()=>{if(dt.open)renderBench();};}
+  terminaFicha();
 }
 function manHTML(){
   if(xcur) return `<p class="mnote">El enlace al manual de servicio de ${XD[xcur].name} está en su ficha, arriba.</p>`;
@@ -2046,19 +2132,97 @@ GAL.a5200=[{a:"8d8dcd13f802b609561bf917999aea0a",t:"Exterior (4 puertos)",c:"Eva
 GAL.a7800=[{a:"34a3643a980aa0656987bfa4af1cac89",t:"Exterior",c:"Evan-Amos",l:"Dominio público",u:"https://commons.wikimedia.org/wiki/File:Atari-7800-Console-FL.jpg"}];
 GAL.a800=[{a:"b25306d226a89180704e1cff0fe0d5f4",t:"Exterior",c:"Evan-Amos",l:"Dominio público",u:"https://commons.wikimedia.org/wiki/File:Atari-800-Computer-FL.jpg"},{a:"839ab8a51d81481c9592b1bc286827bf",t:"Costado: monitor, SIO, canal 2/3, encendido y 9 V AC",c:"Evan-Amos",l:"Dominio público",u:"https://commons.wikimedia.org/wiki/File:Atari-800-Computer-Port-Side.jpg"}];
 GAL["800xl"]=[]; GAL.c1010=[]; GAL.a2600=[]; GAL.d1050=GAL.d1050.slice(0,1);
-function desHTML(k){const L=DES[k]; if(!L) return `<p class="secsrc">Sin fotos de desarme con licencia libre para este equipo.</p>`; return `<div class="gal des">${L.map((g,i)=>`<button data-lb="des_${k}:${i}" aria-label="Ampliar: ${g.t}"><img loading="lazy" src="/_blob/${g.a}" alt="${g.t}"><span><b>${i+1}</b> ${g.t}</span></button>`).join("")}</div>`;}
+function desHTML(k){const L=DES[k]; if(!L) return `<p class="secsrc">Sin fotos de desarme con licencia libre para este equipo.</p>`; return `<div class="gal des">${L.map((g,i)=>`<button data-lb="des_${k}:${i}" aria-label="Ampliar: ${g.t}"${marcasDe(g.a).length>5?' class="conpiezas"':""}><img loading="lazy" src="/_blob/${g.a}" alt="${g.t}"><span><b>${i+1}</b> ${g.t}</span></button>`).join("")}</div>`;}
 function galHTML(k,cls){return `<div class="gal ${cls||""}">${GAL[k].map((g,i)=>`<button data-lb="${k}:${i}" aria-label="Ampliar foto: ${g.t}"><img loading="lazy" src="/_blob/${g.a}" alt="${g.t}"><span>${g.t}</span></button>`).join("")}</div>`;}
-function openLbx(k,i){const g=GAL[k][i];let b=document.getElementById("lbx");if(!b){b=document.createElement("div");b.id="lbx";b.innerHTML='<button class="x" aria-label="Cerrar">×</button><img alt=""><div class="cap"></div>';document.body.appendChild(b);b.addEventListener("click",e=>{if(e.target===b||e.target.classList.contains("x"))b.classList.remove("on");});}
- b.querySelector("img").src="/_blob/"+g.a;b.querySelector("img").alt=g.t;b.querySelector(".cap").innerHTML=`${g.t}<small>Foto: ${g.c} · ${g.l}${g.u?` · <a href="${g.u}" target="_blank" rel="noopener">${g.u.includes("ifixit")?"iFixit":g.u.includes("oldcrap")?"oldcrap.org":g.u.includes("retrohax")?"retrohax.net":g.u.includes("oldcomputer.info")?"oldcomputer.info":g.u.includes("facebook")?"Facebook":"Wikimedia Commons"}</a>`:""}</small>`;b.classList.add("on");b.querySelector(".x").focus();}
+/* Foto grande. Tocarla la acerca en ese punto; si es una de las que tienen
+   piezas marcadas, se pueden mostrar y tocar cada una para saber qué es. */
+const LB={g:null,k:null,i:0,zoom:1,ver:false,solo:null};
+const marcasDe=a=>{const p=Object.values(photos).find(p=>p.assetId===a); return p&&p.spots?p.spots.filter(s=>C[s.id]):[];};
+const FUENTES=[["ifixit","iFixit"],["oldcrap","oldcrap.org"],["retrohax","retrohax.net"],["oldcomputer.info","oldcomputer.info"],["facebook","Facebook"]];
+function lbx(){
+  let b=$("lbx"); if(b) return b;
+  b=document.createElement("div"); b.id="lbx"; b.setAttribute("role","dialog"); b.setAttribute("aria-modal","true"); b.setAttribute("aria-label","Foto ampliada");
+  b.innerHTML='<button type="button" class="x" aria-label="Cerrar">×</button><div class="marco"><div class="hoja"><img alt=""></div></div><div class="pie"><div class="cap" aria-live="polite"></div><div class="mandos"><button type="button" class="nav ant" aria-label="Foto anterior">←</button><button type="button" class="acerca">Acercar</button><button type="button" class="piezas">Ver piezas</button><button type="button" class="nav sig" aria-label="Foto siguiente">→</button></div></div>';
+  document.body.appendChild(b);
+  const marco=b.querySelector(".marco");
+  b.querySelector(".x").onclick=cierraLbx;
+  b.querySelector(".ant").onclick=()=>pasaFoto(-1); b.querySelector(".sig").onclick=()=>pasaFoto(1);
+  b.querySelector(".acerca").onclick=()=>acerca();
+  b.querySelector(".piezas").onclick=()=>{LB.ver=!!LB.solo||!LB.ver;LB.solo=null;pintaMarcas();pieFoto();};
+  b.querySelector("img").onload=()=>{b.querySelector(".hoja").style.visibility="";mideFoto();};
+  marco.onclick=e=>{
+    const m=e.target.closest(".marca");
+    if(m){pieFoto(marcasDe(LB.g.a)[+m.dataset.n]);b.querySelectorAll(".marca").forEach(x=>x.classList.toggle("on",x===m));}
+    else if(e.target.tagName==="IMG") acerca(e); else cierraLbx();
+  };
+  /* con mouse, acercada, la foto sigue al puntero */
+  marco.onpointermove=e=>{if(LB.zoom>1&&e.pointerType==="mouse"){const r=marco.getBoundingClientRect();marco.scrollLeft=(e.clientX-r.left)/r.width*(marco.scrollWidth-r.width);marco.scrollTop=(e.clientY-r.top)/r.height*(marco.scrollHeight-r.height);}};
+  let x0=null;
+  marco.addEventListener("touchstart",e=>{x0=e.touches.length===1&&LB.zoom===1?e.touches[0].clientX:null;},{passive:true});
+  marco.addEventListener("touchend",e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>50)pasaFoto(d<0?1:-1);});
+  addEventListener("resize",mideFoto);
+  return b;
+}
+const lbxAbierto=()=>{const b=$("lbx");return !!b&&b.classList.contains("on");};
+let lbxVuelta=null;
+function cierraLbx(){const b=$("lbx"); if(!lbxAbierto()) return; b.classList.remove("on"); document.body.style.overflow=""; if(lbxVuelta&&lbxVuelta.isConnected) lbxVuelta.focus({preventScroll:true});}
+function mideFoto(){
+  if(!lbxAbierto()) return;
+  const b=$("lbx"), im=b.querySelector("img"), m=b.querySelector(".marco"), h=b.querySelector(".hoja"); if(!im.naturalWidth) return;
+  const f=Math.min((m.clientWidth-24)/im.naturalWidth,(m.clientHeight-24)/im.naturalHeight), w=im.naturalWidth*f*LB.zoom;
+  h.style.width=Math.round(w)+"px"; h.classList.toggle("chica",w<900); m.classList.toggle("cerca",LB.zoom>1);
+}
+function acerca(e){
+  const b=$("lbx"), m=b.querySelector(".marco"), h=b.querySelector(".hoja"), r=h.getBoundingClientRect();
+  const px=e?(e.clientX-r.left)/r.width:.5, py=e?(e.clientY-r.top)/r.height:.5;
+  LB.zoom=LB.zoom>1?1:2.8; mideFoto();
+  if(LB.zoom>1){m.scrollLeft=px*h.offsetWidth-m.clientWidth/2;m.scrollTop=py*h.offsetHeight-m.clientHeight/2;}
+  b.querySelector(".acerca").textContent=LB.zoom>1?"Alejar":"Acercar";
+}
+function pintaMarcas(){
+  const b=$("lbx"), h=b.querySelector(".hoja"), ms=marcasDe(LB.g.a), bt=b.querySelector(".piezas");
+  h.querySelectorAll(".marca").forEach(x=>x.remove());
+  bt.hidden=!ms.length; bt.setAttribute("aria-pressed",LB.ver); bt.textContent=LB.solo?"Ver todas":LB.ver?"Ocultar piezas":"Ver piezas";
+  if(LB.ver) ms.forEach((s,n)=>{ if(LB.solo&&!LB.solo.includes(n)) return;
+    const l=esc(s.label||SHORT[s.id]||C[s.id].n);
+    h.insertAdjacentHTML("beforeend",`<button type="button" class="marca${LB.solo?" on":""}" data-n="${n}" aria-label="${l}" style="left:${s.x}%;top:${s.y}%;width:${s.w}%;height:${s.h}%"><span>${l}</span></button>`);});
+}
+function pieFoto(s){
+  const g=LB.g, n=GAL[LB.k].length, cuenta=n>1?`<i>${LB.i+1} / ${n}</i>`:"", f=g.u&&(FUENTES.find(x=>g.u.includes(x[0]))||[0,"Wikimedia Commons"])[1];
+  $("lbx").querySelector(".cap").innerHTML=s?`${cuenta}<b>${esc(s.label||C[s.id].n)}</b>: ${C[s.id].n}. ${C[s.id].role}<small>${C[s.id].faults[0]}</small>`
+    :`${cuenta}${g.t}<small>Foto: ${g.c} · ${g.l}${f?` · <a href="${g.u}" target="_blank" rel="noopener">${f}</a>`:""}</small>`;
+  requestAnimationFrame(mideFoto);
+}
+function openLbx(k,i,solo){
+  const g=GAL[k][i], b=lbx(), n=GAL[k].length, im=b.querySelector("img");
+  if(!lbxAbierto()) lbxVuelta=document.activeElement;
+  Object.assign(LB,{g,k,i,zoom:1,solo:solo||null,ver:!!solo});
+  b.classList.add("on"); document.body.style.overflow="hidden";
+  const url="/_blob/"+g.a; if(im.getAttribute("src")!==url){b.querySelector(".hoja").style.visibility="hidden";im.src=url;} im.alt=g.t;
+  b.querySelector(".acerca").textContent="Acercar";
+  b.querySelector(".ant").disabled=i===0; b.querySelector(".sig").disabled=i===n-1; b.querySelectorAll(".nav").forEach(x=>x.hidden=n<2);
+  pintaMarcas(); pieFoto(); mideFoto();
+  if(!b.contains(document.activeElement)) b.querySelector(".x").focus();
+}
+function pasaFoto(d){const i=LB.i+d; if(lbxAbierto()&&GAL[LB.k][i]) openLbx(LB.k,i);}
+/* de una causa ("U17, U22") a la foto de la placa con esas piezas señaladas */
+function abrePlaca(k,refs){
+  const p=PLACA[k], ph=photos[p.foto], i=ph?GAL["des_"+k].findIndex(g=>g.a===ph.assetId):-1; if(i<0) return;
+  const ms=marcasDe(ph.assetId), ram=ms.map((s,n)=>s.id==="ram"?n:-1).filter(n=>n>=0), solo=new Set();
+  refs.forEach(r=>{const id=p.piezas[r]; if(!id) return;
+    const con=ms.map((s,n)=>s.id===id&&new RegExp("\\b"+r+"\\b").test(s.label||"")?n:-1).filter(n=>n>=0);
+    (con.length?con:id==="ram"?ram:ms.map((s,n)=>s.id===id?n:-1).filter(n=>n>=0)).forEach(n=>solo.add(n));});
+  openLbx("des_"+k,i,[...solo]);
+}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-lb]");if(t){const [k,i]=t.dataset.lb.split(":");openLbx(k,+i);}});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){const b=document.getElementById("lbx");if(b)b.classList.remove("on");}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape") cierraLbx(); else if(e.key==="ArrowRight") pasaFoto(1); else if(e.key==="ArrowLeft") pasaFoto(-1);});
 
 const P = {
 proc:`
 <details open><summary>Medir y reemplazar la fuente de poder</summary><div><ol>
 <li>Desconecta la fuente del computador. Conéctala a la red.</li>
-<li>Multímetro en DC: mide entre +5 V y tierra en el conector (consulta el pinout en el manual de servicio de tu modelo).</li>
-<li>Si mide sobre ~5,3 V o cae mucho con carga, no la vuelvas a usar con el equipo.</li>
+<li>Multímetro en DC: mide entre +5 V y tierra en el conector (la asignación de pines está en el manual enlazado arriba).</li>
+<li>Si mide sobre 5,25 V o cae mucho con carga, no la vuelvas a usar con el equipo.</li>
 <li>Reemplazo: fuente regulada de 5 V y 2 A o más; verifica polaridad con el multímetro antes del primer encendido.</li></ol></div></details>
 <details><summary>Self-test completo (XL/XE)</summary><div><ol>
 <li>Apaga, retira cartuchos y desconecta periféricos SIO.</li>
@@ -2157,10 +2321,10 @@ fallas:`<div class="fx">
 
 <h4>2. Computadores XL/XE</h4>
 <table><tr><th>Síntoma típico hoy</th><th>Causa más frecuente y acción</th></tr>
-<tr><td>Pantalla negra o de un color fijo<span class="src-m">Manual</span></td><td>Primero fuente y cristal Y1; luego chips grandes. Los colores fijos tienen causas específicas en la lista de síntomas de cada manual (pestaña Manual de servicio).</td></tr>
+<tr><td>Pantalla negra o de un color fijo<span class="src-m">Manual</span></td><td>Primero fuente y cristal Y1; luego chips grandes. Los colores fijos tienen causas específicas en la lista de síntomas de esta ficha.</td></tr>
 <tr><td>Funciona a ratos o al mover el equipo<span class="src-f">Foros</span></td><td>Zócalos oxidados: sacar y volver a poner los chips grandes (CPU, ANTIC, GTIA, POKEY, PIA). Revisar también el interruptor de encendido.</td></tr>
 <tr><td>Cartuchos que no arrancan<span class="src-f">Foros</span></td><td>Contactos sucios en el cartucho y en el slot. Limpiar con alcohol isopropílico; nunca con el equipo encendido.</td></tr>
-<tr><td>Teclas que no responden<span class="src-m">Manual</span> <span class="src-f">Foros</span></td><td>Si fallan grupos de teclas: membrana o su conector (en los XE las pistas de la membrana se cortan con los años). Si falla todo el teclado: POKEY o decodificadores (ver Manual de servicio).</td></tr>
+<tr><td>Teclas que no responden<span class="src-m">Manual</span> <span class="src-f">Foros</span></td><td>Si fallan grupos de teclas: membrana o su conector (en los XE las pistas de la membrana se cortan con los años). Si falla todo el teclado: POKEY o decodificadores (ver Síntomas).</td></tr>
 <tr><td>Imagen mala o sin color en TV moderna</td><td>Muchas TV actuales no aceptan bien RF ni la norma del equipo. Usa la salida de monitor (video compuesto) cuando el modelo la tiene; la mayoría de los 600XL solo tienen RF. El color se ajusta con el trimpot indicado en el manual (R43 en el 600XL, VR1 en los XE).</td></tr>
 <tr><td>Self-test</td><td>Mantener OPTION presionado al encender, sin cartucho. Las pruebas de memoria, audio y teclado orientan el diagnóstico del banco.</td></tr>
 </table>
@@ -2168,7 +2332,7 @@ fallas:`<div class="fx">
 <h4>3. Caseteras 410, 1010 y XC12</h4>
 <table><tr><th>Síntoma típico hoy</th><th>Causa más frecuente y acción</th></tr>
 <tr><td>No gira o la cinta no avanza<span class="src-f">Foros</span></td><td>Correa derretida (queda pegajosa) o estirada. Limpia los restos de la goma vieja de las poleas con alcohol isopropílico antes de poner la correa nueva.</td></tr>
-<tr><td>Velocidad irregular o error 143<span class="src-m">Manual</span></td><td>Rodillo de presión endurecido, correa estirada, cabezal sucio o azimut corrido. Valores de ajuste: 1010 en la ficha y en Manual de servicio; 410, mínimo 300 mV en A101 pin 11.</td></tr>
+<tr><td>Velocidad irregular o error 143<span class="src-m">Manual</span></td><td>Rodillo de presión endurecido, correa estirada, cabezal sucio o azimut corrido. Valores de ajuste: 1010, en Ajustes; 410, mínimo 300 mV en A101 pin 11.</td></tr>
 <tr><td>Correa del contador (410)<span class="src-m">Manual</span></td><td>El manual la señala como la falla más frecuente.</td></tr>
 <tr><td>Motor nunca arranca</td><td>El motor lo habilita el computador. Prueba con <code>POKE 54018,52</code> y PLAY. Si con eso no gira: correa, alimentación o cable SIO.</td></tr>
 <tr><td>XC12 muerta<span class="src-f">Foros</span></td><td>Se alimenta por el cable SIO fijo: revisa el cable junto al conector y a la entrada de la carcasa.</td></tr>
@@ -2227,6 +2391,166 @@ function renderTab(t){
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
 }
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>renderTab(b.dataset.t));
+
+/* ---------- Fotos con piezas marcadas ----------
+   Copia de las que guarda la base de datos de esta página, para que se vean
+   también donde no hay base. Si la hay, manda la base. */
+const FOTOS_BASE={"130xe_0":{"assetId":"9e1f970a49158f6cf6301b18a7640818","w":2873,"h":1676,"credit":"Evan-Amos, Wikimedia Commons","license":"CC BY-SA 3.0 (original en alta resolución, reescalada)","srcUrl":"https://commons.wikimedia.org/wiki/File:Atari-130XE.jpg","spots":[{"id":"kbd","x":15.32,"y":34.2,"w":64.2,"h":41.1,"label":"Teclado"},{"id":"console","x":51.28,"y":38.18,"w":34.81,"h":14.58,"label":"Help…Reset"},{"id":"led","x":9.13,"y":56.75,"w":3.09,"h":3.31,"label":"LED"}]},"600xl_0":{"assetId":"040733064da377df896d52ae9aa4af9c","w":1279,"h":691,"credit":"Marcin Wichary (retoque: Ubcule), Wikimedia Commons","license":"CC BY 2.0 (recortada y reescalada)","srcUrl":"https://commons.wikimedia.org/wiki/File:Atari-600xl.png","spots":[{"id":"kbd","x":13.68,"y":31.84,"w":69.98,"h":46.31,"label":"Teclado"},{"id":"console","x":84.83,"y":33.29,"w":4.46,"h":50.94,"label":"Consola"},{"id":"led","x":92.26,"y":75.54,"w":2.5,"h":4.34,"label":"LED"},{"id":"cart","x":45.74,"y":9.41,"w":17.98,"h":18.09,"label":"Cartucho"}]},"65xe_0":{"assetId":"79ad8da376e9ce0be749a2dac6789594","w":1214,"h":911,"credit":"Rept0n1x (retoque: Ubcule), Wikimedia Commons","license":"CC BY-SA 3.0 (recortada y reescalada)","srcUrl":"https://commons.wikimedia.org/wiki/File:Atari_65XE_computer_at_Play_Expo_2013_(retouched_cutout)_(white_bg).jpg","spots":[{"id":"kbd","x":14.42,"y":46.1,"w":75.78,"h":36.77,"label":"Teclado"},{"id":"console","x":53.95,"y":35.35,"w":37.07,"h":7.68,"label":"Help…Reset"},{"id":"led","x":7.58,"y":83.42,"w":4.61,"h":3.29,"label":"LED"}]},"800xl_0":{"assetId":"87f6db0df93e4cd9644ae4565655ef47","w":2400,"h":1590,"credit":"Multicherry, Wikimedia Commons","license":"CC BY-SA 4.0 (original en alta resolución, reescalada)","srcUrl":"https://commons.wikimedia.org/wiki/File:Atari_800XL_top_(72RHA_AT8489594_I-474)_-_retouched.jpg","spots":[{"id":"kbd","x":10.86,"y":43.47,"w":65.85,"h":33.13,"label":"Teclado"},{"id":"console","x":81.4,"y":38.97,"w":4.76,"h":47.17,"label":"Consola"},{"id":"led","x":86.46,"y":74.68,"w":2.45,"h":3.81,"label":"LED"},{"id":"cart","x":39.88,"y":26.62,"w":17.11,"h":8.42,"label":"Cartucho"}]},"800xl_1":{"assetId":"0fb21b7306dd41e89b2c1e726f8f7b5e","w":2400,"h":1601,"credit":"Multicherry, Wikimedia Commons","license":"CC BY-SA 4.0 (original en alta resolución, reescalada)","srcUrl":"https://commons.wikimedia.org/wiki/File:Atari_800XL_in_case_under_keybd_(72RHA_AT8489594_I-474).jpg","spots":[{"id":"kbd","x":25.67,"y":46.29,"w":64.73,"h":20.64,"label":"Teclado (reverso)"},{"id":"kbd","x":7.07,"y":40.15,"w":18.97,"h":25.65,"label":"Cable a J8"},{"id":"kbd","x":64.73,"y":31.23,"w":27.16,"h":13.38,"label":"Tierra"},{"id":"cart","x":37.2,"y":22.87,"w":25.3,"h":12.27,"label":"Puerta cartucho"}]},"800xl_2":{"assetId":"593559e8ff7212ec7b978e5595e66270","w":2400,"h":1601,"credit":"Multicherry, Wikimedia Commons","license":"CC BY-SA 4.0 (original en alta resolución, reescalada)","srcUrl":"https://commons.wikimedia.org/wiki/File:Atari_800XL_board_top_w_shield_(72RHA_AT8489594_I-474).jpg","spots":[{"id":"shield","x":7.07,"y":26.77,"w":75.15,"h":51.87,"label":"Blindaje"},{"id":"power_jack","x":10.04,"y":11.15,"w":11.9,"h":13.38,"label":"S1 / J7"},{"id":"rf","x":28.65,"y":15.61,"w":8.56,"h":10.59,"label":"RF MOD"},{"id":"monitor","x":44.05,"y":14.5,"w":5.65,"h":10.26,"label":"J2"},{"id":"bus","x":52.08,"y":16.73,"w":17.26,"h":8.36,"label":"J9 PBI"},{"id":"sio","x":75,"y":14.5,"w":11.16,"h":10.93,"label":"J1 SIO"},{"id":"cart","x":41.29,"y":25.09,"w":18.23,"h":11.15,"label":"Cartucho"},{"id":"kbd","x":83.93,"y":45.17,"w":4.02,"h":24.2,"label":"J8"},{"id":"joy","x":88.02,"y":34.8,"w":6.62,"h":12.27,"label":"J5"},{"id":"joy","x":88.69,"y":48.63,"w":7.44,"h":12.49,"label":"J6"}]},
+ "800xl_3":{"assetId":"1440e9ef2a487a48731c51c0774d8eb3","w":2400,"h":1501,"credit":"Multicherry, Wikimedia Commons","license":"CC BY-SA 4.0 (original en alta resolución, reescalada)","srcUrl":"https://commons.wikimedia.org/wiki/File:Atari_800XL_board_top_perspective_fix_(72RHA_AT8489594_I-474).jpg","spots":[{"id":"power_jack","x":8.26,"y":10.68,"w":12.65,"h":13.32,"label":"S1 / alim."},{"id":"rf","x":26.94,"y":12.52,"w":9.7,"h":30.32,"label":"RF MOD"},{"id":"monitor","x":43.46,"y":12.98,"w":6.46,"h":11.03,"label":"J2"},{"id":"bus","x":53.24,"y":14.59,"w":16.09,"h":4.83,"label":"J9 PBI"},{"id":"sio","x":76.94,"y":11.83,"w":11.78,"h":12.17,"label":"J1 SIO"},{"id":"cart","x":39.94,"y":26.31,"w":19.04,"h":14.94,"label":"Cartucho"},{"id":"ram","x":10.99,"y":32.97,"w":5.96,"h":3.22,"label":"4164"},{"id":"ram","x":10.99,"y":37.67,"w":5.96,"h":3.22,"label":"4164"},{"id":"ram","x":10.99,"y":42.39,"w":5.96,"h":3.22,"label":"4164"},{"id":"ram","x":10.99,"y":47.1,"w":5.96,"h":3.22,"label":"4164"},{"id":"ram","x":10.99,"y":51.8,"w":5.96,"h":3.22,"label":"4164"},{"id":"ram","x":10.99,"y":56.63,"w":5.96,"h":3.22,"label":"4164"},{"id":"ram","x":10.99,"y":61.34,"w":5.96,"h":3.22,"label":"4164"},{"id":"ram","x":10.99,"y":66.16,"w":5.96,"h":3.22,"label":"4164"},{"id":"mux","x":18.03,"y":58.7,"w":5.17,"h":3.68,"label":"LS158"},{"id":"mux","x":18.03,"y":63.87,"w":5.17,"h":3.68,"label":"LS158"},{"id":"mmu","x":50.51,"y":43.31,"w":6.32,"h":3.22,"label":"U3 MMU"},{"id":"glue","x":46.48,"y":48.36,"w":10.63,"h":19.99,"label":"74LS / U29"},{"id":"caps","x":41.31,"y":41.7,"w":5.46,"h":7.58,"label":"C19/C20"},{"id":"rom","x":69.04,"y":30.67,"w":8.19,"h":6.66,"label":"U4 BASIC"},{"id":"rom","x":67.6,"y":38.71,"w":9.99,"h":6.43,"label":"U5 OS"},{"id":"pokey","x":62.43,"y":63.41,"w":13.22,"h":6.43,"label":"U22 POKEY"},{"id":"gtia","x":15.88,"y":75.47,"w":12.85,"h":6.66,"label":"U17 GTIA"},{"id":"antic","x":30.96,"y":75.47,"w":13.07,"h":6.66,"label":"U7 ANTIC"},{"id":"cpu","x":46.05,"y":75.47,"w":13.36,"h":6.66,"label":"U8 6502C"},{"id":"pia","x":62.43,"y":75.47,"w":13.22,"h":6.66,"label":"U23 PIA"},{"id":"kbd","x":83.98,"y":48.59,"w":2.73,"h":25.96,"label":"J8 teclado"},{"id":"joy","x":89.15,"y":36.65,"w":6.75,"h":13.09,"label":"J5"},{"id":"joy","x":89.87,"y":52.38,"w":6.03,"h":12.98,"label":"J6"}]},"800xl_4":{"assetId":"a5cfafe9bf47532f3283d13a7c785a2c","w":2400,"h":1590,"credit":"Multicherry, Wikimedia Commons","license":"CC BY-SA 4.0 (original en alta resolución, reescalada)","srcUrl":"https://commons.wikimedia.org/wiki/File:Atari_800XL_bottom_(72RHA_AT8489594_I-474).jpg","spots":[{"id":"case","x":9.67,"y":19.54,"w":2.68,"h":4.05,"label":"Tornillo"},{"id":"case","x":86.91,"y":20.1,"w":2.68,"h":4.05,"label":"Tornillo"},{"id":"case","x":7.44,"y":79.85,"w":2.68,"h":4.05,"label":"Tornillo"},{"id":"case","x":29.61,"y":81.31,"w":2.68,"h":4.05,"label":"Tornillo"},{"id":"case","x":65.55,"y":81.65,"w":2.68,"h":4.05,"label":"Tornillo"},{"id":"case","x":88.17,"y":80.75,"w":2.68,"h":4.05,"label":"Tornillo"}]},"c1010_1":{"assetId":"014f73663114c292c998c48d6cea3892","w":1570,"h":902,"credit":"Foto propia (tu 1010)","license":"Uso personal","srcUrl":"","spots":[{"id":"c_sio","x":19,"y":12,"w":37,"h":18,"label":"Conectores SIO (entrada y salida)"},{"id":"c_power","x":12,"y":13,"w":6,"h":14,"label":"Jack de alimentación"},{"id":"c_pcb","x":44,"y":51,"w":6,"h":15,"label":"Circuito integrado de la etapa de lectura"},{"id":"c_pcb","x":6,"y":72,"w":13,"h":14,"label":"Condensador electrolítico C128"},{"id":"c_pcb","x":49,"y":71,"w":12,"h":14,"label":"Condensador electrolítico grande"},{"id":"c_keys","x":29,"y":67,"w":4,"h":11,"label":"Interruptor S102"},{"id":"c_keys","x":38,"y":67,"w":4,"h":11,"label":"Interruptor S101"}]},"c1010_2":{"assetId":"c9637000b4f07ffa6658bd9d533e8c9b","w":1800,"h":819,"credit":"Foto propia (tu 1010)","license":"Uso personal","srcUrl":"","spots":[{"id":"c_motor","x":22,"y":13,"w":17,"h":36,"label":"Motor y sus poleas"},{"id":"c_belt","x":27,"y":37,"w":12,"h":17,"label":"Correas"},{"id":"c_capstan","x":38,"y":40,"w":20,"h":30,"label":"Volante del cabrestante"},{"id":"c_reels","x":50,"y":23,"w":11,"h":17,"label":"Polea de arrastre del carrete"},{"id":"c_keys","x":37,"y":70,"w":34,"h":18,"label":"Interruptores de las teclas"},{"id":"c_pcb","x":83,"y":27,"w":8,"h":22,"label":"Conector del mazo hacia la placa"}]},"c1010_3":{"assetId":"6e0f3d3a9f0dc9c6eb42201a8c06cdff","w":1800,"h":831,"credit":"Foto propia (tu 1010)","license":"Uso personal","srcUrl":"","spots":[{"id":"c_motor","x":9,"y":39,"w":26,"h":46,"label":"Motor Mabuchi EG-500AD-9F (9 V DC)"},{"id":"c_speed","x":17,"y":69,"w":5,"h":9,"label":"Orificio en la tapa del motor (posible ajuste de velocidad: verificar)"},{"id":"c_belt","x":30,"y":36,"w":26,"h":20,"label":"Correa"},{"id":"c_reels","x":50,"y":45,"w":13,"h":27,"label":"Eje del carrete receptor"},{"id":"c_reels","x":76,"y":47,"w":11,"h":24,"label":"Eje del carrete de entrega"},{"id":"c_capstan","x":49,"y":1,"w":9,"h":16,"label":"Rodillo de presión"},{"id":"c_capstan","x":54,"y":17,"w":4,"h":14,"label":"Eje cabrestante"},{"id":"c_head","x":62,"y":0,"w":10,"h":16,"label":"Cabezal de lectura/escritura (BG-62)"},{"id":"c_head","x":79,"y":0,"w":9,"h":17,"label":"Cabezal de borrado"},{"id":"c_belt","x":10,"y":0,"w":22,"h":31,"label":"Contador de cinta (movido por correa)"}]},"c410_3":{"assetId":"b465b305d6ce6575580f11589227b2aa","w":1086,"h":911,"credit":"Bilby (retoque: Ubcule), Wikimedia Commons","license":"CC BY 3.0 (recortada y reescalada)","srcUrl":"https://commons.wikimedia.org/wiki/File:Atari_410_(transparent_bg).png","spots":[{"id":"c_keys","x":47.88,"y":40.07,"w":40.7,"h":33.7,"label":"Teclas"},{"id":"c_reels","x":33.33,"y":25.03,"w":29.65,"h":19.1,"label":"Ventana del cassette"}]},"xc12_0":{"assetId":"12576bf7ee135d3a1749f2922ffa84ab","w":1276,"h":911,"credit":"Multicherry, Wikimedia Commons","license":"CC BY-SA 2.5 (recortada y reescalada)","srcUrl":"https://commons.wikimedia.org/wiki/File:Atari_xc12_cassette_data_recorder.jpg","spots":[{"id":"c_keys","x":20.77,"y":64.54,"w":48.04,"h":18,"label":"Teclas"},{"id":"c_reels","x":34.48,"y":28.76,"w":22.34,"h":8.34,"label":"Carretes"},{"id":"c_sio","x":43.26,"y":0,"w":4.7,"h":9.66,"label":"Cable SIO fijo"}]}};
+for(const k in FOTOS_BASE) photos[k]={...FOTOS_BASE[k],url:"/_blob/"+FOTOS_BASE[k].assetId,ver:k};
+
+/* ---------- Nombre de los chips en las causas ---------- */
+const MASPARTES={"800xl":[["U2","74LS138"],["U3","MMU"],["U4","BASIC ROM"],["U5","ROM del sistema"],["U18","74LS08"],["U19","74LS14"],["U26–U27","74LS158, multiplexores"],["U28","74LS375"],["U29","módulo de retardo"],["U30","74LS51"]]};
+/* pieza del banco que corresponde a cada número, para señalarla en la foto de la placa */
+const PLACA={"800xl":{foto:"800xl_3",piezas:{U3:"mmu",U4:"rom",U5:"rom",U7:"antic",U8:"cpu",U17:"gtia",U22:"pokey",U23:"pia",U26:"mux",U27:"mux",J1:"sio",J5:"joy",J6:"joy"}}};
+for(let i=9;i<17;i++) PLACA["800xl"].piezas["U"+i]="ram";
+const RX=/\b(IC|[A-Z]{1,2})(\d+)(?:\s?[–-]\s?(?:[A-Z]{1,2})?(\d+))?/g;
+function refsDe(t){
+  const r=[]; for(const m of String(t).matchAll(RX)){const a=+m[2],z=m[3]?+m[3]:a; if(z>=a&&z-a<40) for(let i=a;i<=z;i++) r.push(m[1]+i); else r.push(m[1]+a);}
+  return [...new Set(r)];
+}
+function chipsHTML(k,t){
+  const refs=new Set(refsDe(t)), out=[];
+  [...((MAN[k]&&MAN[k].parts)||[]),...(MASPARTES[k]||[])].forEach(([ref,n])=>{
+    const si=refsDe(ref).filter(x=>refs.has(x)); if(!si.length) return;
+    out.push([+si[0].replace(/\D/g,""),(si.length>1?si[0]+"–"+si[si.length-1]:si[0])+" "+n.split(/[:(·;]/)[0].trim()]);
+  });
+  let h=out.length?`<span class="chips">${out.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join(" · ")}</span>`:"";
+  const p=PLACA[k]; if(p){
+    const hay=new Set((photos[p.foto]&&photos[p.foto].spots||[]).map(s=>s.id));
+    const ps=[...new Set([...refs].map(x=>p.piezas[x]).filter(x=>x&&hay.has(x)))];
+    if(ps.length) h+=`<button type="button" class="enplaca" data-placa="${k}" data-piezas="${[...refs].filter(x=>p.piezas[x]).join(",")}">Ver en la placa</button>`;
+  }
+  return h;
+}
+
+/* ---------- Guías: procedimientos, códigos y cables ---------- */
+const GUIA_DE={Computadores:["fuente","selftest","piggy","zocalo","teclado"],Caseteras:["correa","cabezal","azimut","carga"],Disqueteras:[],Consola:["zocalo"]};
+const GUIA_ID=["fuente","selftest","piggy","zocalo","teclado","correa","cabezal","azimut","carga"];
+function guiasHTML(){
+  const k=devKey(), grp=xcur?XD[xcur].grp:D[cur].grp, xl=!!D[k]&&D[k].fam==="pc";
+  const caja=(t,h)=>`<details><summary>${t}</summary><div>${h}</div></details>`;
+  const lee=h=>{const t=document.createElement("template");t.innerHTML=h;return t.content;};
+  const fx=lee(P.fallas).querySelector(".fx"), sec=n=>{   /* lo que va entre un título numerado y el siguiente */
+    const h=[...fx.querySelectorAll("h4")].find(x=>x.textContent.startsWith(n+".")); let s="",e=h&&h.nextElementSibling;
+    while(e&&e.tagName!=="H4"){s+=e.outerHTML;e=e.nextElementSibling;} return s;};
+  let h="";
+  if(xl||grp==="Caseteras") h+=caja("Antes de encender un equipo guardado",sec(1));
+  if(xl) h+=caja("Lo que más falla hoy en los XL y XE",sec(2));
+  if(grp==="Caseteras") h+=caja("Lo que más falla hoy en las caseteras",sec(3));
+  const pr=[...lee(P.proc).querySelectorAll("details")];
+  let ids=GUIA_DE[grp]||[]; if(xcur&&grp==="Computadores") ids=["zocalo"];
+  ids.forEach(id=>{const d=pr[GUIA_ID.indexOf(id)]; if(d) h+=caja(d.querySelector("summary").innerHTML,d.querySelector("div").innerHTML);});
+  const cod=[...lee(P.codes).children], corte=cod.findIndex(e=>e.tagName==="H3"), corte2=cod.findIndex((e,i)=>i>corte&&e.tagName==="H3"), junta=a=>a.map(e=>e.outerHTML).join("");
+  if(xl||grp==="Caseteras") h+=caja("Códigos de error al cargar una cinta",junta(cod.slice(0,corte)));
+  if(k==="65xe"||k==="130xe") h+=caja("Códigos del cartucho de prueba 65/130XE",junta(cod.slice(corte+1,corte2)));
+  if(k==="600xl") h+=caja("Códigos del Super SALT (600XL)",junta(cod.slice(corte2+1)));
+  if(grp!=="Consola") h+=caja("Cable SIO: para qué es cada pin",sec(5));
+  h+=caja("Si una pieza no tiene arreglo",sec(6));
+  return grp==="Consola"?h.replace(/<details><summary>Si una pieza[\s\S]*$/,""):h;
+}
+
+/* ---------- Navegación de la ficha ---------- */
+const nav=document.createElement("nav"); nav.id="ir"; nav.setAttribute("aria-label","Secciones de la ficha");
+nav.innerHTML='<select id="irequipo" aria-label="Equipo"></select><div id="irsec"></div>';
+document.querySelector("main").before(nav);
+const sel=$("irequipo"), barra=$("irsec");
+const grupos={};
+Object.entries(D).concat(Object.entries(XD)).forEach(([k,d])=>(grupos[d.grp]=grupos[d.grp]||[]).push([k,d.name]));
+sel.innerHTML=Object.entries(grupos).map(([g,l])=>`<optgroup label="${g}">${l.map(([k,n])=>`<option value="${k}">${n}</option>`).join("")}</optgroup>`).join("");
+
+let secs=[];
+const visible=h=>!h.closest("#benchbox")&&h.offsetParent!==null;
+function armaNav(){
+  secs=[...document.querySelectorAll("main h3.sect")].filter(visible);
+  barra.innerHTML=secs.map((h,i)=>`<button type="button" data-i="${i}">${h.closest("#falla")?"Falla":h.textContent}</button>`).join("");
+  marca();
+}
+let activa=-1;
+function marca(){
+  let a=0; secs.forEach((h,i)=>{if(h.getBoundingClientRect().top<90) a=i;});
+  if(secs.length&&innerHeight+scrollY>=document.documentElement.scrollHeight-4) a=secs.length-1;
+  if(a===activa&&barra.querySelector("[aria-current]")) return;
+  activa=a;
+  [...barra.children].forEach((b,i)=>{
+    if(i===a){b.setAttribute("aria-current","true");barra.scrollTo({left:b.offsetLeft-barra.offsetLeft-20});}
+    else b.removeAttribute("aria-current");
+  });
+}
+let pend=false;
+addEventListener("scroll",()=>{if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;marca();});}},{passive:true});
+barra.addEventListener("click",e=>{const b=e.target.closest("button");if(b) secs[+b.dataset.i].scrollIntoView();});
+
+/* "Que le pasa": los sintomas de la ficha, arriba y para tocar. Llevan a su
+   fila, que queda marcada. */
+const caja=document.createElement("section"); caja.className="card"; caja.id="falla";
+caja.innerHTML='<h3 class="sect">¿Qué le pasa?</h3><p>Toca la falla y te llevo a qué revisar.</p><input type="search" id="buscaf" placeholder="Buscar: teclado, sonido, no enciende…" aria-label="Buscar entre las fallas"><div id="fallas"></div><p id="nada" hidden aria-live="polite">Ninguna falla con esas palabras. Prueba con una sola, por ejemplo “imagen”.</p>';
+$("devhead").after(caja);
+const TOPE=8, llano=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+$("buscaf").oninput=()=>{
+  const ps=llano($("buscaf").value).split(/\s+/).filter(Boolean), m=$("fallas").querySelector(".mas"); let n=0;
+  [...$("fallas").children].forEach((b,i)=>{
+    if(b===m){b.hidden=!!ps.length;return;}
+    b.hidden=ps.length?!ps.every(p=>b.dataset.t.includes(p)):!!m&&i>=TOPE;
+    if(!b.hidden)n++;
+  });
+  $("nada").hidden=n>0;
+};
+function fallas(k){
+  const h=[...document.querySelectorAll("#secman h3.sect")].find(x=>x.textContent==="Síntomas");
+  const filas=h?[...h.parentElement.querySelectorAll("tr:not(.cab):not(.grupo)")]:[];
+  caja.hidden=!filas.length;
+  $("buscaf").value=""; $("buscaf").hidden=filas.length<=TOPE+1; $("nada").hidden=true;
+  const cont=$("fallas"); cont.innerHTML="";
+  filas.forEach((f,i)=>{
+    const b=document.createElement("button"); b.type="button"; const t=f.children[0].cloneNode(true); t.querySelectorAll("span,small,a").forEach(x=>x.remove());
+    b.textContent=t.textContent.trim();
+    /* se busca tambien en lo que hay que revisar, no solo en el nombre */
+    b.dataset.t=llano(f.textContent);
+    b.hidden=filas.length>TOPE+1&&i>=TOPE;
+    b.onclick=()=>{
+      document.querySelectorAll("tr.elegida").forEach(x=>x.classList.remove("elegida"));
+      f.classList.add("elegida"); f.tabIndex=-1; f.scrollIntoView(); f.focus({preventScroll:true});
+    };
+    cont.append(b);
+  });
+  if(filas.length>TOPE+1){
+    const m=document.createElement("button"); m.type="button"; m.className="mas";
+    m.textContent="Ver las otras "+(filas.length-TOPE);
+    m.onclick=()=>{[...cont.children].forEach(x=>x.hidden=false); m.remove(); cont.children[TOPE].focus();};
+    cont.append(m);
+  }
+}
+/* lo que se le agrega a la ficha recién pintada */
+function terminaFicha(){
+  const k=devKey(); sel.value=k;
+  /* los enlaces a manuales, plegados en el telefono */
+  const ul=document.querySelector("#devhead .dlinks");
+  if(ul.children.length){
+    const d=document.createElement("details"); d.className="docs"; d.open=!matchMedia("(max-width:760px)").matches;
+    d.innerHTML="<summary>Fuentes, manuales y esquemas ("+ul.children.length+")</summary>"; ul.before(d); d.append(ul);
+    /* en el telefono la introduccion se lee aqui, para no tapar las fallas */
+    const intro=document.querySelector("#devhead .dintro"); if(intro) ul.before(intro.cloneNode(true));
+  }
+  fallas(k);
+  const gh=guiasHTML(); $("guiascont").innerHTML=gh; $("guias").hidden=!gh; $("guias").querySelectorAll("table").forEach(fichaTabla);
+  armaNav();
+}
+/* Cambiar de equipo en medio de la ficha deja en la misma seccion del
+   otro: asi se comparan dos sin volver a buscarla. */
+window.irEquipo=function(k,alInicio){
+  const antes=scrollY>200&&!alInicio&&secs[activa]?secs[activa].textContent:null;
+  if(k!==devKey()) document.querySelector('#devs button[data-k="'+k+'"]').click();
+  const h=antes&&secs.find(x=>x.textContent===antes);
+  if(h) h.scrollIntoView({behavior:"instant"}); else scrollTo({top:0,behavior:"instant"});
+};
+sel.onchange=()=>irEquipo(sel.value);
+
+document.addEventListener("error",e=>{
+  if(e.target.tagName==="IMG"){const c=e.target.closest(".gal button,.tph");if(c) c.classList.add("sinfoto");}
+},true);
+
+document.addEventListener("click",e=>{const t=e.target.closest("[data-placa]"); if(t) abrePlaca(t.dataset.placa,t.dataset.piezas.split(","));});
 
 renderAll(); $("tabbody").innerHTML=toolsHTML(); document.querySelectorAll("#refsec table").forEach(fichaTabla);
 $("pfile").addEventListener("change",onFile);
