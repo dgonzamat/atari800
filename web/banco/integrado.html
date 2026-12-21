@@ -1,6 +1,6 @@
 <!-- Lo que el banco lleva de mas cuando vive dentro del emulador. Va al final
      de su pagina, asi que manda sobre sus estilos y ve sus funciones; el
-     banco original (banco.html) no se toca. -->
+     banco original (banco.html) se publica aparte; lo que sirve a los dos va alla. -->
 <style>
 html{overscroll-behavior:contain;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -20,7 +20,6 @@ header{padding-top:0}
 #irsec button[aria-current=true]{color:#fff;border-bottom-color:var(--hot)}
 #ir :focus-visible{outline-color:var(--hot);outline-offset:-3px}
 .sect{scroll-margin-top:64px}
-#refsec{padding:20px clamp(16px,2.5vw,28px)}
 @media (min-width:1100px){.devs{grid-template-columns:auto 1fr auto 1fr}.devs .grp:nth-child(even) b{padding-left:28px}
   .devs .grp:nth-last-child(2) b,.devs .grp:nth-last-child(2) div{border-bottom:0}}
 /* lo primero que se pregunta: que le pasa */
@@ -60,22 +59,6 @@ tr{scroll-margin-top:64px}
   header{border:0;padding:0}
   #ir select{display:block}
   #ir{padding-right:0}
-  /* Las tablas de cinco columnas no caben: cada fila pasa a ser una ficha,
-     con el nombre de su columna adelante de cada dato. */
-  main table,main table tbody{display:block}
-  main table tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
-  main table tr.cab{display:none}
-  main table td,main table th{display:block;border:0;padding:3px 0;overflow-wrap:anywhere}
-  main table tr.grupo{border-bottom:2px solid var(--line);padding-top:18px}
-  main table tr.grupo th{color:var(--ink);font-size:16px}
-  main table td:first-child{font-weight:600}
-  main table td:first-child span{font-weight:400}
-  main table td[data-l]:not(:first-child)::before{content:attr(data-l) ": ";font-weight:600;color:var(--muted)}
-  main table td:empty{display:none}
-  main table tr:not(.cab):not(.grupo){display:flex;flex-direction:column}
-  main table td.enl{order:9}
-  main table td.enl a{display:inline-block;margin-top:6px;padding:8px 18px;border:1px solid var(--info);border-radius:8px;text-decoration:none;font-weight:600}
-  main table td.enl a::first-letter{text-transform:uppercase}
   #fallas{grid-template-columns:1fr}
   .dh>div:first-child>.dintro{display:none}
   .docs{width:100%}.docs .dintro{margin:0 0 12px}
@@ -103,17 +86,6 @@ tr{scroll-margin-top:64px}
   Object.entries(D).concat(Object.entries(XD)).forEach(([k,d])=>(grupos[d.grp]=grupos[d.grp]||[]).push([k,d.name]));
   sel.innerHTML=Object.entries(grupos).map(([g,l])=>`<optgroup label="${g}">${l.map(([k,n])=>`<option value="${k}">${n}</option>`).join("")}</optgroup>`).join("");
 
-  function etiqueta(t){
-    let cab=[];
-    t.querySelectorAll("tr").forEach((tr,i)=>{
-      const th=[...tr.children];
-      if(th.length&&th.every(c=>c.tagName==="TH")){
-        if(th.length===1&&th[0].colSpan>1){tr.classList.add("grupo");return;}
-        tr.classList.add("cab"); cab=th.map(c=>c.textContent.trim()); return;
-      }
-      th.forEach((c,j)=>{if(cab[j]) c.dataset.l=cab[j]; else if(c.querySelector("a")) c.classList.add("enl");});
-    });
-  }
   let secs=[];
   const visible=h=>!h.closest("#benchbox")&&h.offsetParent!==null;
   function armaNav(){
@@ -200,12 +172,10 @@ tr{scroll-margin-top:64px}
       /* en el telefono la introduccion se lee aqui, para no tapar las fallas */
       const intro=document.querySelector("#devhead .dintro"); if(intro) ul.before(intro.cloneNode(true));
     }
-    document.querySelectorAll("#secman table").forEach(etiqueta);
     fallas(k);
     armaNav();
     if(casa) casa.titulo(devName());
   };
-  document.querySelectorAll("#refsec table").forEach(etiqueta);
 
   /* Cambiar de equipo en medio de la ficha deja en la misma seccion del
      otro: asi se comparan dos sin volver a buscarla. */

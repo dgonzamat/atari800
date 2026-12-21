@@ -41,7 +41,7 @@ h1 span{color:var(--accent)}
 .chip:hover{border-color:var(--ink)}
 .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 @media(max-width:600px){.grp b{font-size:11px;letter-spacing:.04em;padding-right:10px}.chip{padding:5px 12px;min-height:34px;font-size:13px}}
-#devhead,#secvista,#secman{padding:20px clamp(16px,2.5vw,28px)}
+#devhead,#secvista,#secman,#refsec{padding:20px clamp(16px,2.5vw,28px)}
 .dh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
 .dkind{font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .dh h2{margin:2px 0 4px;font:700 28px/1.15 var(--head);letter-spacing:-.01em}
@@ -249,6 +249,26 @@ td.des{font:500 14px var(--mono)}
 .zspot:hover,.zspot:focus-visible{background:#ffd23f55}
 .zspot span{position:absolute;left:0;bottom:100%;white-space:nowrap;font:700 12px var(--sans);color:#000;background:#ffd23f;padding:1px 5px;border-radius:3px;margin-bottom:2px}
 .zcr{font-size:12px;color:#bdb3a5;padding:6px 14px 12px}
+/* tablas en el teléfono */
+#refsec td[style],#refsec td span[style]{color:var(--muted)!important}
+@media(max-width:760px){
+  /* Las tablas de cinco columnas no caben: cada fila pasa a ser una ficha,
+     con el nombre de su columna adelante de cada dato. */
+  main table,main table tbody{display:block}
+  main table tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+  main table tr.cab{display:none}
+  main table td,main table th{display:block;border:0;padding:3px 0;overflow-wrap:anywhere}
+  main table tr.grupo{border-bottom:2px solid var(--line);padding-top:18px}
+  main table tr.grupo th{color:var(--ink);font-size:16px}
+  main table td:first-child{font-weight:600}
+  main table td:first-child span{font-weight:400}
+  main table td[data-l]:not(:first-child)::before{content:attr(data-l) ": ";font-weight:600;color:var(--muted)}
+  main table td:empty{display:none}
+  main table tr:not(.cab):not(.grupo){display:flex;flex-direction:column}
+  main table td.enl{order:9}
+  main table td.enl a{display:inline-block;margin-top:6px;padding:8px 18px;border:1px solid var(--info);border-radius:8px;text-decoration:none;font-weight:600}
+  main table td.enl a::first-letter{text-transform:uppercase}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1850,9 +1870,21 @@ function headHTML(){
   return `<div class="dh"><div><div class="dkind">${KIND[grp]}</div><h2>${devName()}</h2><div class="dmeta">${m.doc||""}${m.meta?` · ${m.meta}`:""}${kind?` · ${kind}`:""}</div>${m.intro?`<p class="dintro">${m.intro}</p>`:""}</div>
   <ul class="dlinks">${(m.links||[]).map(l=>`<li><a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a></li>`).join("")}</ul></div>`;
 }
+/* En el teléfono cada fila es una ficha: cada dato lleva el nombre de su columna. */
+function fichaTabla(t){
+  let cab=[];
+  t.querySelectorAll("tr").forEach((tr,i)=>{
+    const th=[...tr.children];
+    if(th.length&&th.every(c=>c.tagName==="TH")){
+      if(th.length===1&&th[0].colSpan>1){tr.classList.add("grupo");return;}
+      tr.classList.add("cab"); cab=th.map(c=>c.textContent.trim()); return;
+    }
+    th.forEach((c,j)=>{if(cab[j]) c.dataset.l=cab[j]; else if(c.querySelector("a")) c.classList.add("enl");});
+  });
+}
 function renderDevice(){
   const box=$("benchbox"); $("benchhold").appendChild(box);
-  $("devhead").innerHTML=headHTML(); $("secman").innerHTML=secHTML();
+  $("devhead").innerHTML=headHTML(); $("secman").innerHTML=secHTML(); $("secman").querySelectorAll("table").forEach(fichaTabla);
   const k=devKey(); const hasG=GAL[k]&&GAL[k].length; $("secvista").hidden=!hasG; $("galvista").innerHTML=hasG?galHTML(k,"wide"):"";
   const slot=$("benchslot"); if(slot&&!xcur){slot.appendChild(box);const dt=slot.closest("details");dt.ontoggle=()=>{if(dt.open)renderBench();};}
 }
@@ -2196,7 +2228,7 @@ function renderTab(t){
 }
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>renderTab(b.dataset.t));
 
-renderAll(); $("tabbody").innerHTML=toolsHTML();
+renderAll(); $("tabbody").innerHTML=toolsHTML(); document.querySelectorAll("#refsec table").forEach(fichaTabla);
 $("pfile").addEventListener("change",onFile);
 initCaps();
 </script>

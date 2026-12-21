@@ -8,7 +8,7 @@ hace es sacar lo que hubiera de una pasada anterior: se puede aplicar encima
 de la pagina publicada las veces que haga falta. Si la pagina viene leida del
 artifact, le quita tambien el envoltorio que le pone el servidor.
 
-En ../banco: banco.html es el banco original sin tocar, integrado.html lo que
+En ../banco: banco.html es el banco original, tal como esta publicado, integrado.html lo que
 se le suma por vivir aqui dentro, mapa_fotos.txt la traduccion de las fotos.
 
 El banco es una pagina entera, con su propia hoja de estilos y su propio
