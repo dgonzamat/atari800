@@ -428,6 +428,11 @@ with sync_playwright() as p:
     prueba("Banco: herramientas con foto, credito y ampliacion",
            h == [True, True] and b.locator("#lbx .cap").inner_text().find(b.evaluate("TOOLS[1].n")) >= 0, h)
     b.evaluate("cierraLbx()")
+    # precios: toda herramienta basica tiene el suyo, en la tarjeta y en la tabla
+    h = b.evaluate("""() => { var bas = TOOLS.filter(t => t.b).map(t => t.k).sort().join(), n = Object.values(PRECIOS).flat().length;
+        return [Object.keys(PRECIOS).sort().join() === bas, document.querySelectorAll('.tpre').length === Object.keys(PRECIOS).length,
+                document.querySelectorAll('#tbasicas a[href^="https://"]').length === n, document.getElementById('totbas').textContent.indexOf(pesos(totalBasicas())) > 0]; }""")
+    prueba("Banco: las herramientas basicas tienen precio y tienda", h == [True] * 4, h)
     b.evaluate("irEquipo('130xe', true)"); b.click(".alemu"); pg.wait_for_timeout(1200)
     prueba("Banco: 'Ver en el emulador' pone esa maquina",
            pg.evaluate("[document.body.dataset.maq, document.body.dataset.paso, document.getElementById('taller').open]") == ["130xe", "1", False])
