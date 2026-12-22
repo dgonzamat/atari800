@@ -1,0 +1,42 @@
+<!-- Lo que el banco lleva de mas cuando vive dentro del emulador. Va al final
+     de su pagina, asi que manda sobre sus estilos y ve sus funciones; el
+     banco original (banco.html) se publica aparte; lo que sirve a los dos va alla. -->
+<style>
+html{overscroll-behavior:contain;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* el titulo ya esta en la barra del emulador */
+header h1,header .sub{display:none}
+header{padding-top:0}
+@media (max-width:760px){header{padding:0}}
+.devs{margin-top:0;border-top:0}
+.alemu{margin-top:14px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid #1d6a44;background:#1d6a44;color:#fff;font:600 15px var(--sans)}
+.alemu:hover{background:#22784d}
+</style>
+<script>
+(function(){
+  let casa=null; try{ if(parent!==window && parent.taller) casa=parent.taller; }catch(e){}
+  document.documentElement.dataset.theme="light";   /* el emulador es claro siempre */
+
+  const EN_EMU={"600xl":"un 600XL sano","800xl":"un 800XL sano","65xe":"un 65XE sano","130xe":"un 130XE sano",xc12:"la XC12",d1050:"la 1050"};
+  const pinta=renderDevice;
+  renderDevice=function(){
+    pinta();
+    const k=devKey();
+    if(casa&&EN_EMU[k]){
+      const b=document.createElement("button"); b.type="button"; b.className="alemu";
+      b.textContent="Ver "+EN_EMU[k]+" en el emulador"; b.onclick=()=>casa.ver(k);
+      document.querySelector("#devhead .dh>div").appendChild(b);
+    }
+    if(casa) casa.titulo(devName());
+  };
+
+  const abierta=lbxAbierto;
+  addEventListener("keydown",e=>{
+    /* Escape cierra lo de mas arriba: primero la foto, despues el banco */
+    if(e.key==="Escape"&&casa&&!abierta()&&!($("zoom")&&!$("zoom").hidden)) casa.cerrar();
+  },true);
+  renderDevice();
+  window.bancoListo=true;
+  if(casa) casa.listo(window);
+})();
+</script>
