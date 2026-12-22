@@ -225,18 +225,18 @@ td.des{font:500 14px var(--mono)}
 
 /* herramientas */
 .tnote{color:var(--muted);font-size:14px;margin:0 0 14px}
-.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.tgr{margin:18px 0 8px;font-size:16px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .tcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-.tph{background:#fff;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;padding:10px;border-bottom:1px solid var(--line)}
-.tph img{max-width:100%;max-height:100%;object-fit:contain}
-.tbody{padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
-.tbody p{margin:0;font-size:15px}
-.trow{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-.trow h4{margin:0;font:700 16px/1.25 var(--head)}
-.lvl{flex-shrink:0;font:600 12px var(--sans);padding:3px 9px;border-radius:999px;white-space:nowrap;border:1px solid}
-.lvl.ok{color:var(--pcb);border-color:var(--pcb)}.lvl.mid{color:var(--accent);border-color:var(--accent)}.lvl.low{color:var(--muted);border-color:var(--line)}
-.twhere{display:flex;flex-wrap:wrap;gap:5px}.twhere span{font:500 13px var(--sans);background:var(--paper2);border-radius:999px;padding:2px 9px}
-.tcr{font-size:12px;color:var(--muted);margin-top:auto}.tcr a{color:var(--muted)}
+.tph{display:block;position:relative;width:100%;padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:#fff;aspect-ratio:4/3;cursor:zoom-in}
+.tph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tph img.entera{object-fit:contain}
+.tph:focus-visible{outline:3px solid var(--info);outline-offset:-3px}
+.tbody{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.tbody h5{margin:0;font-size:16px;line-height:1.3}
+.tbody p{margin:0;font-size:15px;line-height:1.4}.tbody .tfij{font-size:14px;color:var(--muted)}
+.tbas{display:inline-block;font-size:12px;font-weight:600;line-height:1;padding:3px 7px;border-radius:99px;border:1px solid currentColor;color:var(--pcb);vertical-align:2px}
+.tcr{font-size:12px;color:var(--muted);margin-top:auto;overflow-wrap:anywhere}.tcr a{color:var(--muted)}
+@media(max-width:560px){.tgrid{grid-template-columns:1fr}.tcard{flex-direction:row}.tph{width:116px;flex:none;aspect-ratio:auto;min-height:116px;border-bottom:0;border-right:1px solid var(--line)}}
 .foot{color:var(--muted);font-size:13px;padding:0 clamp(12px,3vw,32px) 28px;max-width:1500px;margin:0 auto}
 #zoom{position:fixed;inset:0;z-index:50;background:#0b0d0f;color:#f2ebdf;display:flex;flex-direction:column}
 #zoom[hidden]{display:none}
@@ -1432,61 +1432,43 @@ function stageClick(e){
 }
 
 const TOOLS=[
- {k:"multimetro",id:"af5488b2413b15903eb6fe0fbd5015b1",n:"Multímetro digital",lvl:"Imprescindible",
-  use:"Medir los 5 V de la fuente antes de conectar, continuidad de cables SIO, pistas de la membrana e interruptores, y voltaje en el motor de la casetera.",
-  where:["Fuente de poder","Conector e interruptor","Cable SIO","Teclado de membrana","Motor de casetera"],
-  cr:"Jacek Halicki",lic:"CC BY-SA 4.0",f:"2017 Cyfrowy miernik uniwersalny.jpg"},
- {k:"soldador",id:"a2be8a1fa220b529e6c43212f05d000c",n:"Estación de soldadura",lvl:"Imprescindible",
-  use:"Con temperatura regulable: resoldar conectores y soldaduras frías, instalar zócalos y cambiar condensadores sin dañar las pistas de placas de 40 años.",
-  where:["RAM soldada","Conector de alimentación","Condensadores","Placa de casetera (XC12)"],
-  cr:"Leisto",lic:"CC BY-SA 4.0",f:"Soldering Station 375A+.jpg"},
- {k:"bomba",id:"ca9b0557b703caf75090234cdb7a64d7",n:"Bomba desoldadora",lvl:"Imprescindible",
-  use:"Retirar la soldadura de cada pin para sacar un chip soldado, por ejemplo una DRAM 4164 dañada.",
-  where:["RAM (800XL, 130XE)","74LS158 / lógica TTL","Condensadores"],
-  cr:"Ansgar Hellwig",lic:"CC BY-SA 2.0 DE",f:"Desoldering pump.jpg"},
- {k:"malla",id:"e00e0f3b30324934267b73c72700914b",n:"Malla desoldadora",lvl:"Recomendado",
-  use:"Limpiar los restos de soldadura que deja la bomba y dejar los agujeros libres para el zócalo nuevo.",
-  where:["RAM","Zócalos","Pads dañados"],
-  cr:"R. Henrik Nilsson",lic:"CC BY 4.0",f:"1990s Soder Wick Rosin SD desoldering braid size 4 by Chemtronics ITW Contamination Control Electronics Kennesaw Georgia USA.jpg"},
- {k:"extractor",id:"6266c49f37513ee21d174fe4107e5826",n:"Extractor de chips",lvl:"Recomendado",
-  use:"Sacar parejo los chips en zócalo (CPU, ANTIC, GTIA, POKEY, PIA, ROM) sin doblar pines al intercambiarlos.",
-  where:["CPU 6502C","ANTIC / GTIA","POKEY / PIA","ROM"],
-  cr:"وهمن (Vahman)",lic:"CC BY-SA 4.0",f:"IC Extractor.JPG"},
- {k:"zocalo",id:"39948350d3a0e40a756460e36afd719a",n:"Zócalos DIP",lvl:"Recomendado",
-  use:"Al desoldar un chip, instala un zócalo: la próxima prueba o cambio se hace sin soldar. Tamaños típicos: 16 pines (4164, 74LS158), 18 (4416), 24–28 (ROM) y 40 (chips custom).",
-  where:["RAM","Lógica TTL","ROM"],
-  cr:"oomlout",lic:"CC BY-SA 2.0",f:"28 Pin IC Socket.jpg"},
- {k:"pulsera",id:"51d55d6a59de27758ac28ffab0deb91b",n:"Pulsera antiestática",lvl:"Imprescindible",
-  use:"Los chips custom (POKEY, PIA, GTIA) son sensibles a la estática y no se fabrican hoy: conéctate a tierra antes de tocarlos.",
-  where:["Todos los chips","Intercambio de chips en zócalo"],
-  cr:"Evan-Amos",lic:"Dominio público",f:"AntiStatic-Wrist-Guard.jpg"},
- {k:"osciloscopio",id:"2e9044857ff8ef79da5660fa5e031b3f",n:"Osciloscopio",lvl:"Opcional",
-  use:"Ver el reloj del cristal, el rizado de la fuente y la forma de onda del cabezal al ajustar azimut y velocidad (como indica el manual de la 1010).",
-  where:["Cristal / oscilador","Fuente (rizado)","Cabezal y azimut","Velocidad del motor"],
-  cr:"Pittigrilli",lic:"CC BY-SA 4.0",f:"Tektronix Oscilloscope 475A.jpg"},
- {k:"sonda",id:"ca77f51b9c88c1682550765f892ee541",n:"Sonda lógica",lvl:"Opcional",
-  use:"Ver si una línea del bus o la salida de un 74LS conmuta o está trabada en alto o bajo. Más barata y rápida que un osciloscopio para eso.",
-  where:["Bus de datos y direcciones","74LS158 / FREDDIE","Lógica TTL"],
-  cr:"Plusea",lic:"CC BY 2.0",f:"Elenco Logic probe LP-560.jpg"},
- {k:"desmag",id:"edf17aabd53130a1978a9dcef2185ff7",n:"Desmagnetizador de cabezal",lvl:"Recomendado",
-  use:"Quita el magnetismo acumulado en el cabezal, que debilita la lectura y produce errores 143. Este modelo tiene forma de cassette; también existen de varilla.",
-  where:["Cabezal de casetera"],
-  cr:"Scott Schiller",lic:"CC BY-SA 2.0",f:"TDK HD-01 Head Demagnetizer.jpg"},
- {k:"hisopos",id:"6189f970e46d4f6779eefa45e8a8a498",n:"Hisopos + alcohol isopropílico",lvl:"Imprescindible",
-  use:"Con alcohol isopropílico de 90 % o más: limpiar cabezal, cabrestante, rodillo, contactos del cartucho y el conector de la membrana. No uses acetona sobre plásticos ni gomas.",
-  where:["Cabezal y rodillo","Slot de cartucho","Conector de teclado","Residuo de correas"],
-  cr:"Wikimedia Commons (sin autor declarado)",lic:"CC0",f:"Cotton swab, package and swabs.jpg"},
- {k:"destornillador",id:"426090b516d7f1419cce81ccac94a358",n:"Destornilladores de precisión",lvl:"Imprescindible",
-  use:"Abrir carcasas y ajustar azimut y velocidad. El manual de la 1010 pide planos de 2,9 mm (azimut 1010S) y 2,0 mm (velocidad).",
-  where:["Carcasas","Tornillo de azimut","Potenciómetro de velocidad"],
-  cr:"oomlout",lic:"CC BY-SA 2.0",f:"Precision Screwdriver Set 1.jpg"}
+ {k:"destornillador",e:1,g:"a",b:1,id:"2c13e6e21a902af2c8719eb43e489f27",n:"Destornilladores de precisión",p:"Carcasas, azimut y velocidad.",f:"Ten planos y de cruz. La 1010 pide planos de 2,0 y 2,9 mm.",c:"oomlout",l:"CC BY-SA 2.0",u:"https://www.flickr.com/photos/snazzyguy/4149937201/"},
+ {k:"alicate",o:"35%",g:"a",b:0,id:"1ec2a7fe4e4df57eff10fcc2543399d5",n:"Alicate de punta",p:"Enderezar las pestañas del blindaje.",f:"Dóblalas lo justo: si van y vienen muchas veces, se quiebran.",c:"SSC-Aviation",l:"CC BY-SA 2.0",u:"https://www.flickr.com/photos/116745893@N02/12640076465/"},
+ {k:"palanca",g:"a",b:0,id:"4222ff7c8ebaf76705c125d6c0f88f07",n:"Palancas de plástico",p:"Separar carcasas sin marcarlas.",f:"No uses un destornillador: deja muescas.",c:"timtak",l:"CC BY-NC 2.0",u:"https://www.flickr.com/photos/nihonbunka/34384809670/"},
+ {k:"pinza",e:1,g:"a",b:0,id:"adb7fc183b57604b778f365f0dc0f727",n:"Pinza fina",p:"Tomar tornillos, resortes y cables chicos.",f:"Mejor antiestática, si vas a trabajar entre chips.",c:"SparkFunElectronics",l:"CC BY 2.0",u:"https://www.flickr.com/photos/sparkfun/10983531676/"},
+ {k:"hisopos",o:"25%",g:"a",b:1,id:"461da67a37e1f80ed28df6651b4080f9",n:"Hisopos",p:"Cabezal, rodillo y contactos.",f:"Cámbialos hasta que salgan limpios.",c:"tiziana.disora",l:"CC BY 2.0",u:"https://www.flickr.com/photos/98299222@N05/24501454475/"},
+ {k:"alcohol",g:"a",b:1,id:"db68de01309402c0ccccc4c9cc393030",n:"Alcohol isopropílico",p:"Limpiar cabezal, contactos y restos de flux.",f:"De 90 % o más. Nunca acetona en plásticos ni gomas.",c:"alpha_photo",l:"CC BY-NC 2.0",u:"https://www.flickr.com/photos/196993421@N03/52807044488/"},
+ {k:"contacto",g:"a",b:0,id:"ebc2ad6dccc76a89f6e63367587bc7e2",n:"Limpiacontactos",p:"Interruptores, ranuras y conectores sucios.",f:"El de la foto (DeoxIT D5) no conviene en potenciómetros, avisa quien la tomó.",c:"Psychlist1972",l:"CC BY 2.0",u:"https://www.flickr.com/photos/psychlist1972/19006539309/"},
+ {k:"soldador",o:"30%",g:"s",b:1,id:"65df33c7dce0659592648239f918d12a",n:"Estación de soldadura",p:"Resoldar conectores y soldaduras frías.",f:"Con control de temperatura: el exceso de calor despega las pistas.",c:"Roadside Guitars",l:"CC BY-SA 2.0",u:"https://www.flickr.com/photos/roadsideguitars/3103838358/"},
+ {k:"estano",g:"s",b:1,id:"e5d412e62b68dc6c6e7278ff501e6683",n:"Soldadura",p:"Resoldar y cambiar piezas.",f:"60/40 con núcleo de resina. Tiene plomo: ventila y lávate las manos.",c:"adafruit",l:"CC BY-NC-SA 2.0",u:"https://www.flickr.com/photos/adafruit/25834784118/"},
+ {k:"flux",o:"35%",g:"s",b:1,id:"4b0feaf75eee543f6f7f4eae0310915a",n:"Flux",p:"Que la soldadura vieja vuelva a correr.",f:"Para electrónica. El de gasfitería corroe la placa.",c:"macetech",l:"CC BY-NC-SA 2.0",u:"https://www.flickr.com/photos/macetech/5599645478/"},
+ {k:"bomba",g:"s",b:1,id:"765f463ae54dede8371fd8652fa18016",n:"Bomba desoldadora",p:"Sacar chips soldados, como la RAM 4164.",f:"Agrega un poco de soldadura nueva antes de succionar.",c:"adafruit",l:"CC BY-NC-SA 2.0",u:"https://www.flickr.com/photos/adafruit/24583101431/"},
+ {k:"malla",g:"s",b:0,id:"e1077b93d2d0e1453f8d12f69e2977b3",n:"Malla desoldadora",p:"Limpiar los agujeros que la bomba dejó tapados.",f:"Con flux absorbe mucho mejor.",c:"Carbon Arc",l:"CC BY-NC-SA 2.0",u:"https://www.flickr.com/photos/41002268@N03/49958446521/"},
+ {k:"extractor",g:"s",b:0,id:"357b7473b128fa78318fc642ef066015",n:"Extractor de chips",p:"Sacar chips del zócalo sin doblar pines.",f:"Que sea para DIP, de dos hileras. Los de chips cuadrados no sirven.",c:"Mark Seton",l:"CC BY-NC 2.0",u:"https://www.flickr.com/photos/markseton/15075584020/"},
+ {k:"zocalo",e:1,g:"s",b:0,id:"89eb457eac8540624418604665486e18",n:"Zócalos DIP",p:"Dejar el chip cambiable sin volver a soldar.",f:"16 pines para la 4164, 18 para la 4416, 24 o 28 para las ROM y 40 para los chips grandes.",c:"oomlout",l:"CC BY-SA 2.0",u:"https://www.flickr.com/photos/snazzyguy/4149943349/"},
+ {k:"lupa",g:"s",b:0,id:"fd4f33f941368e7ef8a2ee7711b1a184",n:"Lupa con pinzas",p:"Ver soldaduras frías y pistas cortadas.",f:"Las pinzas sujetan la pieza mientras sueldas.",c:"adafruit",l:"CC BY-NC-SA 2.0",u:"https://www.flickr.com/photos/adafruit/14533728787/"},
+ {k:"pulsera",e:1,g:"s",b:1,id:"28c5718c12a60d64d7bab2975cd7720e",n:"Pulsera antiestática",p:"Evitar descargas al tocar chips.",f:"Conéctala a tierra. Sácatela si vas a medir con el equipo enchufado.",c:"Hot Potatocat",l:"CC BY-SA 2.0",u:"https://www.flickr.com/photos/potatocat/50188498426/"},
+ {k:"pistola",o:"85%",g:"s",b:0,id:"020fc270edd42e381f371e21877f6981",n:"Pistola desoldadora",p:"Sacar chips de 40 pines sin dañar pistas.",f:"Es cara: conviene si vas a cambiar muchos chips.",c:"Psychlist1972",l:"CC BY 2.0",u:"https://www.flickr.com/photos/psychlist1972/19192683005/"},
+ {k:"multimetro",o:"22%",g:"m",b:1,id:"c67d6f54b2ca9e03b20f4207c52613bc",n:"Multímetro digital",p:"Voltajes de la fuente y continuidad de cables.",f:"Que tenga pitido de continuidad.",c:"adafruit",l:"CC BY-NC-SA 2.0",u:"https://www.flickr.com/photos/adafruit/14867458016/"},
+ {k:"sonda",o:"70%",g:"m",b:0,id:"7f763abad208a04f7b4b05fe61a70d12",n:"Sonda lógica",p:"Ver si una línea cambia o está pegada.",f:"Que acepte TTL de 5 V. Es más barata que un osciloscopio.",c:"Plusea",l:"CC BY 2.0",u:"https://www.flickr.com/photos/plusea/34589703701/"},
+ {k:"esr",o:"88%",g:"m",b:0,id:"26168fe5f65cc42656f934505fdc844d",n:"Medidor de ESR",p:"Revisar condensadores sin desoldarlos.",f:"Descarga el condensador antes de medir.",c:"Thorius",l:"CC BY-NC-SA 2.0",u:"https://www.flickr.com/photos/thorius/51941854639/"},
+ {k:"termo",o:"60%",g:"m",b:0,id:"a35c356c87dc44368f842ec82b7e5c14",n:"Termómetro infrarrojo",p:"Encontrar un chip que se calienta de más.",f:"Apunta de cerca. En metal brillante marca mal.",c:"Tony Webster",l:"CC BY 2.0",u:"https://www.flickr.com/photos/diversey/53150978233/"},
+ {k:"fuente",o:"55%",g:"m",b:0,id:"9aacdf4b7db59961dc5b7728803304e0",n:"Fuente de laboratorio",p:"Probar una placa con 5 V y corriente limitada.",f:"Ajusta los 5 V antes de conectar. No sirve para los equipos de 9 V AC.",c:"nickgraywfu",l:"CC BY-SA 2.0",u:"https://www.flickr.com/photos/nickgray/64014927/"},
+ {k:"osciloscopio",o:"12%",g:"m",b:0,id:"b8df5a3ace60c64e46475792abce6302",n:"Osciloscopio",p:"Reloj del cristal, ruido de la fuente y azimut.",f:"Uno de 50 MHz alcanza.",c:"Rain Rabbit",l:"CC BY-NC 2.0",u:"https://www.flickr.com/photos/37996583811@N01/50140560676/"},
+ {k:"logico",e:1,g:"m",b:0,id:"e2522ab04063fc15ebd817381033d866",n:"Analizador lógico",p:"Grabar varias señales y ver cuál falta.",f:"Se conecta al PC por USB. Uno de 8 canales y 24 MHz alcanza.",c:"SparkFunElectronics",l:"CC BY 2.0",u:"https://www.flickr.com/photos/sparkfun/31927353408/"},
+ {k:"eprom",g:"m",b:0,id:"df87e9dc63597656d262e3aac3cdc723",n:"Programador de EPROM",p:"Leer una ROM y compararla con una copia buena.",f:"El de la foto es de época; los actuales van por USB.",c:"tony_duell",l:"CC BY 2.0",u:"https://www.flickr.com/photos/tony_duell/52640169905/"},
+ {k:"adaptador",o:"75%",g:"c",b:0,id:"3523d895823b722bee88500d94bf7a69",n:"Adaptador de cassette",p:"Cargar desde el celular, sin cinta.",f:"Si así carga y con cinta no, la falla es mecánica o de la cinta.",c:"mah_japan",l:"CC BY 2.0",u:"https://www.flickr.com/photos/mah_japan/15214714453/"},
+ {k:"desmag",g:"c",b:0,id:"cabbccea611216e5ff0d131f3998e363",n:"Desmagnetizador de cabezal",p:"Cabezal magnetizado, que lee débil.",f:"Si es de varilla, aléjalo despacio antes de apagarlo.",c:"Schill",l:"CC BY-SA 2.0",u:"https://www.flickr.com/photos/schill/7580897130/"},
+ {k:"pie",o:"22%",g:"c",b:0,id:"7967a962a1861cdbcbd5b68985f395a2",n:"Pie de metro",p:"Medir el ancho y grosor de una correa.",f:"El largo mídelo con un hilo por el recorrido: la correa vieja está estirada.",c:"aplumb",l:"CC BY-SA 2.0",u:"https://www.flickr.com/photos/aplumb/4144653594/"}
 ];
-const CONSUMABLES=["Chips de repuesto: 4164 (RAM 800XL/XE), 74LS158, y para casetera la correa del modelo exacto","Limpiacontactos para interruptores y potenciómetros","Tinta conductora para reparar pistas de la membrana","Condensadores electrolíticos de los mismos valores","Fuente moderna de 5 V regulada, 2 A o más, con conector DIN"];
-const SU={"multimetro": "Voltajes de fuente y reguladores, continuidad de cables.", "soldador": "Resoldar conectores y soldaduras frías.", "bomba": "Sacar chips soldados (RAM 4164).", "malla": "Limpiar pads antes del zócalo.", "extractor": "Sacar chips en zócalo sin doblar pines.", "zocalo": "Dejar zócalo al cambiar un chip.", "pulsera": "Evitar descargas al manipular chips.", "osciloscopio": "Ajustes del manual (velocidad, cristal).", "sonda": "Ver si una línea está activa o pegada.", "desmag": "Cabezal de casetera magnetizado.", "hisopos": "Cabezal, rodillo y contactos. Nunca acetona.", "destornillador": "Carcasas, azimut y velocidad."};
+const TGRUPO={a:"Abrir y limpiar",s:"Soldar y cambiar chips",m:"Medir",c:"Caseteras"};
 function toolsHTML(){
-  return `<div class="tgrid">${TOOLS.map(t=>`<article class="tcard"><div class="tph"><img src="/_blob/${t.id}" alt="${esc(t.n)}" loading="lazy"></div>
-   <div class="tbody"><h4>${esc(t.n)}</h4><p>${esc(SU[t.k]||t.use)}</p>
-   <div class="tcr"><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(t.f.replace(/ /g,"_"))}" target="_blank" rel="noopener">${esc(t.cr)}</a> · ${esc(t.lic)}</div></div></article>`).join("")}</div>`;
+  GAL.tools=TOOLS.map(t=>({a:t.id,t:`${t.n}. ${t.p}`,c:esc(t.c),l:t.l,u:t.u}));
+  const ficha=t=>`<article class="tcard"><button type="button" class="tph" data-lb="tools:${TOOLS.indexOf(t)}" aria-label="Ampliar foto: ${esc(t.n)}"><img src="/_blob/${t.id}" alt="" loading="lazy"${t.e?' class="entera"':""}${t.o?` style="object-position:${t.o} 50%"`:""}></button>
+   <div class="tbody"><h5>${esc(t.n)}${t.b?' <span class="tbas">Básica</span>':""}</h5><p>${esc(t.p)}</p><p class="tfij">${esc(t.f)}</p>
+   <div class="tcr"><a href="${t.u}" target="_blank" rel="noopener">${esc(t.c)}</a> · ${esc(t.l)}</div></div></article>`;
+  return `<p class="secsrc">Para empezar bastan las ${TOOLS.filter(t=>t.b).length} marcadas como básicas. Toca una foto para verla en grande.</p>`+
+    Object.entries(TGRUPO).map(([g,n])=>`<h4 class="tgr">${n}</h4><div class="tgrid">${TOOLS.filter(t=>t.g===g).map(ficha).join("")}</div>`).join("");
 }
 
 let zoomLv=1;
@@ -2736,7 +2718,7 @@ function dondeFalla(k,label){
   const f=m.chk.rows.filter(x=>refsDe(x[1]).some(y=>r.includes(y))).map(x=>/^[A-ZÁÉÍÓÚ]{2}/.test(x[0])?x[0]:x[0][0].toLowerCase()+x[0].slice(1));
   return f.length?"El manual la nombra en: "+f.slice(0,4).join(" · ")+(f.length>4?` y ${f.length-4} más`:"")+".":"";
 }
-const FUENTES=[["ifixit","iFixit"],["oldcrap","oldcrap.org"],["retrohax","retrohax.net"],["oldcomputer.info","oldcomputer.info"],["facebook","Facebook"]];
+const FUENTES=[["ifixit","iFixit"],["oldcrap","oldcrap.org"],["retrohax","retrohax.net"],["oldcomputer.info","oldcomputer.info"],["flickr","Flickr"],["facebook","Facebook"]];
 function lbx(){
   let b=$("lbx"); if(b) return b;
   b=document.createElement("div"); b.id="lbx"; b.setAttribute("role","dialog"); b.setAttribute("aria-modal","true"); b.setAttribute("aria-label","Foto ampliada");

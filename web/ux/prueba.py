@@ -421,6 +421,13 @@ with sync_playwright() as p:
     pg.click('.paso[data-ir="3"]'); pg.click('.repara[data-equipo="d1050"]')
     b = [x for x in pg.frames if x != pg.main_frame][0]
     prueba("Banco: desde la disquetera se abre la 1050", b.evaluate("devKey()") == "d1050")
+    # herramientas: cada una con foto que se amplia y con su credito
+    h = b.evaluate("""() => { var f = [...document.querySelectorAll('.tcard')];
+        return [f.length === TOOLS.length && f.length > 20, f.every(x => x.querySelector('.tph img') && x.querySelector('.tcr a[href^="https://"]'))]; }""")
+    b.evaluate("document.querySelector('[data-lb=\"tools:1\"]').click()")
+    prueba("Banco: herramientas con foto, credito y ampliacion",
+           h == [True, True] and b.locator("#lbx .cap").inner_text().find(b.evaluate("TOOLS[1].n")) >= 0, h)
+    b.evaluate("cierraLbx()")
     b.evaluate("irEquipo('130xe', true)"); b.click(".alemu"); pg.wait_for_timeout(1200)
     prueba("Banco: 'Ver en el emulador' pone esa maquina",
            pg.evaluate("[document.body.dataset.maq, document.body.dataset.paso, document.getElementById('taller').open]") == ["130xe", "1", False])
